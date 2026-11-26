@@ -9,7 +9,7 @@
 var PS_CONFIG = {
   APP: 'Proskills',
   APP_VER: 'PS1.4.2',
-  SCHEDULE_ORIGIN: '', // Mặc định dùng cùng website. Hub trên GitHub Pages có thể trỏ tới máy chủ lịch HTTPS.
+  SCHEDULE_ORIGIN: 'https://proskills-phat-hanh-lich-hoc.esuhai-group-7126.chatgpt.site', // Dịch vụ phát hành lịch cho Hub.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
   /* Mật khẩu bản demo giáo viên, dùng chung cho MỌI module (phân biệt hoa thường).
