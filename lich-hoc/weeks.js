@@ -1,0 +1,72 @@
+/* The publication window uses the date in Vietnam on both server and student devices. */
+(function (root) {
+  'use strict';
+  const dateFormat = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+
+  function today(now = new Date()) {
+    const parts = Object.fromEntries(dateFormat.formatToParts(now).map(p => [p.type, p.value]));
+    return parts.year + '-' + parts.month + '-' + parts.day;
+  }
+
+  function addDays(day, count) {
+    const date = new Date(day + 'T12:00:00Z');
+    date.setUTCDate(date.getUTCDate() + count);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function windowFor(day) {
+    const offset = (new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7;
+    const current = addDays(day, -offset);
+    return { current, next: addDays(current, 7), overlap: offset === 4 || offset === 5 };
+  }
+
+  function visible(feeds, day) {
+    const { current, next, overlap } = windowFor(day);
+    const upcoming = feeds.find(feed => start(feed) === next);
+    const ongoing = feeds.find(feed => start(feed) === current);
+    if (upcoming) return overlap && ongoing ? [upcoming, ongoing] : [upcoming];
+    return ongoing ? [ongoing] : [];
+  }
+
+  function available(feeds, day, demo) {
+    const live = visible(feeds, day);
+    if (!demo) return live;
+    const dates = new Set(live.map(start));
+    const archive = feeds.filter(feed => !dates.has(start(feed)) && start(feed) < day)
+      .sort((a, b) => start(b).localeCompare(start(a)));
+    return [...live, ...archive];
+  }
+
+  function start(feed) { return feed.data.weeks[0].start; }
+
+  function classKey(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/đ/g, 'd').trim().replace(/^lop(?:\s+|\s*:\s*)/, '').replace(/[\s._-]+/g, '');
+  }
+
+  function ktnKey(value) {
+    return classKey(value).replace(/^(?:kienthucnghe|ktn)/, '').replace(/\(.*$/, '');
+  }
+
+  function matchClass(classes, value, ktn = false) {
+    if (ktn) {
+      const code = ktnKey(value);
+      if (!code) return null;
+      const options = classes.filter(item => /^(?:kienthucnghe|ktn)/.test(classKey(item.name)) && ktnKey(item.name) === code);
+      return options.length === 1 ? options[0] : null;
+    }
+    const key = classKey(value);
+    if (!key) return null;
+    const exact = classes.filter(item => classKey(item.name) === key);
+    if (exact.length) return exact.length === 1 ? exact[0] : null;
+    if (!/^\d+$/.test(key)) return null;
+    const short = classes.filter(item => classKey(item.name).match(/^[a-z]+(\d+)$/)?.[1] === key);
+    return short.length === 1 ? short[0] : null;
+  }
+
+  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.PSLichWeeks = api;
+})(typeof window === 'undefined' ? globalThis : window);

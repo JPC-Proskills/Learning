@@ -1,0 +1,41 @@
+/* Compact student shell; administrative navigation remains available to teachers. */
+html{background:var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+input,textarea,[contenteditable=true]{user-select:text;-webkit-user-select:text}
+button,a,summary{touch-action:manipulation;-webkit-touch-callout:none}
+body{overscroll-behavior-y:none}.mobile-brand{display:none}
+:root[data-role=student] .list-day{background:var(--axis);color:var(--axis-text);font-weight:700;border-color:color-mix(in srgb,var(--axis-text) 18%,var(--axis))}
+.student-greetings{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.student-greetings>summary{display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;list-style:none}
+.student-greetings>summary::-webkit-details-marker{display:none}.student-greetings>summary .expand{margin-left:auto;transition:transform .15s}.student-greetings[open]>summary .expand{transform:rotate(180deg)}
+.student-greetings .greeting-cards{padding:0 16px 14px}.student-greetings .greeting-date{font-size:12px;color:var(--secondary);padding:0 16px 10px;margin:0}
+.app-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--primary);padding:10px 12px;border-radius:14px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.app-banner p{margin:0;flex:1 1 200px}.app-banner .button{min-height:44px;padding:8px 14px;font-size:13px}.app-banner .icon-button{width:44px;height:44px}
+.app-connectivity{font-size:12px;line-height:1.45;color:var(--muted);padding:6px 0;margin:0 0 8px}
+.app-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.app-tools .button{min-height:44px}
+.app-version{font-size:12px;color:var(--secondary)}
+:root[data-role=teacher] #schedule-update{display:none}
+@media(max-width:760px){
+ :root[data-role=student]{--mobile-nav:44px}
+ :root[data-role=student] .sidebar,:root[data-role=student].sidebar-collapsed .sidebar{display:contents!important}
+ :root[data-role=student] .sidebar> :not(nav){display:none!important}
+ :root[data-role=student] .workspace{margin-left:0}
+ :root[data-role=student] #sidebar-toggle,:root[data-role=student] #save-state,:root[data-role=student] .topbar-title,:root[data-role=student] .eyebrow{display:none!important}
+ :root[data-role=student] .mobile-brand{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0}
+ .mobile-brand img{width:36px;height:36px;object-fit:contain}
+ :root[data-role=student] .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;height:auto;min-height:56px;padding:calc(6px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+ :root[data-role=student] .topbar>div{gap:6px}
+ :root[data-role=student] .topbar .icon-button{width:44px;height:44px}
+ :root[data-role=student] #week-tabs{display:none!important}
+ :root[data-role=student] #nav{height:calc(var(--mobile-nav) + env(safe-area-inset-bottom,0px));padding:0 max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -2px 12px #00000008}
+ :root[data-role=student] #nav button{flex-direction:row;gap:7px;height:44px;min-height:44px;padding:0 10px;border-radius:0;font-size:14px}
+ :root[data-role=student] #nav .nav-label{font-size:14px;line-height:1.2}
+ :root[data-role=student] #nav button>span:first-child{width:30px;height:30px;border-radius:10px}
+ :root[data-role=student] #nav .mi{font-size:20px}
+ :root[data-role=student] main,:root[data-role=student].sidebar-collapsed main{padding:12px max(12px,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+ :root[data-role=student] h1{font-size:26px}
+ :root[data-role=student] #toast,:root[data-role=student].sidebar-collapsed #toast{left:50%;bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+ :root[data-role=student] .bottom-note{margin-top:12px}
+ :root[data-role=student] input,:root[data-role=student] select,:root[data-role=student] textarea{font-size:16px!important}
+ dialog{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media print{html,body{user-select:text;-webkit-user-select:text}.app-banner,.app-connectivity,.app-tools,.mobile-brand{display:none!important}.student-greetings{display:none}}

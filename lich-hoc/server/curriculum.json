@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "TTS",
+    "name": "Khóa Thực tập sinh",
+    "lessons": [
+      {
+        "id": "TTS-01",
+        "title": "Hướng dẫn 5S tại trường học",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "C5",
+        "periodCell": "D5"
+      },
+      {
+        "id": "TTS-02",
+        "title": "Tại sao cần phải rèn luyện thói quen tốt?",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỶ LUẬT VỮNG VÀNG, TÁC PHONG CHUYÊN NGHIỆP",
+        "sourceCell": "C7",
+        "periodCell": "D7"
+      },
+      {
+        "id": "TTS-03",
+        "title": "Nhóm thói quen rèn tác phong cơ bản\nC01. Thói quen chủ động chào hỏi với gương mặt thân thiện, tươi sáng\nC03. Thói quen xin lỗi và cảm ơn\nC04. Thói quen thực hiện memo - ghi chép",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỶ LUẬT VỮNG VÀNG, TÁC PHONG CHUYÊN NGHIỆP",
+        "sourceCell": "C8",
+        "periodCell": "D8"
+      },
+      {
+        "id": "TTS-04",
+        "title": "Nhóm thói quen rèn tính kỷ luật và tuân thủ\nC02. Thói quen tuân thủ kỷ luật\nC13. Thói quen giữ đúng lời hứa và cam kết\nC25. Thói quen tránh tối đa không vi phạm pháp luật, lương tâm và đạo đức",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỶ LUẬT VỮNG VÀNG, TÁC PHONG CHUYÊN NGHIỆP",
+        "sourceCell": "C9",
+        "periodCell": "D9"
+      },
+      {
+        "id": "TTS-05",
+        "title": "Thực hành thói quen #1 …",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỶ LUẬT VỮNG VÀNG, TÁC PHONG CHUYÊN NGHIỆP",
+        "sourceCell": "C10",
+        "periodCell": "D10"
+      },
+      {
+        "id": "TTS-06",
+        "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 1",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỶ LUẬT VỮNG VÀNG, TÁC PHONG CHUYÊN NGHIỆP",
+        "sourceCell": "C11",
+        "periodCell": "D11"
+      },
+      {
+        "id": "TTS-07",
+        "title": "Nhóm thói quen quản lý thời gian\nC09. Thói quen tận dụng thời gian một cách có ích\nC20. Sử dụng mạng xã hội một cách có ích\nC22. Thói quen phân biệt được (tin) thật và giả",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - LÀM CHỦ BẢN THÂN, RÈN TÍNH TỰ LẬP",
+        "sourceCell": "C13",
+        "periodCell": "D13"
+      },
+      {
+        "id": "TTS-08",
+        "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - LÀM CHỦ BẢN THÂN, RÈN TÍNH TỰ LẬP",
+        "sourceCell": "C14",
+        "periodCell": "D14"
+      },
+      {
+        "id": "TTS-09",
+        "title": "Nhóm thói quen quản lý tài chính cá nhân\nC14. Thói quen sử dụng tiền\nC15. Thói quen tiết kiệm",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - LÀM CHỦ BẢN THÂN, RÈN TÍNH TỰ LẬP",
+        "sourceCell": "C15",
+        "periodCell": "D15"
+      },
+      {
+        "id": "TTS-10",
+        "title": "Thực hành kỹ năng thói quen #2 …",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - LÀM CHỦ BẢN THÂN, RÈN TÍNH TỰ LẬP",
+        "sourceCell": "C16",
+        "periodCell": "D16"
+      },
+      {
+        "id": "TTS-11",
+        "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 2",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - LÀM CHỦ BẢN THÂN, RÈN TÍNH TỰ LẬP",
+        "sourceCell": "C17",
+        "periodCell": "D17"
+      },
+      {
+        "id": "TTS-12",
+        "title": "Nhóm thói quen tư duy dài hạn và liên tục học hỏi\nC08. Thói quen suy nghĩ dài hạn, luôn nghĩ đến tương lai\nC24. Thói quen luôn học hỏi, nâng cấp bản thân\nC06. Thói quen quan sát và thu thập thông tin",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - VỮNG BƯỚC NGHỀ NGHIỆP, KIẾN TẠO TƯƠNG LAI",
+        "sourceCell": "C19",
+        "periodCell": "D19"
+      },
+      {
+        "id": "TTS-13",
+        "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - VỮNG BƯỚC NGHỀ NGHIỆP, KIẾN TẠO TƯƠNG LAI",
+        "sourceCell": "C20",
+        "periodCell": "D20"
+      },
+      {
+        "id": "TTS-14",
+        "title": "Thực hành kỹ năng thói quen #3 …",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - VỮNG BƯỚC NGHỀ NGHIỆP, KIẾN TẠO TƯƠNG LAI",
+        "sourceCell": "C21",
+        "periodCell": "D21"
+      },
+      {
+        "id": "TTS-15",
+        "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 3",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - VỮNG BƯỚC NGHỀ NGHIỆP, KIẾN TẠO TƯƠNG LAI",
+        "sourceCell": "C22",
+        "periodCell": "D22"
+      },
+      {
+        "id": "TTS-16",
+        "title": "Nhóm thói quen hợp tác và làm việc nhóm\nC23. Thói quen phối hợp với người khác trong công việc\nC11. Thói quen chủ động liên lạc, báo cáo và xác nhận",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - CỘNG TÁC HIỆU QUẢ, KẾT NỐI THÀNH CÔNG",
+        "sourceCell": "C24",
+        "periodCell": "D24"
+      },
+      {
+        "id": "TTS-17",
+        "title": "Nhóm thói quen xây dựng và phát triển mối quan hệ\nC12. Thói quen chủ động tạo và giữ mối quan hệ\nC18. Thói quen luôn quan tâm, chia sẻ, giúp đỡ với người khác\nC21. Thói quen phân biệt được tốt xấu, đúng sai",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - CỘNG TÁC HIỆU QUẢ, KẾT NỐI THÀNH CÔNG",
+        "sourceCell": "C25",
+        "periodCell": "D25"
+      },
+      {
+        "id": "TTS-18",
+        "title": "Thực hành kỹ năng thói quen #4 và tổng kết HP4",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - CỘNG TÁC HIỆU QUẢ, KẾT NỐI THÀNH CÔNG",
+        "sourceCell": "C26",
+        "periodCell": "D26"
+      },
+      {
+        "id": "TTS-19",
+        "title": "Tổng kết chương trình rèn luyện thói quen tốt\nKiểm tra nội dung kiến thức quy định",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - CỘNG TÁC HIỆU QUẢ, KẾT NỐI THÀNH CÔNG",
+        "sourceCell": "C27",
+        "periodCell": "D27"
+      },
+      {
+        "id": "TTS-20",
+        "title": "Văn hóa sinh hoạt tại Nhật Bản (1)",
+        "periods": 2,
+        "section": "HỌC PHẦN - KIẾN THỨC QUY ĐỊNH",
+        "sourceCell": "C29",
+        "periodCell": "D29"
+      },
+      {
+        "id": "TTS-21",
+        "title": "Văn hóa sinh hoạt tại Nhật Bản (2)",
+        "periods": 2,
+        "section": "HỌC PHẦN - KIẾN THỨC QUY ĐỊNH",
+        "sourceCell": "C30",
+        "periodCell": "D30"
+      },
+      {
+        "id": "TTS-22",
+        "title": "Pháp luật Nhật Bản & Việt Nam mà TTS cần hiểu rõ",
+        "periods": 2,
+        "section": "HỌC PHẦN - KIẾN THỨC QUY ĐỊNH",
+        "sourceCell": "C31",
+        "periodCell": "D31"
+      },
+      {
+        "id": "TTS-23",
+        "title": "Quy định Công ty, KTX, Hiệp hội",
+        "periods": 2,
+        "section": "HỌC PHẦN - KIẾN THỨC QUY ĐỊNH",
+        "sourceCell": "C32",
+        "periodCell": "D32"
+      },
+      {
+        "id": "TTS-24",
+        "title": "Nhận diện những thủ đoạn lợi dụng, lừa đảo",
+        "periods": 2,
+        "section": "HỌC PHẦN - KIẾN THỨC QUY ĐỊNH",
+        "sourceCell": "C33",
+        "periodCell": "D33"
+      },
+      {
+        "id": "TTS-25",
+        "title": "Kiến thức giới tính và sức khỏe sinh sản",
+        "periods": 2,
+        "section": "HỌC PHẦN - KIẾN THỨC QUY ĐỊNH",
+        "sourceCell": "C34",
+        "periodCell": "D34"
+      }
+    ],
+    "sheet": "2025_JPC"
+  },
+  {
+    "id": "KAIGO",
+    "name": "Khóa Thực tập sinh Kaigo",
+    "lessons": [
+      {
+        "id": "KAIGO-01",
+        "title": "Tại sao cần phải rèn luyện thói quen tốt?\nPhương pháp rèn luyện thói quen, hình thành kỹ năng\nCách loại bỏ thói quen xấu và luyện tập thói quen tốt",
+        "periods": 2,
+        "section": "ĐÀO TẠO CĂN BẢN",
+        "sourceCell": "C6",
+        "periodCell": "D6"
+      },
+      {
+        "id": "KAIGO-02",
+        "title": "Thói quen chủ động chào hỏi với gương mặt thân thiện, tươi sáng",
+        "periods": 2,
+        "section": "HỌC PHẦN 1- RÈN LUYỆN TÁC PHONG CƠ BẢN",
+        "sourceCell": "C8",
+        "periodCell": "D8"
+      },
+      {
+        "id": "KAIGO-03",
+        "title": "Thói quen thực hiện việc memo - ghi chép",
+        "periods": 2,
+        "section": "HỌC PHẦN 1- RÈN LUYỆN TÁC PHONG CƠ BẢN",
+        "sourceCell": "C9",
+        "periodCell": "D9"
+      },
+      {
+        "id": "KAIGO-04",
+        "title": "Thói quen quan sát và thu thập thông tin",
+        "periods": 2,
+        "section": "HỌC PHẦN 1- RÈN LUYỆN TÁC PHONG CƠ BẢN",
+        "sourceCell": "C10",
+        "periodCell": "D10"
+      },
+      {
+        "id": "KAIGO-05",
+        "title": "Thói quen giữ đúng lời hứa và cam kết",
+        "periods": 2,
+        "section": "HỌC PHẦN 1- RÈN LUYỆN TÁC PHONG CƠ BẢN",
+        "sourceCell": "C11",
+        "periodCell": "D11"
+      },
+      {
+        "id": "KAIGO-06",
+        "title": "Báo cáo hoạt động rèn luyện thói quen tốt #1",
+        "periods": 2,
+        "section": "HỌC PHẦN 1- RÈN LUYỆN TÁC PHONG CƠ BẢN",
+        "sourceCell": "C12",
+        "periodCell": "D12"
+      },
+      {
+        "id": "KAIGO-07",
+        "title": "Hình ảnh chuyên nghiệp của 1 NV Kaigo làm việc trong môi trường NB",
+        "periods": 2,
+        "section": "HỌC PHẦN 1- RÈN LUYỆN TÁC PHONG CƠ BẢN",
+        "sourceCell": "C13",
+        "periodCell": "D13"
+      },
+      {
+        "id": "KAIGO-08",
+        "title": "Thói quen chủ động liên lạc, báo cáo và xác nhận",
+        "periods": 2,
+        "section": "HỌC PHẦN 2- THÓI QUEN LÀM VIỆC NHÓM, TẠO VÀ GIỮ MỐI QUAN HỆ",
+        "sourceCell": "C15",
+        "periodCell": "D15"
+      },
+      {
+        "id": "KAIGO-09",
+        "title": "Thói quen phối hợp với người khác trong công việc (teamwork)",
+        "periods": 2,
+        "section": "HỌC PHẦN 2- THÓI QUEN LÀM VIỆC NHÓM, TẠO VÀ GIỮ MỐI QUAN HỆ",
+        "sourceCell": "C16",
+        "periodCell": "D16"
+      },
+      {
+        "id": "KAIGO-10",
+        "title": "Thói quen chủ động tạo và giữ mối quan hệ\nThói quen luôn quan tâm, chia sẻ, giúp đỡ với người khác",
+        "periods": 2,
+        "section": "HỌC PHẦN 2- THÓI QUEN LÀM VIỆC NHÓM, TẠO VÀ GIỮ MỐI QUAN HỆ",
+        "sourceCell": "C17",
+        "periodCell": "D17"
+      },
+      {
+        "id": "KAIGO-11",
+        "title": "Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu",
+        "periods": 2,
+        "section": "HỌC PHẦN 2- THÓI QUEN LÀM VIỆC NHÓM, TẠO VÀ GIỮ MỐI QUAN HỆ",
+        "sourceCell": "C18",
+        "periodCell": "D18"
+      },
+      {
+        "id": "KAIGO-12",
+        "title": "Báo cáo hoạt động rèn luyện thói quen tốt #2",
+        "periods": 2,
+        "section": "HỌC PHẦN 2- THÓI QUEN LÀM VIỆC NHÓM, TẠO VÀ GIỮ MỐI QUAN HỆ",
+        "sourceCell": "C19",
+        "periodCell": "D19"
+      },
+      {
+        "id": "KAIGO-13",
+        "title": "Quản lý chi tiêu và tiết kiệm\nThủ tục chuyển tiền & Nhận diện những thủ đoạn lợi dụng, lừa đảo",
+        "periods": 2,
+        "section": "HỌC PHẦN 2- THÓI QUEN LÀM VIỆC NHÓM, TẠO VÀ GIỮ MỐI QUAN HỆ",
+        "sourceCell": "C20",
+        "periodCell": "D20"
+      },
+      {
+        "id": "KAIGO-14",
+        "title": "Phân biệt được tốt xấu - đúng sai\nThói quen tránh tối đa không vi phạm pháp luật và lương tâm, đạo đức",
+        "periods": 2,
+        "section": "HỌC PHẦN 3-THÓI QUEN TUÂN THỦ PHÁP LUẬT VÀ GIỮ GÌN SỨC KHỎE BẢN THÂN",
+        "sourceCell": "C22",
+        "periodCell": "D22"
+      },
+      {
+        "id": "KAIGO-15",
+        "title": "Thói quen luôn học hỏi, nâng cấp bản thân",
+        "periods": 2,
+        "section": "HỌC PHẦN 3-THÓI QUEN TUÂN THỦ PHÁP LUẬT VÀ GIỮ GÌN SỨC KHỎE BẢN THÂN",
+        "sourceCell": "C23",
+        "periodCell": "D23"
+      },
+      {
+        "id": "KAIGO-16",
+        "title": "Thói quen giữ gìn và rèn luyện sức khỏe",
+        "periods": 2,
+        "section": "HỌC PHẦN 3-THÓI QUEN TUÂN THỦ PHÁP LUẬT VÀ GIỮ GÌN SỨC KHỎE BẢN THÂN",
+        "sourceCell": "C24",
+        "periodCell": "D24"
+      },
+      {
+        "id": "KAIGO-17",
+        "title": "Kiến thức về giới tính và sức khỏe sinh sản",
+        "periods": 2,
+        "section": "HỌC PHẦN 3-THÓI QUEN TUÂN THỦ PHÁP LUẬT VÀ GIỮ GÌN SỨC KHỎE BẢN THÂN",
+        "sourceCell": "C25",
+        "periodCell": "D25"
+      },
+      {
+        "id": "KAIGO-18",
+        "title": "Tổng kết chương trình rèn luyện thói quen tốt",
+        "periods": 2,
+        "section": "HỌC PHẦN 3-THÓI QUEN TUÂN THỦ PHÁP LUẬT VÀ GIỮ GÌN SỨC KHỎE BẢN THÂN",
+        "sourceCell": "C26",
+        "periodCell": "D26"
+      },
+      {
+        "id": "KAIGO-19",
+        "title": "Kiểm tra nội dung kiến thức quy định",
+        "periods": 2,
+        "section": "HỌC PHẦN 3-THÓI QUEN TUÂN THỦ PHÁP LUẬT VÀ GIỮ GÌN SỨC KHỎE BẢN THÂN",
+        "sourceCell": "C27",
+        "periodCell": "D27"
+      },
+      {
+        "id": "KAIGO-20",
+        "title": "Khai giảng - Mục đích, ý nghĩa chương trình TTS Kaigo\nChương trình Nhóm gắn kết",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C29",
+        "periodCell": "D29"
+      },
+      {
+        "id": "KAIGO-21",
+        "title": "Pháp luật Nhật Bản & Việt Nam mà TTS cần hiểu rõ",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C30",
+        "periodCell": "D30"
+      },
+      {
+        "id": "KAIGO-22",
+        "title": "Quy định Công ty, KTX, Hiệp hội",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C31",
+        "periodCell": "D31"
+      },
+      {
+        "id": "KAIGO-23",
+        "title": "Cuộc sống tập thể",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C32",
+        "periodCell": "D32"
+      },
+      {
+        "id": "KAIGO-24",
+        "title": "Báo cáo Nhóm gắn kết",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C33",
+        "periodCell": "D33"
+      },
+      {
+        "id": "KAIGO-25",
+        "title": "Các vấn đề tâm lý trong lĩnh vực công việc chăm sóc viên Kaigo\nStress và sức khỏe",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C34",
+        "periodCell": "D34"
+      },
+      {
+        "id": "KAIGO-26",
+        "title": "Tâm lý người bệnh",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C35",
+        "periodCell": "D35"
+      },
+      {
+        "id": "KAIGO-27",
+        "title": "Đạo đức trong làm nghề chăm sóc viên Kaigo",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C36",
+        "periodCell": "D36"
+      },
+      {
+        "id": "KAIGO-28",
+        "title": "5S trong môi trường dịch vụ chăm sóc sức khỏe",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C37",
+        "periodCell": "D37"
+      },
+      {
+        "id": "KAIGO-29",
+        "title": "Kỹ năng giao tiếp - Kaigo",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C38",
+        "periodCell": "D38"
+      },
+      {
+        "id": "KAIGO-30",
+        "title": "Omotenashi - Tinh thần phục vụ bằng cả tấm lòng",
+        "periods": 2,
+        "section": "ĐÀO TẠO CHUYÊN SÂU",
+        "sourceCell": "C39",
+        "periodCell": "D39"
+      }
+    ],
+    "sheet": "COMBO KAIGO"
+  },
+  {
+    "id": "NH",
+    "name": "Khóa Nhà hàng-Khách sạn",
+    "lessons": [
+      {
+        "id": "NH-01",
+        "title": "Khai giảng\nKỹ năng nền tảng để làm việc & phát triển sự nghiệp\ntrong ngành Dịch vụ tại Nhật Bản",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B5",
+        "periodCell": "C5"
+      },
+      {
+        "id": "NH-02",
+        "title": "Kỹ năng quản lý thời gian vừa học, vừa làm",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỸ NĂNG CÁ NHÂN - Rèn luyện thói quen",
+        "sourceCell": "B7",
+        "periodCell": "C7"
+      },
+      {
+        "id": "NH-03",
+        "title": "Kỹ năng chủ động học hỏi từ thực tế công việc: Quan sát & Đặt câu hỏi",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỸ NĂNG CÁ NHÂN - Rèn luyện thói quen",
+        "sourceCell": "B8",
+        "periodCell": "C8"
+      },
+      {
+        "id": "NH-04",
+        "title": "Kỹ năng kiểm soát cảm xúc & giữ động lực",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỸ NĂNG CÁ NHÂN - Rèn luyện thói quen",
+        "sourceCell": "B9",
+        "periodCell": "C9"
+      },
+      {
+        "id": "NH-05",
+        "title": "Chuyên đề: Văn hóa làm việc trong Doanh nghiệp Nhật Bản",
+        "periods": 2,
+        "section": "HỌC PHẦN 1 - KỸ NĂNG CÁ NHÂN - Rèn luyện thói quen",
+        "sourceCell": "B10",
+        "periodCell": "C10"
+      },
+      {
+        "id": "NH-06",
+        "title": "Cơ hội phát triển nghề nghiệp trong ngành Dịch vụ tại Nhật Bản",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - THIẾT KẾ NGHỀ NGHIỆP - Career Design",
+        "sourceCell": "B12",
+        "periodCell": "C12"
+      },
+      {
+        "id": "NH-07",
+        "title": "Hiểu về bản thân\n& Xây dựng lộ trình phát triển nghề nghiệp 5 năm (Career Design)",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - THIẾT KẾ NGHỀ NGHIỆP - Career Design",
+        "sourceCell": "B13",
+        "periodCell": "C13"
+      },
+      {
+        "id": "NH-08",
+        "title": "Thuyết trình Career Design trước lớp",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - THIẾT KẾ NGHỀ NGHIỆP - Career Design",
+        "sourceCell": "B14",
+        "periodCell": "C14"
+      },
+      {
+        "id": "NH-09",
+        "title": "Chuyên đề: Tư duy và triết lý phục vụ Omotenashi",
+        "periods": 2,
+        "section": "HỌC PHẦN 2 - THIẾT KẾ NGHỀ NGHIỆP - Career Design",
+        "sourceCell": "B15",
+        "periodCell": "C15"
+      },
+      {
+        "id": "NH-10",
+        "title": "Kỹ năng giao tiếp trong công việc\n- Xử lý tình huống và giải quyết vấn đề",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - KỸ NĂNG NGHỀ NGHIỆP - Từ nhân viên đến Teamleader",
+        "sourceCell": "B17",
+        "periodCell": "C17"
+      },
+      {
+        "id": "NH-11",
+        "title": "Kỹ năng Báo cáo - Liên lạc - Thảo luận (HORENSO)",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - KỸ NĂNG NGHỀ NGHIỆP - Từ nhân viên đến Teamleader",
+        "sourceCell": "B18",
+        "periodCell": "C18"
+      },
+      {
+        "id": "NH-12",
+        "title": "Các kỹ năng cần có của Teamleader",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - KỸ NĂNG NGHỀ NGHIỆP - Từ nhân viên đến Teamleader",
+        "sourceCell": "B19",
+        "periodCell": "C19"
+      },
+      {
+        "id": "NH-13",
+        "title": "Chuyên đề: Tìm hiểu về tiêu chuẩn HACCP - Quản lý an toàn thực phẩm",
+        "periods": 2,
+        "section": "HỌC PHẦN 3 - KỸ NĂNG NGHỀ NGHIỆP - Từ nhân viên đến Teamleader",
+        "sourceCell": "B20",
+        "periodCell": "C20"
+      },
+      {
+        "id": "NH-14",
+        "title": "Pháp luật & Văn hóa đời sống sinh hoạt hằng ngày tại Nhật Bản",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - VĂN HÓA & ĐỜI SỐNG NHẬT BẢN - Thích nghi với cuộc sống tại Nhật",
+        "sourceCell": "B22",
+        "periodCell": "C22"
+      },
+      {
+        "id": "NH-15",
+        "title": "Quản lý tiết kiệm và chi tiêu",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - VĂN HÓA & ĐỜI SỐNG NHẬT BẢN - Thích nghi với cuộc sống tại Nhật",
+        "sourceCell": "B23",
+        "periodCell": "C23"
+      },
+      {
+        "id": "NH-16",
+        "title": "Chủ động tạo và giữ mối quan hệ - Quan tâm - Chia sẻ - Giúp đỡ",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - VĂN HÓA & ĐỜI SỐNG NHẬT BẢN - Thích nghi với cuộc sống tại Nhật",
+        "sourceCell": "B24",
+        "periodCell": "C24"
+      },
+      {
+        "id": "NH-17",
+        "title": "Tìm kiếm và nuôi dưỡng sở thích lành mạnh",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - VĂN HÓA & ĐỜI SỐNG NHẬT BẢN - Thích nghi với cuộc sống tại Nhật",
+        "sourceCell": "B25",
+        "periodCell": "C25"
+      },
+      {
+        "id": "NH-18",
+        "title": "Kiểm tra kết thúc & Tổng kết khóa học",
+        "periods": 2,
+        "section": "HỌC PHẦN 4 - VĂN HÓA & ĐỜI SỐNG NHẬT BẢN - Thích nghi với cuộc sống tại Nhật",
+        "sourceCell": "B26",
+        "periodCell": "C26"
+      }
+    ],
+    "sheet": "NH4"
+  },
+  {
+    "id": "KS",
+    "name": "Khóa Kỹ sư",
+    "lessons": [
+      {
+        "id": "KS-01",
+        "title": "[Khai giảng] - Hiểu về chương trình Kỹ sư của Esuhai\nTại sao cần phải rèn luyện kỹ năng?",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B5",
+        "periodCell": "C5"
+      },
+      {
+        "id": "KS-02",
+        "title": "Thói quen tận dụng thời gian một cách có ích",
+        "periods": 2,
+        "section": "HP1. TIẾP CẬN - RÈN LUYỆN THÓI QUEN TỐT",
+        "sourceCell": "B7",
+        "periodCell": "C7"
+      },
+      {
+        "id": "KS-03",
+        "title": "Thói quen xây dựng tác phong nghiêm túc trong học tập và làm việc",
+        "periods": 2,
+        "section": "HP1. TIẾP CẬN - RÈN LUYỆN THÓI QUEN TỐT",
+        "sourceCell": "B8",
+        "periodCell": "C8"
+      },
+      {
+        "id": "KS-04",
+        "title": "Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu",
+        "periods": 2,
+        "section": "HP1. TIẾP CẬN - RÈN LUYỆN THÓI QUEN TỐT",
+        "sourceCell": "B9",
+        "periodCell": "C9"
+      },
+      {
+        "id": "KS-05",
+        "title": "Rèn luyện tính kỷ luật & tinh thần vượt khó",
+        "periods": 2,
+        "section": "HP1. TIẾP CẬN - RÈN LUYỆN THÓI QUEN TỐT",
+        "sourceCell": "B10",
+        "periodCell": "C10"
+      },
+      {
+        "id": "KS-06",
+        "title": "Chân dung một Kỹ sư thực thụ",
+        "periods": 2,
+        "section": "HP2. THIẾT KẾ HÀNH TRÌNH PHÁT TRIỂN SỰ NGHIỆP - CAREER DESIGN",
+        "sourceCell": "B12",
+        "periodCell": "C12"
+      },
+      {
+        "id": "KS-07",
+        "title": "Thiết kế hành trình phát triển nghề nghiệp - Career Design",
+        "periods": 2,
+        "section": "HP2. THIẾT KẾ HÀNH TRÌNH PHÁT TRIỂN SỰ NGHIỆP - CAREER DESIGN",
+        "sourceCell": "B13",
+        "periodCell": "C13"
+      },
+      {
+        "id": "KS-08",
+        "title": "Nhà tuyển dụng cần gì ở một Kỹ sư người VN sang NB làm việc",
+        "periods": 2,
+        "section": "HP2. THIẾT KẾ HÀNH TRÌNH PHÁT TRIỂN SỰ NGHIỆP - CAREER DESIGN",
+        "sourceCell": "B14",
+        "periodCell": "C14"
+      },
+      {
+        "id": "KS-09",
+        "title": "Thuyết trình trước lớp Career Design của bản thân",
+        "periods": 2,
+        "section": "HP2. THIẾT KẾ HÀNH TRÌNH PHÁT TRIỂN SỰ NGHIỆP - CAREER DESIGN",
+        "sourceCell": "B15",
+        "periodCell": "C15"
+      },
+      {
+        "id": "KS-10",
+        "title": "Triển khai các chủ đề HP3\n- Kỹ năng cần có trong môi trường làm việc Nhật Bản",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang NB làm việc trong môi trường doanh nghiệp NB.",
+        "sourceCell": "B18",
+        "periodCell": "C18"
+      },
+      {
+        "id": "KS-11",
+        "title": "Thói quen làm việc nhóm - Phối hợp với người khác trong công việc",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang NB làm việc trong môi trường doanh nghiệp NB.",
+        "sourceCell": "B19",
+        "periodCell": "C19"
+      },
+      {
+        "id": "KS-12",
+        "title": "Thói quen chủ động báo cáo - liên lạc - xác nhận trong công việc",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang NB làm việc trong môi trường doanh nghiệp NB.",
+        "sourceCell": "B20",
+        "periodCell": "C20"
+      },
+      {
+        "id": "KS-13",
+        "title": "Thói quen luôn học hỏi, nâng cấp bản thân - Dám đặt câu hỏi, dám đề xuất cải tiến",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang NB làm việc trong môi trường doanh nghiệp NB.",
+        "sourceCell": "B21",
+        "periodCell": "C21"
+      },
+      {
+        "id": "KS-14",
+        "title": "Như thế nào là một Kỹ sư có Q-C-D tốt",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang NB làm việc trong môi trường doanh nghiệp NB.",
+        "sourceCell": "B22",
+        "periodCell": "C22"
+      },
+      {
+        "id": "KS-15",
+        "title": "Triển khai các chủ đề HP4\n- Văn hóa sinh hoạt trong đời sống hằng ngày tại Nhật Bản",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang sống và sinh hoạt tại Nhật Bản",
+        "sourceCell": "B25",
+        "periodCell": "C25"
+      },
+      {
+        "id": "KS-16",
+        "title": "Văn hóa đời sống sinh hoạt hằng ngày tại Nhật Bản",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang sống và sinh hoạt tại Nhật Bản",
+        "sourceCell": "B26",
+        "periodCell": "C26"
+      },
+      {
+        "id": "KS-17",
+        "title": "Thói quen quản lý tiết kiệm và chi tiêu hợp lý",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang sống và sinh hoạt tại Nhật Bản",
+        "sourceCell": "B27",
+        "periodCell": "C27"
+      },
+      {
+        "id": "KS-18",
+        "title": "Thói quen chủ động tạo và giữ mối quan hệ\nQuan tâm - Chia sẻ - Giúp đỡ người khác",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang sống và sinh hoạt tại Nhật Bản",
+        "sourceCell": "B28",
+        "periodCell": "C28"
+      },
+      {
+        "id": "KS-19",
+        "title": "Thói quen tìm kiếm và nuôi dưỡng sở thích lành mạnh",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang sống và sinh hoạt tại Nhật Bản",
+        "sourceCell": "B29",
+        "periodCell": "C29"
+      },
+      {
+        "id": "KS-20",
+        "title": "[Tổng kết]\n- Báo cáo tiến trình rèn luyện thói quen tốt của bản thân\n- Kiểm tra kết thúc môn học",
+        "periods": 2,
+        "section": "Học viên chia thành 4 nhóm chuẩn bị các đề tài sau.\nTất cả đều cần liên hệ đến một kỹ sư sẽ sang sống và sinh hoạt tại Nhật Bản",
+        "sourceCell": "B30",
+        "periodCell": "C30"
+      }
+    ],
+    "sheet": "KỸ SƯ new"
+  },
+  {
+    "id": "KTN-CK",
+    "name": "Khóa KTN ngành Cơ khí-Xây dựng-Khác",
+    "lessons": [
+      {
+        "id": "KTN-CK-01",
+        "title": "Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B5",
+        "periodCell": "C5"
+      },
+      {
+        "id": "KTN-CK-02",
+        "title": "GDTC_Lưu ý về các chấn thương hay gặp phải theo từng ngành nghề công việc. (Lý thuyết)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B6",
+        "periodCell": "C6"
+      },
+      {
+        "id": "KTN-CK-03",
+        "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B7",
+        "periodCell": "C7"
+      },
+      {
+        "id": "KTN-CK-04",
+        "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề thực tập. Cơ hội phát triển trong tương lai. (P1)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B8",
+        "periodCell": "C8"
+      },
+      {
+        "id": "KTN-CK-05",
+        "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề thực tập. Cơ hội phát triển trong tương lai. (P2)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B9",
+        "periodCell": "C9"
+      },
+      {
+        "id": "KTN-CK-06",
+        "title": "GDTC_Hướng dẫn động tác, thao tác làm việc an toàn của ngành nghề thực tập. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B10",
+        "periodCell": "C10"
+      },
+      {
+        "id": "KTN-CK-07",
+        "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #1",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B11",
+        "periodCell": "C11"
+      },
+      {
+        "id": "KTN-CK-08",
+        "title": "Kỹ năng_Cuộc sống tập thể, Vấn đề cá nhân trách nhiệm tập thể.",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B12",
+        "periodCell": "C12"
+      },
+      {
+        "id": "KTN-CK-09",
+        "title": "Kỹ năng_Áp dụng 5S trong công việc để đảm bảo an toàn lao động và đảm bảo an toàn lao động",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B13",
+        "periodCell": "C13"
+      },
+      {
+        "id": "KTN-CK-10",
+        "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B14",
+        "periodCell": "C14"
+      },
+      {
+        "id": "KTN-CK-11",
+        "title": "Kỹ năng_ Hướng dẫn Tiêu chuẩn Kỹ thuật (Việt Nam + Nhật Bản) về ngành nghề",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B15",
+        "periodCell": "C15"
+      },
+      {
+        "id": "KTN-CK-12",
+        "title": "Kỹ năng_Yêu cầu để làm tốt công việc ngành nghề thực tập.\nKiến thức, chuyên môn tích lũy trong thời gian thực tập",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B16",
+        "periodCell": "C16"
+      },
+      {
+        "id": "KTN-CK-13",
+        "title": "Kỹ năng_Áp dụng QCD vào công việc ngành nghề thực tập\nNhư thế nào là một nhân viên có QCD tốt?",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B17",
+        "periodCell": "C17"
+      },
+      {
+        "id": "KTN-CK-14",
+        "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B18",
+        "periodCell": "C18"
+      },
+      {
+        "id": "KTN-CK-15",
+        "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #2",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B19",
+        "periodCell": "C19"
+      },
+      {
+        "id": "KTN-CK-16",
+        "title": "Kỹ năng_Kiểm tra kết thúc khóa học",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B20",
+        "periodCell": "C20"
+      },
+      {
+        "id": "KTN-CK-17",
+        "title": "GDTC_Video bổ trợ tại nhà",
+        "periods": 1,
+        "section": "",
+        "sourceCell": "B21",
+        "periodCell": "D21"
+      }
+    ],
+    "sheet": "CK-XD-KHÁC"
+  },
+  {
+    "id": "KTN-TP",
+    "name": "Khóa KTN Thực phẩm-Nông nghiệp",
+    "lessons": [
+      {
+        "id": "KTN-TP-01",
+        "title": "Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B5",
+        "periodCell": "C5"
+      },
+      {
+        "id": "KTN-TP-02",
+        "title": "GDTC_Lưu ý về các chấn thương hay gặp phải theo từng ngành nghề công việc. (Lý thuyết)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B6",
+        "periodCell": "C6"
+      },
+      {
+        "id": "KTN-TP-03",
+        "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B7",
+        "periodCell": "C7"
+      },
+      {
+        "id": "KTN-TP-04",
+        "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề thực tập (P1)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B8",
+        "periodCell": "C8"
+      },
+      {
+        "id": "KTN-TP-05",
+        "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề thực tập (P2)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B9",
+        "periodCell": "C9"
+      },
+      {
+        "id": "KTN-TP-06",
+        "title": "GDTC_Hướng dẫn động tác, thao tác làm việc an toàn của ngành nghề thực tập. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B10",
+        "periodCell": "C10"
+      },
+      {
+        "id": "KTN-TP-07",
+        "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #1",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B11",
+        "periodCell": "C11"
+      },
+      {
+        "id": "KTN-TP-08",
+        "title": "Kỹ năng_Cuộc sống tập thể, Vấn đề cá nhân trách nhiệm tập thể.",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B12",
+        "periodCell": "C12"
+      },
+      {
+        "id": "KTN-TP-09",
+        "title": "Kỹ năng_Áp dụng 5S trong công việc để đảm bảo an toàn lao động và đảm bảo an toàn lao động",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B13",
+        "periodCell": "C13"
+      },
+      {
+        "id": "KTN-TP-10",
+        "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập.\n(*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B14",
+        "periodCell": "C14"
+      },
+      {
+        "id": "KTN-TP-11",
+        "title": "Kỹ năng_Tiêu chuẩn HACCP cơ bản (P1)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B15",
+        "periodCell": "C15"
+      },
+      {
+        "id": "KTN-TP-12",
+        "title": "Kỹ năng_Tiêu chuẩn HACCP cơ bản (P2)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B16",
+        "periodCell": "C16"
+      },
+      {
+        "id": "KTN-TP-13",
+        "title": "Kỹ năng_Áp dụng QCD vào công việc ngành nghề thực tập\nNhư thế nào là một nhân viên có QCD tốt?",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B17",
+        "periodCell": "C17"
+      },
+      {
+        "id": "KTN-TP-14",
+        "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B18",
+        "periodCell": "C18"
+      },
+      {
+        "id": "KTN-TP-15",
+        "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #2",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B19",
+        "periodCell": "C19"
+      },
+      {
+        "id": "KTN-TP-16",
+        "title": "Kỹ năng_Kiểm tra kết thúc khóa học",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B20",
+        "periodCell": "C20"
+      },
+      {
+        "id": "KTN-TP-17",
+        "title": "GDTC_Video bổ trợ tại nhà",
+        "periods": 1,
+        "section": "",
+        "sourceCell": "B21",
+        "periodCell": "D21"
+      }
+    ],
+    "sheet": "TP-NN"
+  },
+  {
+    "id": "KTN-DV",
+    "name": "Khóa KTN Dịch vụ",
+    "lessons": [
+      {
+        "id": "KTN-DV-01",
+        "title": "Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B5",
+        "periodCell": "C5"
+      },
+      {
+        "id": "KTN-DV-02",
+        "title": "GDTC_Lưu ý về các chấn thương hay gặp phải theo từng ngành nghề công việc. (Lý thuyết)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B6",
+        "periodCell": "C6"
+      },
+      {
+        "id": "KTN-DV-03",
+        "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B7",
+        "periodCell": "C7"
+      },
+      {
+        "id": "KTN-DV-04",
+        "title": "Kỹ năng_Văn hóa phục vụ khách hàng của người Nhật\n& Tiêu chuẩn ngành nghề Dịch vụ/Phục vụ tại Nhật Bản.",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B8",
+        "periodCell": "C8"
+      },
+      {
+        "id": "KTN-DV-05",
+        "title": "Kỹ năng_Hiểu về Omotenashi và ứng dụng vào công việc hàng ngày",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B9",
+        "periodCell": "C9"
+      },
+      {
+        "id": "KTN-DV-06",
+        "title": "GDTC_Hướng dẫn động tác, thao tác làm việc an toàn của ngành nghề thực tập. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B10",
+        "periodCell": "C10"
+      },
+      {
+        "id": "KTN-DV-07",
+        "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #1",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B11",
+        "periodCell": "C11"
+      },
+      {
+        "id": "KTN-DV-08",
+        "title": "Kỹ năng_Cuộc sống tập thể, Vấn đề cá nhân trách nhiệm tập thể.",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B12",
+        "periodCell": "C12"
+      },
+      {
+        "id": "KTN-DV-09",
+        "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề\nDịch vụ/Phục vụ tại Nhật Bản",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B13",
+        "periodCell": "C13"
+      },
+      {
+        "id": "KTN-DV-10",
+        "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập.\n(*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B14",
+        "periodCell": "C14"
+      },
+      {
+        "id": "KTN-DV-11",
+        "title": "Kỹ năng_An toàn lao động và sức khỏe tại nơi làm việc",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B15",
+        "periodCell": "C15"
+      },
+      {
+        "id": "KTN-DV-12",
+        "title": "Kỹ năng_Lưu ý khi sử dụng công cụ, các loại hóa chất\ntrong công việc hằng ngày và tuân thủ 5S",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B16",
+        "periodCell": "C16"
+      },
+      {
+        "id": "KTN-DV-13",
+        "title": "Kỹ năng_Cơ hội phát triển sự nghiệp trong ngành Dịch vụ/Phục vụ\ntại Việt Nam và Nhật Bản",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B17",
+        "periodCell": "C17"
+      },
+      {
+        "id": "KTN-DV-14",
+        "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc. (*Mặc quần thể dục)",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B18",
+        "periodCell": "C18"
+      },
+      {
+        "id": "KTN-DV-15",
+        "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #2",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B19",
+        "periodCell": "C19"
+      },
+      {
+        "id": "KTN-DV-16",
+        "title": "Kỹ năng_Kiểm tra kết thúc khóa học",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B20",
+        "periodCell": "C20"
+      },
+      {
+        "id": "KTN-DV-17",
+        "title": "Vai trò của một Teamleader & Teamwork - Làm việc nhóm",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B21",
+        "periodCell": "C21"
+      },
+      {
+        "id": "KTN-DV-18",
+        "title": "GDTC_Video bổ trợ tại nhà",
+        "periods": 2,
+        "section": "",
+        "sourceCell": "B22",
+        "periodCell": "D22"
+      }
+    ],
+    "sheet": "DỊCH VỤ"
+  }
+]

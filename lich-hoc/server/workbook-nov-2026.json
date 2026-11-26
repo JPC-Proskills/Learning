@@ -1,0 +1,2709 @@
+{
+  "schemaVersion": 1,
+  "rosterVersion": 1,
+  "classes": [
+    {
+      "id": "kien-thuc-nghe-84a",
+      "name": "Kiến thức nghề 84A",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-TP"
+    },
+    {
+      "id": "kien-thuc-nghe-86b",
+      "name": "Kiến thức nghề 86B",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-TP"
+    },
+    {
+      "id": "cn-ttlk-60",
+      "name": "CN/TTLK 60",
+      "active": true,
+      "baseline": 0,
+      "programId": ""
+    },
+    {
+      "id": "lop-trung-cap-jpc",
+      "name": "LỚP TRUNG CẤP JPC",
+      "active": true,
+      "baseline": 0,
+      "programId": ""
+    },
+    {
+      "id": "e698",
+      "name": "E698",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "kien-thuc-nghe-85b",
+      "name": "Kiến thức nghề 85B",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-CK"
+    },
+    {
+      "id": "kien-thuc-nghe-84b",
+      "name": "Kiến thức nghề 84B",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-TP"
+    },
+    {
+      "id": "e695",
+      "name": "E695",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "kien-thuc-nghe-85a",
+      "name": "Kiến thức nghề 85A",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-CK"
+    },
+    {
+      "id": "e705",
+      "name": "E705",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e699",
+      "name": "E699",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e709",
+      "name": "E709",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "ks67",
+      "name": "KS67",
+      "active": true,
+      "baseline": 0,
+      "programId": "KS"
+    },
+    {
+      "id": "e693",
+      "name": "E693",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e697",
+      "name": "E697",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e694",
+      "name": "E694",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "ks65",
+      "name": "KS65",
+      "active": true,
+      "baseline": 0,
+      "programId": "KS"
+    },
+    {
+      "id": "e696",
+      "name": "E696",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "kien-thuc-nghe-87a",
+      "name": "Kiến thức nghề 87A",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-CK"
+    },
+    {
+      "id": "e702",
+      "name": "E702",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "kien-thuc-nghe-86a",
+      "name": "Kiến thức nghề 86A",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-TP"
+    },
+    {
+      "id": "e703",
+      "name": "E703",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "gy4",
+      "name": "GY4",
+      "active": true,
+      "baseline": 0,
+      "programId": ""
+    },
+    {
+      "id": "e704",
+      "name": "E704",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e706",
+      "name": "E706",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e707",
+      "name": "E707",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e700",
+      "name": "E700",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "lhs29",
+      "name": "LHS29",
+      "active": true,
+      "baseline": 0,
+      "programId": ""
+    },
+    {
+      "id": "e691",
+      "name": "E691",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "kien-thuc-nghe-87b",
+      "name": "Kiến thức nghề 87B",
+      "active": true,
+      "baseline": 0,
+      "programId": "KTN-CK"
+    },
+    {
+      "id": "e701",
+      "name": "E701",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "hr10",
+      "name": "HR10",
+      "active": true,
+      "baseline": 0,
+      "programId": ""
+    },
+    {
+      "id": "e689",
+      "name": "E689",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e690",
+      "name": "E690",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    },
+    {
+      "id": "e692",
+      "name": "E692",
+      "active": true,
+      "baseline": 0,
+      "programId": "TTS"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "gv-gdtc",
+      "name": "GV GDTC",
+      "active": true
+    },
+    {
+      "id": "thay-dang-khoa",
+      "name": "Thầy Đăng Khoa",
+      "active": true
+    },
+    {
+      "id": "co-tran-thi",
+      "name": "Cô Trần Thi",
+      "active": true
+    },
+    {
+      "id": "co-kim-dung",
+      "name": "Cô Kim Dung",
+      "active": true
+    },
+    {
+      "id": "co-quynh-anh",
+      "name": "Cô Quỳnh Anh",
+      "active": true
+    },
+    {
+      "id": "co-nguyet-quynh",
+      "name": "Cô Nguyệt Quỳnh",
+      "active": true
+    },
+    {
+      "id": "co-le-uyen",
+      "name": "Cô Lê Uyên",
+      "active": true
+    },
+    {
+      "id": "co-long-ngan",
+      "name": "Cô Long Ngân",
+      "active": true
+    },
+    {
+      "id": "co-le-uyen-co-quynh-anh",
+      "name": "Cô Lê Uyên - Cô Quỳnh Anh",
+      "active": true
+    },
+    {
+      "id": "xuan-thuy",
+      "name": "Xuân Thủy",
+      "active": true
+    },
+    {
+      "id": "co-tran-thi-co-kim-dung",
+      "name": "Cô Trần Thi - Cô Kim Dung",
+      "active": true
+    }
+  ],
+  "rooms": [
+    {
+      "id": "au-co-201",
+      "name": "201",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-304",
+      "name": "304",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "au-co-702",
+      "name": "702",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "au-co-202",
+      "name": "202",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-404",
+      "name": "404",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "au-co-405",
+      "name": "405",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "au-co-301",
+      "name": "301",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-407",
+      "name": "407",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "ab1-307",
+      "name": "307",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "au-co-204",
+      "name": "204",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "au-co-203",
+      "name": "203",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab2-512",
+      "name": "512",
+      "campus": "AB2",
+      "active": true
+    },
+    {
+      "id": "au-co-402",
+      "name": "402",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "au-co-401",
+      "name": "401",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-401",
+      "name": "401",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "au-co-305",
+      "name": "305",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "au-co-303",
+      "name": "303",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-305",
+      "name": "305",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "au-co-304",
+      "name": "304",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab2-404",
+      "name": "404",
+      "campus": "AB2",
+      "active": true
+    },
+    {
+      "id": "au-co-302",
+      "name": "302",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-301",
+      "name": "301",
+      "campus": "AB1",
+      "active": true
+    },
+    {
+      "id": "au-co-407",
+      "name": "407",
+      "campus": "Âu Cơ",
+      "active": true
+    },
+    {
+      "id": "ab1-302",
+      "name": "302",
+      "campus": "AB1",
+      "active": true
+    }
+  ],
+  "weeks": [
+    {
+      "id": "week-2026-11-09",
+      "start": "2026-11-09",
+      "entries": [
+        {
+          "id": "c11-kien-thuc-nghe-84a",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84a",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C11",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "d15-cn-ttlk-60",
+          "day": 0,
+          "start": 3,
+          "end": 4,
+          "title": "Đào tạo chuyên đề Insight\nChuyên đề: 4 ĐỨA CON TRONG MỘT CON NGƯỜI",
+          "classId": "cn-ttlk-60",
+          "teacherId": "co-quynh-anh",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "D15",
+            "originalRoom": "ONLINE Phòng 512 - AB2"
+          },
+          "locationText": "ONLINE Phòng 512 - AB2"
+        },
+        {
+          "id": "c19-e694",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "Nhóm thói quen hợp tác và làm việc nhóm\nC23. Thói quen phối hợp với người khác trong công việc\nC11. Thói quen chủ động liên lạc, báo cáo và xác nhận",
+          "classId": "e694",
+          "teacherId": "co-tran-thi",
+          "room": "307",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C19",
+            "originalRoom": "Phòng 307 - AB1"
+          },
+          "lessonId": "TTS-16",
+          "roomId": "ab1-307",
+          "locationText": "Phòng 307 - AB1"
+        },
+        {
+          "id": "f19-e699",
+          "day": 0,
+          "start": 7,
+          "end": 8,
+          "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+          "classId": "e699",
+          "teacherId": "co-quynh-anh",
+          "room": "404",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "F19",
+            "originalRoom": "Phòng 404 - AB2"
+          },
+          "lessonId": "TTS-13",
+          "roomId": "ab2-404",
+          "locationText": "Phòng 404 - AB2"
+        },
+        {
+          "id": "d23-e707",
+          "day": 0,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen rèn tác phong cơ bản\nC01. Thói quen chủ động chào hỏi với gương mặt thân thiện, tươi sáng\nC03. Thói quen xin lỗi và cảm ơn\nC04. Thói quen thực hiện memo - ghi chép",
+          "classId": "e707",
+          "teacherId": "co-le-uyen",
+          "room": "302",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "D23",
+            "originalRoom": "Phòng 302 - ÂU CƠ"
+          },
+          "lessonId": "TTS-03",
+          "roomId": "au-co-302",
+          "locationText": "Phòng 302 - ÂU CƠ"
+        },
+        {
+          "id": "g23-e705",
+          "day": 0,
+          "start": 9,
+          "end": 10,
+          "title": "Chuyên đề: BẦU SỮA NUÔI CON",
+          "classId": "e705",
+          "teacherId": "co-tran-thi",
+          "room": "204",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "G23",
+            "originalRoom": "Phòng 204 - ÂU CƠ"
+          },
+          "roomId": "au-co-204",
+          "locationText": "Phòng 204 - ÂU CƠ"
+        },
+        {
+          "id": "h23-e705",
+          "day": 0,
+          "start": 11,
+          "end": 12,
+          "title": "Nhóm thói quen quản lý thời gian\nC09. Thói quen tận dụng thời gian một cách có ích\nC20. Sử dụng mạng xã hội một cách có ích\nC22. Thói quen phân biệt được (tin) thật và giả",
+          "classId": "e705",
+          "teacherId": "co-tran-thi",
+          "room": "204",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "H23",
+            "originalRoom": "Phòng 204 - ÂU CƠ"
+          },
+          "lessonId": "TTS-07",
+          "roomId": "au-co-204",
+          "locationText": "Phòng 204 - ÂU CƠ"
+        },
+        {
+          "id": "d32-e700",
+          "day": 1,
+          "start": 3,
+          "end": 4,
+          "title": "Chuyên đề: 4 ĐỨA CON TRONG MỘT CON NGƯỜI",
+          "classId": "e700",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "D32",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "e32-e703",
+          "day": 1,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "e703",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E32",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "TTS-08",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "g32-e695",
+          "day": 1,
+          "start": 9,
+          "end": 10,
+          "title": "Quy định Công ty, KTX, Hiệp hội",
+          "classId": "e695",
+          "teacherId": "co-quynh-anh",
+          "room": "305",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "G32",
+            "originalRoom": "Phòng 305 - ÂU CƠ"
+          },
+          "lessonId": "TTS-23",
+          "roomId": "au-co-305",
+          "locationText": "Phòng 305 - ÂU CƠ"
+        },
+        {
+          "id": "h32-e695",
+          "day": 1,
+          "start": 11,
+          "end": 12,
+          "title": "Nhận diện những thủ đoạn lợi dụng, lừa đảo",
+          "classId": "e695",
+          "teacherId": "co-quynh-anh",
+          "room": "305",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "H32",
+            "originalRoom": "Phòng 305 - ÂU CƠ"
+          },
+          "lessonId": "TTS-24",
+          "roomId": "au-co-305",
+          "locationText": "Phòng 305 - ÂU CƠ"
+        },
+        {
+          "id": "f36-e701",
+          "day": 1,
+          "start": 7,
+          "end": 8,
+          "title": "Chuyên đề: 4 ĐỨA CON TRONG MỘT CON NGƯỜI",
+          "classId": "e701",
+          "teacherId": "co-long-ngan",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "F36",
+            "originalRoom": "Phòng 512 - AB2"
+          },
+          "roomId": "ab2-512",
+          "locationText": "Phòng 512 - AB2",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c40-e697",
+          "day": 1,
+          "start": 1,
+          "end": 2,
+          "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 3\nBài tập về nhà: Tự học từ Video",
+          "classId": "e697",
+          "teacherId": "co-le-uyen",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C40",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-15",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1"
+        },
+        {
+          "id": "e40-lhs29",
+          "day": 1,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý thời gian\nC09. Thói quen tận dụng thời gian một cách có ích\nC20. Sử dụng mạng xã hội một cách có ích\nC22. Thói quen phân biệt được (tin) thật và giả",
+          "classId": "lhs29",
+          "teacherId": "co-long-ngan",
+          "room": "301",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E40",
+            "originalRoom": "Phòng 301 - AB1"
+          },
+          "roomId": "ab1-301",
+          "locationText": "Phòng 301 - AB1"
+        },
+        {
+          "id": "f44-e691",
+          "day": 1,
+          "start": 7,
+          "end": 8,
+          "title": "Thực hành kỹ năng thói quen #4\nBài tập về nhà: Tự học từ Video",
+          "classId": "e691",
+          "teacherId": "co-quynh-anh",
+          "room": "204",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "F44",
+            "originalRoom": "Phòng 204 - ÂU CƠ"
+          },
+          "roomId": "au-co-204",
+          "locationText": "Phòng 204 - ÂU CƠ"
+        },
+        {
+          "id": "e49-kien-thuc-nghe-85b",
+          "day": 2,
+          "start": 5,
+          "end": 6,
+          "title": "Kỹ năng_Yêu cầu để làm tốt công việc ngành nghề thực tập.\nKiến thức, chuyên môn tích lũy trong thời gian thực tập",
+          "classId": "kien-thuc-nghe-85b",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E49",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-12",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "f49-kien-thuc-nghe-85b",
+          "day": 2,
+          "start": 7,
+          "end": 8,
+          "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #2",
+          "classId": "kien-thuc-nghe-85b",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "F49",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-15",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "e53-kien-thuc-nghe-84b",
+          "day": 2,
+          "start": 5,
+          "end": 6,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84b",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E53",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "f53-kien-thuc-nghe-84b",
+          "day": 2,
+          "start": 7,
+          "end": 8,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84b",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "F53",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "c58-kien-thuc-nghe-85a",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #2\nKỹ năng_Kiểm tra kết thúc khóa học",
+          "classId": "kien-thuc-nghe-85a",
+          "teacherId": "co-le-uyen",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C58",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-15",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "c62-kien-thuc-nghe-84a",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84a",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C62",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "e70-ks67",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Rèn luyện tính kỷ luật & tinh thần vượt khó",
+          "classId": "ks67",
+          "teacherId": "co-nguyet-quynh",
+          "room": "407",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E70",
+            "originalRoom": "Phòng 407 - ÂU CƠ"
+          },
+          "lessonId": "KS-05",
+          "roomId": "au-co-407",
+          "locationText": "Phòng 407 - ÂU CƠ"
+        },
+        {
+          "id": "e74-ks65",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Triển khai các chủ đề HP3\n- Kỹ năng cần có trong môi trường làm việc Nhật Bản",
+          "classId": "ks65",
+          "teacherId": "thay-dang-khoa",
+          "room": "202",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E74",
+            "originalRoom": "Phòng 202 - ÂU CƠ"
+          },
+          "lessonId": "KS-10",
+          "roomId": "au-co-202",
+          "locationText": "Phòng 202 - ÂU CƠ"
+        },
+        {
+          "id": "f74-e696",
+          "day": 3,
+          "start": 7,
+          "end": 8,
+          "title": "Những đặc sắc trong văn hóa sinh hoạt tại Nhật Bản_Phần 1",
+          "classId": "e696",
+          "teacherId": "thay-dang-khoa",
+          "room": "203",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "F74",
+            "originalRoom": "Phòng 203 - ÂU CƠ"
+          },
+          "lessonId": "TTS-20",
+          "roomId": "au-co-203",
+          "locationText": "Phòng 203 - ÂU CƠ"
+        },
+        {
+          "id": "e78-e689",
+          "day": 3,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e689",
+          "teacherId": "co-tran-thi-co-kim-dung",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E78",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-09-e78"
+        },
+        {
+          "id": "e78-e690",
+          "day": 3,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e690",
+          "teacherId": "co-tran-thi-co-kim-dung",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E78",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-09-e78"
+        },
+        {
+          "id": "e78-e691",
+          "day": 3,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e691",
+          "teacherId": "co-tran-thi-co-kim-dung",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E78",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-09-e78"
+        },
+        {
+          "id": "e78-e692",
+          "day": 3,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e692",
+          "teacherId": "co-tran-thi-co-kim-dung",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E78",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-09-e78"
+        },
+        {
+          "id": "e84-e702",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "e702",
+          "teacherId": "co-le-uyen",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "E84",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "TTS-08",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "d92-gy4",
+          "day": 4,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+          "classId": "gy4",
+          "teacherId": "co-kim-dung",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "D92",
+            "originalRoom": "Phòng 512 - AB2"
+          },
+          "roomId": "ab2-512",
+          "locationText": "Phòng 512 - AB2",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c96-e706",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Nhóm thói quen rèn tác phong cơ bản\nC01. Thói quen chủ động chào hỏi với gương mặt thân thiện, tươi sáng\nC03. Thói quen xin lỗi và cảm ơn\nC04. Thói quen thực hiện memo - ghi chép",
+          "classId": "e706",
+          "teacherId": "co-quynh-anh",
+          "room": "203",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C96",
+            "originalRoom": "Phòng 203 - ÂU CƠ"
+          },
+          "lessonId": "TTS-03",
+          "roomId": "au-co-203",
+          "locationText": "Phòng 203 - ÂU CƠ"
+        },
+        {
+          "id": "d96-e704",
+          "day": 4,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen quản lý thời gian\nC09. Thói quen tận dụng thời gian một cách có ích\nC20. Sử dụng mạng xã hội một cách có ích\nC22. Thói quen phân biệt được (tin) thật và giả",
+          "classId": "e704",
+          "teacherId": "co-tran-thi",
+          "room": "302",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "D96",
+            "originalRoom": "Phòng 302 - AB1"
+          },
+          "lessonId": "TTS-07",
+          "roomId": "ab1-302",
+          "locationText": "Phòng 302 - AB1"
+        },
+        {
+          "id": "c100-e698",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 3\nBài tập về nhà: Tự học từ Video",
+          "classId": "e698",
+          "teacherId": "co-kim-dung",
+          "room": "407",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "C100",
+            "originalRoom": "Phòng 407 - AB1"
+          },
+          "lessonId": "TTS-15",
+          "roomId": "ab1-407",
+          "locationText": "Phòng 407 - AB1"
+        },
+        {
+          "id": "d100-e693",
+          "day": 4,
+          "start": 3,
+          "end": 4,
+          "title": "Pháp luật Nhật Bản & Việt Nam mà TTS cần hiểu rõ",
+          "classId": "e693",
+          "teacherId": "co-le-uyen",
+          "room": "304",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T02 - THÁNG 11",
+            "cell": "D100",
+            "originalRoom": "Phòng 304 - AB1"
+          },
+          "lessonId": "TTS-22",
+          "roomId": "ab1-304",
+          "locationText": "Phòng 304 - AB1"
+        }
+      ],
+      "greetings": [
+        {
+          "id": "C80-long-ngan",
+          "day": 4,
+          "startTime": "07:30",
+          "endTime": "07:45",
+          "teacherId": "co-long-ngan",
+          "campus": "AB1",
+          "note": "",
+          "rotate": false,
+          "rotationTeacherIds": []
+        },
+        {
+          "id": "E80-tran-thi",
+          "day": 4,
+          "startTime": "12:45",
+          "endTime": "13:00",
+          "teacherId": "co-tran-thi",
+          "campus": "AB1",
+          "note": "",
+          "rotate": false,
+          "rotationTeacherIds": []
+        }
+      ]
+    },
+    {
+      "id": "week-2026-11-16",
+      "start": "2026-11-16",
+      "entries": [
+        {
+          "id": "f7-e691",
+          "day": 0,
+          "start": 7,
+          "end": 8,
+          "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 4\nBài tập về nhà: Tự học từ Video",
+          "classId": "e691",
+          "teacherId": "co-quynh-anh",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F7",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "c11-kien-thuc-nghe-84a",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Báo cáo tiến độ Nhóm gắn kết #2",
+          "classId": "kien-thuc-nghe-84a",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C11",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-15",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "e11-kien-thuc-nghe-86b",
+          "day": 0,
+          "start": 5,
+          "end": 6,
+          "title": "Kỹ năng_Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+          "classId": "kien-thuc-nghe-86b",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E11",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-01",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "(Cô Long Ngân phổ biến hồ sơ cuối giờ)"
+        },
+        {
+          "id": "f11-kien-thuc-nghe-86b",
+          "day": 0,
+          "start": 7,
+          "end": 8,
+          "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+          "classId": "kien-thuc-nghe-86b",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F11",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-03",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "(Cô Long Ngân phổ biến hồ sơ cuối giờ)"
+        },
+        {
+          "id": "d15-cn-ttlk-60",
+          "day": 0,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen quản lý thời gian\nC09. Thói quen tận dụng thời gian một cách có ích\nC20. Sử dụng mạng xã hội một cách có ích\nC22. Thói quen phân biệt được (tin) thật và giả",
+          "classId": "cn-ttlk-60",
+          "teacherId": "co-quynh-anh",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "D15",
+            "originalRoom": "ONLINE Phòng 512 - AB2"
+          },
+          "locationText": "ONLINE Phòng 512 - AB2"
+        },
+        {
+          "id": "c19-e694",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "Nhóm thói quen xây dựng và phát triển mối quan hệ\nC12. Thói quen chủ động tạo và giữ mối quan hệ\nC18. Thói quen luôn quan tâm, chia sẻ, giúp đỡ với người khác\nC21. Thói quen phân biệt được tốt xấu, đúng sai",
+          "classId": "e694",
+          "teacherId": "co-tran-thi",
+          "room": "407",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C19",
+            "originalRoom": "Phòng 407 - AB1"
+          },
+          "lessonId": "TTS-17",
+          "roomId": "ab1-407",
+          "locationText": "Phòng 407 - AB1"
+        },
+        {
+          "id": "c23-e707",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "Nhóm thói quen rèn tính kỷ luật và tuân thủ\nC02. Thói quen tuân thủ kỷ luật\nC13. Thói quen giữ đúng lời hứa và cam kết\nC25. Thói quen tránh tối đa không vi phạm pháp luật, lương tâm và đạo đức",
+          "classId": "e707",
+          "teacherId": "co-le-uyen",
+          "room": "305",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C23",
+            "originalRoom": "Phòng 305 - ÂU CƠ"
+          },
+          "lessonId": "TTS-04",
+          "roomId": "au-co-305",
+          "locationText": "Phòng 305 - ÂU CƠ"
+        },
+        {
+          "id": "c28-kien-thuc-nghe-87a",
+          "day": 1,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+          "classId": "kien-thuc-nghe-87a",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C28",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-01",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ",
+          "lessonNote": "(Cô Long Ngân phổ biến hồ sơ cuối giờ)"
+        },
+        {
+          "id": "e28-kien-thuc-nghe-87b",
+          "day": 1,
+          "start": 5,
+          "end": 6,
+          "title": "Kỹ năng_Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+          "classId": "kien-thuc-nghe-87b",
+          "teacherId": "co-le-uyen",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E28",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-01",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ",
+          "lessonNote": "(Cô Long Ngân phổ biến hồ sơ đầu giờ)"
+        },
+        {
+          "id": "f28-kien-thuc-nghe-87b",
+          "day": 1,
+          "start": 7,
+          "end": 8,
+          "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+          "classId": "kien-thuc-nghe-87b",
+          "teacherId": "co-le-uyen",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F28",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-03",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ",
+          "lessonNote": "(Cô Long Ngân phổ biến hồ sơ đầu giờ)"
+        },
+        {
+          "id": "c32-kien-thuc-nghe-86a",
+          "day": 1,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Khai giảng + Triển khai hoạt động Nhóm gắn kết",
+          "classId": "kien-thuc-nghe-86a",
+          "teacherId": "co-quynh-anh",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C32",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-01",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "(Cô Long Ngân phổ biến hồ sơ đầu giờ)"
+        },
+        {
+          "id": "d36-gy4",
+          "day": 1,
+          "start": 3,
+          "end": 4,
+          "title": "Thực hành kỹ năng thói quen #3 …\nBài tập về nhà: Tự học từ Video",
+          "classId": "gy4",
+          "teacherId": "co-kim-dung",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "D36",
+            "originalRoom": "Phòng 512 - AB2"
+          },
+          "roomId": "ab2-512",
+          "locationText": "Phòng 512 - AB2",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c40-e698",
+          "day": 1,
+          "start": 1,
+          "end": 2,
+          "title": "Những đặc sắc trong văn hóa sinh hoạt tại Nhật Bản_Phần 1",
+          "classId": "e698",
+          "teacherId": "co-kim-dung",
+          "room": "307",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C40",
+            "originalRoom": "Phòng 307 - AB1"
+          },
+          "lessonId": "TTS-20",
+          "roomId": "ab1-307",
+          "locationText": "Phòng 307 - AB1"
+        },
+        {
+          "id": "f40-e699",
+          "day": 1,
+          "start": 7,
+          "end": 8,
+          "title": "Thực hành kỹ năng thói quen #3 …\nBài tập về nhà: Tự học từ Video",
+          "classId": "e699",
+          "teacherId": "co-quynh-anh",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F40",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-14",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1"
+        },
+        {
+          "id": "g40-e701",
+          "day": 1,
+          "start": 9,
+          "end": 10,
+          "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+          "classId": "e701",
+          "teacherId": "co-long-ngan",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "G40",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-13",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1",
+          "sharedEvent": "2026-11-16-g40"
+        },
+        {
+          "id": "g40-hr10",
+          "day": 1,
+          "start": 9,
+          "end": 10,
+          "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+          "classId": "hr10",
+          "teacherId": "co-long-ngan",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "G40",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1",
+          "sharedEvent": "2026-11-16-g40"
+        },
+        {
+          "id": "h40-e701",
+          "day": 1,
+          "start": 11,
+          "end": 12,
+          "title": "Thực hành kỹ năng thói quen #3 …\nBài tập về nhà: Tự học từ Video",
+          "classId": "e701",
+          "teacherId": "co-long-ngan",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "H40",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-14",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1",
+          "sharedEvent": "2026-11-16-h40"
+        },
+        {
+          "id": "h40-hr10",
+          "day": 1,
+          "start": 11,
+          "end": 12,
+          "title": "Thực hành kỹ năng thói quen #3 …\nBài tập về nhà: Tự học từ Video",
+          "classId": "hr10",
+          "teacherId": "co-long-ngan",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "H40",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1",
+          "sharedEvent": "2026-11-16-h40"
+        },
+        {
+          "id": "e45-kien-thuc-nghe-85b",
+          "day": 2,
+          "start": 5,
+          "end": 6,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-85b",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E45",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-CK-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "f45-kien-thuc-nghe-85b",
+          "day": 2,
+          "start": 7,
+          "end": 8,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-85b",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F45",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-CK-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "e49-kien-thuc-nghe-84b",
+          "day": 2,
+          "start": 5,
+          "end": 6,
+          "title": "Kỹ năng_Áp dụng QCD vào công việc ngành nghề thực tập\nNhư thế nào là một nhân viên có QCD tốt?",
+          "classId": "kien-thuc-nghe-84b",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E49",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-13",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "f49-kien-thuc-nghe-84b",
+          "day": 2,
+          "start": 7,
+          "end": 8,
+          "title": "Kỹ năng_Kiểm tra kết thúc khóa học",
+          "classId": "kien-thuc-nghe-84b",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F49",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-16",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "e57-e699",
+          "day": 2,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e699",
+          "teacherId": "co-le-uyen-co-quynh-anh",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E57",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-16-e57"
+        },
+        {
+          "id": "e57-e700",
+          "day": 2,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e700",
+          "teacherId": "co-le-uyen-co-quynh-anh",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E57",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-16-e57"
+        },
+        {
+          "id": "e57-e706",
+          "day": 2,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e706",
+          "teacherId": "co-le-uyen-co-quynh-anh",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E57",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-16-e57"
+        },
+        {
+          "id": "e57-e707",
+          "day": 2,
+          "start": 5,
+          "end": 8,
+          "title": "Tổ chức buổi chia sẻ của Thầy Hiệu trưởng",
+          "classId": "e707",
+          "teacherId": "co-le-uyen-co-quynh-anh",
+          "room": "Hội trường",
+          "campus": "AB",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E57",
+            "originalRoom": "Phòng Hội trường - AB"
+          },
+          "locationText": "Phòng Hội trường - AB",
+          "sharedEvent": "2026-11-16-e57"
+        },
+        {
+          "id": "c62-kien-thuc-nghe-85a",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "GDTC_Hướng dẫn thao tác an toàn, phòng tránh tai nạn lao động của ngành nghề thực tập (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-85a",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C62",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-CK-10",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "c66-kien-thuc-nghe-84a",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Kiểm tra kết thúc khóa học",
+          "classId": "kien-thuc-nghe-84a",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C66",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-16",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "f66-e705",
+          "day": 3,
+          "start": 7,
+          "end": 8,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "e705",
+          "teacherId": "co-tran-thi",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F66",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "TTS-08",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "e74-ks67",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Đào tạo chuyên đề Insight/ 4 đứa con/ bầu sữa",
+          "classId": "ks67",
+          "teacherId": "co-nguyet-quynh",
+          "room": "303",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E74",
+            "originalRoom": "Phòng 303 - ÂU CƠ"
+          },
+          "roomId": "au-co-303",
+          "locationText": "Phòng 303 - ÂU CƠ"
+        },
+        {
+          "id": "d78-e697",
+          "day": 3,
+          "start": 3,
+          "end": 4,
+          "title": "Những đặc sắc trong văn hóa sinh hoạt tại Nhật Bản_Phần 1",
+          "classId": "e697",
+          "teacherId": "co-le-uyen",
+          "room": "304",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "D78",
+            "originalRoom": "Phòng 304 - AB1"
+          },
+          "lessonId": "TTS-20",
+          "roomId": "ab1-304",
+          "locationText": "Phòng 304 - AB1"
+        },
+        {
+          "id": "e78-lhs29",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "lhs29",
+          "teacherId": "co-long-ngan",
+          "room": "305",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E78",
+            "originalRoom": "Phòng 305 - AB1"
+          },
+          "roomId": "ab1-305",
+          "locationText": "Phòng 305 - AB1"
+        },
+        {
+          "id": "c82-e709",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "Nhóm thói quen quản lý thời gian\nC09. Thói quen tận dụng thời gian một cách có ích\nC20. Sử dụng mạng xã hội một cách có ích\nC22. Thói quen phân biệt được (tin) thật và giả",
+          "classId": "e709",
+          "teacherId": "co-long-ngan",
+          "room": "304",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C82",
+            "originalRoom": "Phòng 304 - ÂU CƠ"
+          },
+          "lessonId": "TTS-07",
+          "roomId": "au-co-304",
+          "locationText": "Phòng 304 - ÂU CƠ"
+        },
+        {
+          "id": "e82-ks65",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Thói quen làm việc nhóm - Phối hợp với người khác trong công việc",
+          "classId": "ks65",
+          "teacherId": "thay-dang-khoa",
+          "room": "305",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E82",
+            "originalRoom": "Phòng 305 - ÂU CƠ"
+          },
+          "lessonId": "KS-11",
+          "roomId": "au-co-305",
+          "locationText": "Phòng 305 - ÂU CƠ"
+        },
+        {
+          "id": "f82-e696",
+          "day": 3,
+          "start": 7,
+          "end": 8,
+          "title": "Những đặc sắc trong văn hóa sinh hoạt tại Nhật Bản_Phần 2",
+          "classId": "e696",
+          "teacherId": "thay-dang-khoa",
+          "room": "405",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F82",
+            "originalRoom": "Phòng 405 - ÂU CƠ"
+          },
+          "lessonId": "TTS-21",
+          "roomId": "au-co-405",
+          "locationText": "Phòng 405 - ÂU CƠ"
+        },
+        {
+          "id": "c88-kien-thuc-nghe-87a",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+          "classId": "kien-thuc-nghe-87a",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C88",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-03",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "e88-e702",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý tài chính cá nhân\nC14. Thói quen sử dụng tiền\nC15. Thói quen tiết kiệm",
+          "classId": "e702",
+          "teacherId": "co-le-uyen",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E88",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "TTS-09",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c92-kien-thuc-nghe-86a",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Mục tiêu, nội dung kỹ năng ngành nghề thực tập",
+          "classId": "kien-thuc-nghe-86a",
+          "teacherId": "co-quynh-anh",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C92",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-03",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "e92-e703",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý tài chính cá nhân\nC14. Thói quen sử dụng tiền\nC15. Thói quen tiết kiệm",
+          "classId": "e703",
+          "teacherId": "co-kim-dung",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E92",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "TTS-09",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "e96-e704",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "e704",
+          "teacherId": "thay-dang-khoa",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "E96",
+            "originalRoom": "Phòng 512 - AB2"
+          },
+          "lessonId": "TTS-08",
+          "roomId": "ab2-512",
+          "locationText": "Phòng 512 - AB2",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c100-e693",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Quy định Công ty, KTX, Hiệp hội",
+          "classId": "e693",
+          "teacherId": "co-le-uyen",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "C100",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-23",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1"
+        },
+        {
+          "id": "d104-e706",
+          "day": 4,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen rèn tính kỷ luật và tuân thủ\nC02. Thói quen tuân thủ kỷ luật\nC13. Thói quen giữ đúng lời hứa và cam kết\nC25. Thói quen tránh tối đa không vi phạm pháp luật, lương tâm và đạo đức",
+          "classId": "e706",
+          "teacherId": "co-quynh-anh",
+          "room": "204",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "D104",
+            "originalRoom": "Phòng 204 - ÂU CƠ"
+          },
+          "lessonId": "TTS-04",
+          "roomId": "au-co-204",
+          "locationText": "Phòng 204 - ÂU CƠ"
+        },
+        {
+          "id": "f104-e700",
+          "day": 4,
+          "start": 7,
+          "end": 8,
+          "title": "Nhóm thói quen tư duy dài hạn và liên tục học hỏi\nC08. Thói quen suy nghĩ dài hạn, luôn nghĩ đến tương lai\nC24. Thói quen luôn học hỏi, nâng cấp bản thân\nC06. Thói quen quan sát và thu thập thông tin",
+          "classId": "e700",
+          "teacherId": "co-kim-dung",
+          "room": "301",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T03 -THÁNG 11",
+            "cell": "F104",
+            "originalRoom": "Phòng 301 - ÂU CƠ"
+          },
+          "lessonId": "TTS-12",
+          "roomId": "au-co-301",
+          "locationText": "Phòng 301 - ÂU CƠ"
+        }
+      ],
+      "greetings": [
+        {
+          "id": "C84-le-uyen",
+          "day": 4,
+          "startTime": "07:30",
+          "endTime": "07:45",
+          "teacherId": "co-le-uyen",
+          "campus": "AB1",
+          "note": "",
+          "rotate": false,
+          "rotationTeacherIds": []
+        },
+        {
+          "id": "E84-xuan-thuy",
+          "day": 4,
+          "startTime": "12:45",
+          "endTime": "13:00",
+          "teacherId": "xuan-thuy",
+          "campus": "AB1",
+          "note": "",
+          "rotate": false,
+          "rotationTeacherIds": []
+        }
+      ]
+    },
+    {
+      "id": "week-2026-11-23",
+      "start": "2026-11-23",
+      "entries": [
+        {
+          "id": "c11-kien-thuc-nghe-84a",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84a",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C11",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-14",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "e11-kien-thuc-nghe-86b",
+          "day": 0,
+          "start": 5,
+          "end": 6,
+          "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề thực tập (P.1)",
+          "classId": "kien-thuc-nghe-86b",
+          "teacherId": "thay-dang-khoa",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E11",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "f11-kien-thuc-nghe-86b",
+          "day": 0,
+          "start": 7,
+          "end": 8,
+          "title": "GDTC_Lưu ý về các chấn thương hay gặp phải theo từng ngành nghề công việc (Lý thuyết)",
+          "classId": "kien-thuc-nghe-86b",
+          "teacherId": "gv-gdtc",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F11",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-02",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "d15-cn-ttlk-60",
+          "day": 0,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "cn-ttlk-60",
+          "teacherId": "co-tran-thi",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "D15",
+            "originalRoom": "ONLINE Phòng 512 - AB2"
+          },
+          "locationText": "ONLINE Phòng 512 - AB2"
+        },
+        {
+          "id": "f15-lop-trung-cap-jpc",
+          "day": 0,
+          "start": 7,
+          "end": 8,
+          "title": "Kỹ năng_Khai giảng + Đào tạo 5S tại trường học",
+          "classId": "lop-trung-cap-jpc",
+          "teacherId": "co-tran-thi",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F15",
+            "originalRoom": "ONLINE Phòng 512 - AB2"
+          },
+          "locationText": "ONLINE Phòng 512 - AB2"
+        },
+        {
+          "id": "c19-e698",
+          "day": 0,
+          "start": 1,
+          "end": 2,
+          "title": "Những đặc sắc trong văn hóa sinh hoạt tại Nhật Bản_Phần 2",
+          "classId": "e698",
+          "teacherId": "co-kim-dung",
+          "room": "304",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C19",
+            "originalRoom": "Phòng 304 - AB1"
+          },
+          "lessonId": "TTS-21",
+          "roomId": "ab1-304",
+          "locationText": "Phòng 304 - AB1"
+        },
+        {
+          "id": "e37-kien-thuc-nghe-85b",
+          "day": 2,
+          "start": 5,
+          "end": 6,
+          "title": "Kỹ năng_Kiểm tra kết thúc khóa học",
+          "classId": "kien-thuc-nghe-85b",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E37",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "lessonId": "KTN-CK-16",
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "f37-kien-thuc-nghe-85b",
+          "day": 2,
+          "start": 7,
+          "end": 8,
+          "title": "Hướng dẫn mặc vest",
+          "classId": "kien-thuc-nghe-85b",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F37",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "e41-kien-thuc-nghe-84b",
+          "day": 2,
+          "start": 5,
+          "end": 6,
+          "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84b",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E41",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-14",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "f41-kien-thuc-nghe-84b",
+          "day": 2,
+          "start": 7,
+          "end": 8,
+          "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-84b",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F41",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-TP-14",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "g41-e695",
+          "day": 2,
+          "start": 9,
+          "end": 10,
+          "title": "Kiến thức giới tính và sức khỏe sinh sản",
+          "classId": "e695",
+          "teacherId": "co-quynh-anh",
+          "room": "202",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "G41",
+            "originalRoom": "Phòng 202 - ÂU CƠ"
+          },
+          "lessonId": "TTS-25",
+          "roomId": "au-co-202",
+          "locationText": "Phòng 202 - ÂU CƠ"
+        },
+        {
+          "id": "h41-e695",
+          "day": 2,
+          "start": 11,
+          "end": 12,
+          "title": "HP5__Kiểm tra nội dung kiến thức quy định",
+          "classId": "e695",
+          "teacherId": "co-quynh-anh",
+          "room": "202",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "H41",
+            "originalRoom": "Phòng 202 - ÂU CƠ"
+          },
+          "roomId": "au-co-202",
+          "locationText": "Phòng 202 - ÂU CƠ"
+        },
+        {
+          "id": "c46-kien-thuc-nghe-85a",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "GDTC_Các động tác nâng cao thể lực và sức bền cho công việc (*Mặc quần thể dục)",
+          "classId": "kien-thuc-nghe-85a",
+          "teacherId": "gv-gdtc",
+          "room": "",
+          "campus": "",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C46",
+            "originalRoom": "Xem lịch học trên lịch GDTC"
+          },
+          "lessonId": "KTN-CK-14",
+          "locationText": "Xem lịch học trên lịch GDTC"
+        },
+        {
+          "id": "f50-e705",
+          "day": 3,
+          "start": 7,
+          "end": 8,
+          "title": "Nhóm thói quen quản lý tài chính cá nhân\nC14. Thói quen sử dụng tiền\nC15. Thói quen tiết kiệm",
+          "classId": "e705",
+          "teacherId": "co-tran-thi",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F50",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "TTS-09",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "f58-e699",
+          "day": 3,
+          "start": 7,
+          "end": 8,
+          "title": "Báo cáo trước lớp kết quả rèn luyện thói quen tốt lần 3\nBài tập về nhà: Tự học từ Video",
+          "classId": "e699",
+          "teacherId": "co-quynh-anh",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F58",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-15",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1"
+        },
+        {
+          "id": "c62-e709",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "Nhóm thói quen quản lý sức khỏe thể chất và tinh thần\nC05. Thói quen không để bản thân rơi vào trạng thái lo lắng, buồn rầu\nC10. Thói quen giữ gìn và rèn luyện sức khỏe\nC19. Tìm và nuôi dưỡng sở thích lành mạnh",
+          "classId": "e709",
+          "teacherId": "co-quynh-anh",
+          "room": "405",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C62",
+            "originalRoom": "Phòng 405 - ÂU CƠ"
+          },
+          "lessonId": "TTS-08",
+          "roomId": "au-co-405",
+          "locationText": "Phòng 405 - ÂU CƠ"
+        },
+        {
+          "id": "e62-ks67",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Chân dung một Kỹ sư thực thụ",
+          "classId": "ks67",
+          "teacherId": "co-nguyet-quynh",
+          "room": "301",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E62",
+            "originalRoom": "Phòng 301 - ÂU CƠ"
+          },
+          "lessonId": "KS-06",
+          "roomId": "au-co-301",
+          "locationText": "Phòng 301 - ÂU CƠ"
+        },
+        {
+          "id": "c66-e693",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "Nhận diện những thủ đoạn lợi dụng, lừa đảo",
+          "classId": "e693",
+          "teacherId": "co-le-uyen",
+          "room": "407",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C66",
+            "originalRoom": "Phòng 407 - AB1"
+          },
+          "lessonId": "TTS-24",
+          "roomId": "ab1-407",
+          "locationText": "Phòng 407 - AB1"
+        },
+        {
+          "id": "d66-e697",
+          "day": 3,
+          "start": 3,
+          "end": 4,
+          "title": "Những đặc sắc trong văn hóa sinh hoạt tại Nhật Bản_Phần 2",
+          "classId": "e697",
+          "teacherId": "co-le-uyen",
+          "room": "404",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "D66",
+            "originalRoom": "Phòng 404 - AB1"
+          },
+          "lessonId": "TTS-21",
+          "roomId": "ab1-404",
+          "locationText": "Phòng 404 - AB1"
+        },
+        {
+          "id": "c70-e694",
+          "day": 3,
+          "start": 1,
+          "end": 2,
+          "title": "Thực hành kỹ năng thói quen #4\nBài tập về nhà: Tự học từ Video",
+          "classId": "e694",
+          "teacherId": "co-tran-thi",
+          "room": "307",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C70",
+            "originalRoom": "Phòng 307 - AB1"
+          },
+          "roomId": "ab1-307",
+          "locationText": "Phòng 307 - AB1"
+        },
+        {
+          "id": "e70-ks65",
+          "day": 3,
+          "start": 5,
+          "end": 6,
+          "title": "Thói quen chủ động báo cáo - liên lạc - xác nhận trong công việc",
+          "classId": "ks65",
+          "teacherId": "thay-dang-khoa",
+          "room": "204",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E70",
+            "originalRoom": "Phòng 204 - ÂU CƠ"
+          },
+          "lessonId": "KS-12",
+          "roomId": "au-co-204",
+          "locationText": "Phòng 204 - ÂU CƠ"
+        },
+        {
+          "id": "f70-e696",
+          "day": 3,
+          "start": 7,
+          "end": 8,
+          "title": "Pháp luật Nhật Bản & Việt Nam mà TTS cần hiểu rõ",
+          "classId": "e696",
+          "teacherId": "thay-dang-khoa",
+          "room": "203",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F70",
+            "originalRoom": "Phòng 203 - ÂU CƠ"
+          },
+          "lessonId": "TTS-22",
+          "roomId": "au-co-203",
+          "locationText": "Phòng 203 - ÂU CƠ"
+        },
+        {
+          "id": "c76-kien-thuc-nghe-87a",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Kỹ năng_Hướng dẫn đặc thù nội dung công việc ngành nghề thực tập (P.1)",
+          "classId": "kien-thuc-nghe-87a",
+          "teacherId": "co-tran-thi",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C76",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ"
+        },
+        {
+          "id": "e76-e702",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Thực hành thói quen #2…\nBài tập về nhà: Tự học từ Video",
+          "classId": "e702",
+          "teacherId": "co-le-uyen",
+          "room": "702",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E76",
+            "originalRoom": "Phòng 702 - ÂU CƠ"
+          },
+          "roomId": "au-co-702",
+          "locationText": "Phòng 702 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c80-kien-thuc-nghe-86a",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "GDTC_Lưu ý về các chấn thương hay gặp phải theo từng ngành nghề công việc (Lý thuyết)",
+          "classId": "kien-thuc-nghe-86a",
+          "teacherId": "gv-gdtc",
+          "room": "201",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C80",
+            "originalRoom": "Phòng 201 - ÂU CƠ"
+          },
+          "lessonId": "KTN-TP-02",
+          "roomId": "au-co-201",
+          "locationText": "Phòng 201 - ÂU CƠ"
+        },
+        {
+          "id": "e80-e703",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Thực hành thói quen #2…\nBài tập về nhà: Tự học từ Video",
+          "classId": "e703",
+          "teacherId": "co-kim-dung",
+          "room": "301",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E80",
+            "originalRoom": "Phòng 301 - ÂU CƠ"
+          },
+          "roomId": "au-co-301",
+          "locationText": "Phòng 301 - ÂU CƠ",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "d84-gy4",
+          "day": 4,
+          "start": 3,
+          "end": 4,
+          "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+          "classId": "gy4",
+          "teacherId": "co-kim-dung",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "D84",
+            "originalRoom": "Phòng 512 - AB2"
+          },
+          "roomId": "ab2-512",
+          "locationText": "Phòng 512 - AB2",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "e84-e704",
+          "day": 4,
+          "start": 5,
+          "end": 6,
+          "title": "Nhóm thói quen quản lý tài chính cá nhân\nC14. Thói quen sử dụng tiền\nC15. Thói quen tiết kiệm",
+          "classId": "e704",
+          "teacherId": "co-tran-thi",
+          "room": "512",
+          "campus": "AB2",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "E84",
+            "originalRoom": "Phòng 512 - AB2"
+          },
+          "lessonId": "TTS-09",
+          "roomId": "ab2-512",
+          "locationText": "Phòng 512 - AB2",
+          "lessonNote": "Trái buổi"
+        },
+        {
+          "id": "c88-e706",
+          "day": 4,
+          "start": 1,
+          "end": 2,
+          "title": "Thực hành thói quen #1 …\nBài tập về nhà: Tự học từ Video",
+          "classId": "e706",
+          "teacherId": "co-quynh-anh",
+          "room": "402",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "C88",
+            "originalRoom": "Phòng 402 - ÂU CƠ"
+          },
+          "lessonId": "TTS-05",
+          "roomId": "au-co-402",
+          "locationText": "Phòng 402 - ÂU CƠ"
+        },
+        {
+          "id": "d88-e707",
+          "day": 4,
+          "start": 3,
+          "end": 4,
+          "title": "Thực hành thói quen #1 …\nBài tập về nhà: Tự học từ Video",
+          "classId": "e707",
+          "teacherId": "co-le-uyen",
+          "room": "202",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "D88",
+            "originalRoom": "Phòng 202 - ÂU CƠ"
+          },
+          "lessonId": "TTS-05",
+          "roomId": "au-co-202",
+          "locationText": "Phòng 202 - ÂU CƠ"
+        },
+        {
+          "id": "f88-e700",
+          "day": 4,
+          "start": 7,
+          "end": 8,
+          "title": "Nhóm thói quen cải tiến và thử thách bản thân\nC16. Thói quen dám đặt câu hỏi\nC17. Thói quen dám đề xuất cải tiến\nC07. Thói quen không sợ việc khó, làm tới cùng",
+          "classId": "e700",
+          "teacherId": "co-kim-dung",
+          "room": "401",
+          "campus": "Âu Cơ",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F88",
+            "originalRoom": "Phòng 401 - ÂU CƠ"
+          },
+          "lessonId": "TTS-13",
+          "roomId": "au-co-401",
+          "locationText": "Phòng 401 - ÂU CƠ"
+        },
+        {
+          "id": "f92-lhs29",
+          "day": 4,
+          "start": 7,
+          "end": 8,
+          "title": "Nhóm thói quen quản lý tài chính cá nhân\nC14. Thói quen sử dụng tiền\nC15. Thói quen tiết kiệm",
+          "classId": "lhs29",
+          "teacherId": "co-long-ngan",
+          "room": "401",
+          "campus": "AB1",
+          "status": "planned",
+          "source": {
+            "sheet": "T04 - THÁNG 11",
+            "cell": "F92",
+            "originalRoom": "Phòng 401 - AB1"
+          },
+          "roomId": "ab1-401",
+          "locationText": "Phòng 401 - AB1"
+        }
+      ],
+      "greetings": [
+        {
+          "id": "C72-dang-khoa",
+          "day": 4,
+          "startTime": "07:30",
+          "endTime": "07:45",
+          "teacherId": "thay-dang-khoa",
+          "campus": "AB1",
+          "note": "",
+          "rotate": false,
+          "rotationTeacherIds": []
+        },
+        {
+          "id": "E72-quynh-anh",
+          "day": 4,
+          "startTime": "12:45",
+          "endTime": "13:00",
+          "teacherId": "co-quynh-anh",
+          "campus": "AB1",
+          "note": "",
+          "rotate": false,
+          "rotationTeacherIds": []
+        }
+      ],
+      "notices": [
+        {
+          "day": 1,
+          "text": "Nghỉ lễ theo lịch kỹ năng"
+        }
+      ]
+    }
+  ]
+}
