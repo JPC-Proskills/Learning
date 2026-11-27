@@ -6,7 +6,6 @@
   const storageKey = 'ps.lich.da-phat-hanh.v1:' + new URL('./', location.href).pathname;
   const serviceRoot = PS.cfg.SCHEDULE_ORIGIN ? new URL('/', PS.cfg.SCHEDULE_ORIGIN) : new URL('./', location.href);
   const endpoint = new URL('lich-hoc/api/schedule', serviceRoot);
-  const plannerURL = new URL('lich-hoc/giao-vien/', serviceRoot).href;
   const weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
   const starts = ['08:00', '08:45', '10:00', '10:45', '13:15', '14:00', '15:15', '16:00', '17:45', '18:30', '19:45', '20:30'];
   const ends = ['08:45', '09:30', '10:45', '11:30', '14:00', '14:45', '16:00', '16:45', '18:30', '19:15', '20:30', '21:15'];
@@ -148,7 +147,7 @@
   function profileClasses(feed) {
     const profile = PS.profile();
     const classes = feed.data.classes;
-    return [Weeks.matchClass(classes, profile.cls), Weeks.matchClass(classes, profile.clsKtn, true)];
+    return [Weeks.matchProfileClass(classes, profile.cls), Weeks.matchProfileClass(classes, profile.clsKtn, true)];
   }
 
   function gridHTML(items, week) {
@@ -209,11 +208,11 @@
       if (mode === 'search') body = searchHTML();
       else if (mode === 'mine') {
         const profile = PS.profile();
-        const [japanese, vocational] = profileClasses(activeFeed);
-        const names = [japanese?.name || profile.cls, vocational?.name || profile.clsKtn].filter(Boolean);
-        const ids = new Set([japanese?.id, vocational?.id].filter(Boolean));
-        const unresolved = [profile.cls && !japanese ? profile.cls : '', profile.clsKtn && !vocational ? profile.clsKtn : ''].filter(Boolean);
-        body = '<div class="psc-classes">' + names.map(name => '<span>' + esc(name) + '</span>').join('') + '</div>' +
+        const [mainClass, vocational] = profileClasses(activeFeed);
+        const names = new Set([mainClass?.name || profile.cls, vocational?.name || profile.clsKtn].filter(Boolean));
+        const ids = new Set([mainClass?.id, vocational?.id].filter(Boolean));
+        const unresolved = [profile.cls && !mainClass ? profile.cls : '', profile.clsKtn && !vocational ? profile.clsKtn : ''].filter(Boolean);
+        body = '<div class="psc-classes">' + Array.from(names, name => '<span>' + esc(name) + '</span>').join('') + '</div>' +
           (ids.size ? schedule(rows.filter(row => ids.has(row.classId)), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
           (unresolved.length ? '<p class="psc-empty">Chưa khớp lớp ' + esc(unresolved.join(', ')) + ' với danh mục lịch.</p>' : '') +
           (!ids.size ? '<button type="button" class="ps-btn ps-btn--soft" data-ps-sched-mode="search">Mở Tra cứu</button>' : '');
@@ -374,5 +373,5 @@
   window.addEventListener('online', refresh);
   window.addEventListener('ps:change', event => { if (event.detail?.field === 'profile' && root()) draw(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 15000);
-  window.PSOfficialSchedule = { mount, plannerURL };
+  window.PSOfficialSchedule = { mount };
 })(window, document);

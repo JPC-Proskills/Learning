@@ -58,23 +58,37 @@
     return className.includes(search) || expandKtn(className).includes(expandKtn(search));
   }
 
-  function matchClass(classes, value, ktn = false) {
+  function classMatches(classes, value, ktn) {
     if (ktn) {
       const code = ktnKey(value);
-      if (!code) return null;
-      const options = classes.filter(item => /^(?:kienthucnghe|ktn)/.test(classKey(item.name)) && ktnKey(item.name) === code);
-      return options.length === 1 ? options[0] : null;
+      return code ? classes.filter(item =>
+        /^(?:kienthucnghe|ktn)/.test(classKey(item.name)) && ktnKey(item.name) === code) : [];
     }
     const key = classKey(value);
-    if (!key) return null;
+    if (!key) return [];
     const exact = classes.filter(item => classKey(item.name) === key);
-    if (exact.length) return exact.length === 1 ? exact[0] : null;
-    if (!/^\d+$/.test(key)) return null;
-    const short = classes.filter(item => classKey(item.name).match(/^[a-z]+(\d+)$/)?.[1] === key);
-    return short.length === 1 ? short[0] : null;
+    if (exact.length || !/^\d+$/.test(key)) return exact;
+    return classes.filter(item => classKey(item.name).match(/^[a-z]+(\d+)$/)?.[1] === key);
   }
 
-  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchesClassSearch };
+  function uniqueMatch(matches) {
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function matchClass(classes, value, ktn = false) {
+    return uniqueMatch(classMatches(classes, value, ktn));
+  }
+
+  function matchProfileClass(classes, value, ktn = false) {
+    const preferred = classMatches(classes, value, ktn);
+    if (preferred.length) return uniqueMatch(preferred);
+    const alternate = classMatches(classes, value, !ktn);
+    if (alternate.length) return uniqueMatch(alternate);
+    if (classKey(value).length < 3) return null;
+    return uniqueMatch(classes.filter(item => matchesClassSearch(item.name, value)));
+  }
+
+  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchesClassSearch };
   if (typeof module !== 'undefined') module.exports = api;
   else root.PSLichWeeks = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -399,9 +399,7 @@
         '<div class="wrap enter">' + hsrHTML() + guidesHTML() +
         '<footer class="hfoot">' + esc(CFG.ORG) + '<br>' + esc(CFG.APP) + ' ' + esc(CFG.APP_VER) + ' · Bài làm lưu trên máy này</footer></div>';
     } else if (TAB === 'lich') {
-      var planner = W.PSOfficialSchedule ? W.PSOfficialSchedule.plannerURL : 'lich-hoc/giao-vien/';
-      body = '<div class="wrap wrap--top enter"><div class="tabh" style="--i:0"><h1 class="sec sec--top">Lịch học</h1>' +
-        '<a class="lc-edit psc-teacher" href="' + esc(planner) + '">' + icon('lock', 15) + ' Giáo viên</a></div>' +
+      body = '<div class="wrap wrap--top enter"><div class="tabh" style="--i:0"><h1 class="sec sec--top">Lịch học</h1></div>' +
         '<section id="ps-official-schedule" class="card psc-card" style="--i:1" aria-label="Lịch do Giáo vụ phát hành"></section>' +
         '<details class="card psc-personal"><summary>Giờ tự học và nhắc lịch cá nhân</summary>' +
         (W.PSLich ? W.PSLich.cardHTML() : '') + '</details></div>';

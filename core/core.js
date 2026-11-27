@@ -990,7 +990,9 @@
     return false;
   }
   PS.sendReport = function () {
-    if (W.location.origin === 'https://jpc-proskills.github.io' && W.location.pathname.indexOf('/PS1.4.2_Lichhoc/') === 0 && W.fetch) return sendToTeacherHub();
+    var isPublishedHub = W.location.origin === 'https://jpc-proskills.github.io' &&
+      /^\/(?:Learning|PS1\.4\.2_Lichhoc)(?:\/|$)/.test(W.location.pathname);
+    if (isPublishedHub && CFG.SCHEDULE_ORIGIN && W.fetch) return sendToTeacherHub();
     var data, nm = PS.reportName();
     try { data = PS.reportData(); } catch (e) { PS.toast('Chưa tạo được hồ sơ. Bạn thử mở lại ứng dụng nhé.'); return false; }
     if (!PS.download(nm, JSON.stringify(data))) { PS.toast('Chưa tải được tập tin. Thử mở bằng Chrome hoặc Safari nhé.'); return false; }
