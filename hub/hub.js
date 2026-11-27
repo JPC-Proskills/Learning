@@ -323,7 +323,7 @@
     if (!PS.sendReport) return '';
     var lr = PS.prefs().lastReport;
     return '<section class="hsr"><span class="hsr__ic">' + icon('send', 22) + '</span><div class="hsr__t"><b>Gửi hồ sơ cho thầy cô</b><small>' +
-      (lr ? 'Đã gửi ' + PS.fmtDate(lr).slice(0, 5) + ' · ' : '') + 'Một tập tin cho mọi khóa và Shin Routine</small></div>' +
+      (lr ? 'Đã gửi ' + PS.fmtDate(lr).slice(0, 5) + ' · ' : '') + 'Bài làm các khóa và dữ liệu Shin Routine</small></div>' +
       '<button type="button" class="ps-btn ps-btn--sm" data-act="hsSend">Gửi</button></section>';
   }
   /* ---------------- PS1.3.54 · Trang chủ 3 thẻ (thanh đáy) ---------------- */

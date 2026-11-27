@@ -1,5 +1,9 @@
 # CHANGELOG · Proskills
 
+## PS1.4.3 · 27/11/2026
+
+- Nút **Gửi hồ sơ cho thầy cô** trên Hub công khai gửi hồ sơ thẳng đến Hộp bài nộp của Teacher Hub. Hiện mã xác nhận khi đã nhận, có thể thử lại hoặc tải tệp JSON khi cần. Không có tệp cần xóa.
+
 ## PS1.4.2 · 26/11/2026
 
 - Tích hợp lịch đã phát hành trong tab Lịch học, tự lọc theo lớp lưu trong hồ sơ.

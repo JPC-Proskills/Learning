@@ -931,7 +931,66 @@
     var p = PS.profile(), call = t.name.charAt(0).toLowerCase() + t.name.slice(1);
     return 'Em chào ' + call + '. Em là ' + p.name + (p.cls ? ', lớp ' + p.cls : '') + '. Em gửi ' + t.pron + ' hồ sơ học tập Proskills (tập tin ' + nm + '). Em cảm ơn ' + t.pron + ' ạ.';
   }
+  var reportSending = false;
+  function sendToTeacherHub() {
+    if (reportSending) return false;
+    var data, name = PS.reportName();
+    try { data = PS.reportData(); }
+    catch (e) { PS.toast('Chưa tạo được hồ sơ. Bạn thử mở lại ứng dụng nhé.'); return false; }
+    var payload = JSON.stringify(data);
+    var status, retry, closeButton;
+    function send() {
+      if (reportSending) return;
+      reportSending = true;
+      retry.hidden = true;
+      retry.disabled = true;
+      closeButton.disabled = true;
+      status.textContent = 'Đang gửi bài làm và dữ liệu Shin Routine cho thầy cô…';
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+      W.fetch('https://proskills-phat-hanh-lich-hoc.esuhai-group-7126.chatgpt.site/teacher/api/submit', {
+        method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+        signal: controller ? controller.signal : undefined, body: payload
+      }).then(function (response) {
+        return response.json().then(function (result) {
+          if (!response.ok || !result || typeof result.id !== 'string') throw new Error(result && result.message || 'Chưa gửi được hồ sơ.');
+          return result;
+        });
+      }).then(function (result) {
+        PS.setPref('lastReport', result.received || Date.now());
+        $$('.ps-srow[data-k="rep"] .ps-srow__st').forEach(function (element) { element.textContent = repStatus(); });
+        status.textContent = 'Teacher Hub đã nhận hồ sơ. Mã xác nhận: ' + result.id.slice(0, 8) + '.';
+        closeButton.textContent = 'Xong';
+      }).catch(function (error) {
+        status.textContent = error.name === 'AbortError' ? 'Chưa nhận được xác nhận. Bạn có thể bấm Thử lại.' :
+          (error instanceof TypeError ? 'Chưa kết nối được Teacher Hub. Kiểm tra mạng rồi thử lại.' : error.message);
+        retry.hidden = false;
+      }).then(function () {
+        clearTimeout(timer);
+        reportSending = false;
+        retry.disabled = false;
+        closeButton.disabled = false;
+      });
+    }
+    PS.dialog({
+      icon: 'send', title: 'Gửi hồ sơ cho thầy cô', dismiss: false,
+      html: '<p id="psOnlineReportStatus" class="ps-small" role="status"></p>',
+      onOpen: function (dialog) {
+        status = $('#psOnlineReportStatus', dialog);
+        retry = $('[data-psdlg="1"]', dialog);
+        closeButton = $('[data-psdlg="2"]', dialog);
+        send();
+      },
+      buttons: [
+        { t: 'Tải tệp JSON', cls: 'ps-btn--soft', fn: function () { PS.download(name, payload); return false; } },
+        { t: 'Thử lại', cls: 'ps-btn--go', fn: function () { send(); return false; } },
+        { t: 'Đóng', cls: 'ps-btn--soft' }
+      ]
+    });
+    return false;
+  }
   PS.sendReport = function () {
+    if (W.location.origin === 'https://jpc-proskills.github.io' && W.location.pathname.indexOf('/PS1.4.2_Lichhoc/') === 0 && W.fetch) return sendToTeacherHub();
     var data, nm = PS.reportName();
     try { data = PS.reportData(); } catch (e) { PS.toast('Chưa tạo được hồ sơ. Bạn thử mở lại ứng dụng nhé.'); return false; }
     if (!PS.download(nm, JSON.stringify(data))) { PS.toast('Chưa tải được tập tin. Thử mở bằng Chrome hoặc Safari nhé.'); return false; }

@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.2',
+  APP_VER: 'PS1.4.3',
   SCHEDULE_ORIGIN: 'https://proskills-phat-hanh-lich-hoc.esuhai-group-7126.chatgpt.site', // Dịch vụ phát hành lịch cho Hub.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 

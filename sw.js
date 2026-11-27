@@ -27,7 +27,7 @@
    - Không bao giờ đụng tới bài làm (localStorage) của học viên.
    ========================================================= */
 'use strict';
-const VERSION = 'PS1.4.2';
+const VERSION = 'PS1.4.3';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'proskills-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION + '-lich2';
@@ -36,8 +36,8 @@ const CORE = [
   './', 'index.html', 'offline.html', 'config.js', 'manifest.webmanifest',
   'core/core.js', 'core/core.css', 'core/pwa.js', 'core/shin.js',
   'hub/hub.js', 'hub/lich.js', 'hub/avatar.js', 'hub/hub.css',
-  'core/core.js?v=' + VERSION + '-lich2', 'hub/hub.js?v=' + VERSION + '-lich2', 'hub/lich.js?v=' + VERSION + '-lich2',
-  'lich-hoc/weeks.js?v=' + VERSION + '-lich2', 'lich-hoc/student.js?v=' + VERSION + '-lich2', 'lich-hoc/student.css?v=' + VERSION + '-lich2',
+  'config.js?v=' + VERSION, 'core/core.js?v=' + VERSION, 'hub/hub.js?v=' + VERSION,
+  'hub/lich.js?v=PS1.4.2-lich2', 'lich-hoc/weeks.js?v=PS1.4.2-lich2', 'lich-hoc/student.js?v=PS1.4.2-lich2', 'lich-hoc/student.css?v=PS1.4.2-lich2',
   'icons/logo.svg', 'icons/app-192.png', 'icons/app-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   'routine/index.html', 'routine/proskills.js?v=' + VERSION
 ];
