@@ -948,7 +948,7 @@
       status.textContent = 'Đang gửi bài làm và dữ liệu Shin Routine cho thầy cô…';
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
-      W.fetch('https://proskills-phat-hanh-lich-hoc.esuhai-group-7126.chatgpt.site/teacher/api/submit', {
+      W.fetch(CFG.SCHEDULE_ORIGIN + '/teacher/api/submit', {
         method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
         signal: controller ? controller.signal : undefined, body: payload
       }).then(function (response) {

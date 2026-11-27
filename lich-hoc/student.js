@@ -119,17 +119,13 @@
         const responses = Object.keys(filters).filter(key => search[key]).map(key =>
           key === 'period' ? Number(search[key]) >= row.start && Number(search[key]) <= row.end :
             (key === 'topic' ? row.topicLabel : row[key]) === search[key]);
-        if (terms.length) responses.push(terms.some(term => {
-          const key = Weeks.classKey(term);
-          return Weeks.classKey(row.className).includes(key) ||
-            (/^(?:kienthucnghe|ktn)/.test(Weeks.classKey(row.className)) && Weeks.ktnKey(row.className) === Weeks.ktnKey(term));
-        }));
+        if (terms.length) responses.push(terms.some(term => Weeks.matchesClassSearch(row.className, term)));
         return !responses.length || (search.join === 'or' ? responses.some(Boolean) : responses.every(Boolean));
       });
       result = schedule(matches, 'day', 'Không tìm thấy buổi học phù hợp.');
     }
     return '<form id="ps-schedule-search" class="psc-search">' +
-      '<label>Lớp học<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ E696, E697" value="' + esc(search?.classes || '') + '"></label>' +
+      '<label>Lớp học<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ 696, KTN 85A" value="' + esc(search?.classes || '') + '"></label>' +
       '<datalist id="ps-schedule-classes">' + classOptions + '</datalist>' +
       '<details id="ps-schedule-refine"' + (filtersOpen ? ' open' : '') + '><summary>Tìm kiếm nâng cao</summary>' +
       '<fieldset class="psc-join"><legend>Điều kiện tìm kiếm</legend>' +

@@ -50,6 +50,14 @@
     return classKey(value).replace(/^(?:kienthucnghe|ktn)/, '').replace(/\(.*$/, '');
   }
 
+  function matchesClassSearch(name, query) {
+    const search = classKey(query);
+    if (!search) return false;
+    const className = classKey(name);
+    const expandKtn = key => key.replace(/^ktn/, 'kienthucnghe');
+    return className.includes(search) || expandKtn(className).includes(expandKtn(search));
+  }
+
   function matchClass(classes, value, ktn = false) {
     if (ktn) {
       const code = ktnKey(value);
@@ -66,7 +74,7 @@
     return short.length === 1 ? short[0] : null;
   }
 
-  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass };
+  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchesClassSearch };
   if (typeof module !== 'undefined') module.exports = api;
   else root.PSLichWeeks = api;
 })(typeof window === 'undefined' ? globalThis : window);
