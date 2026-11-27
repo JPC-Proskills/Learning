@@ -3,7 +3,9 @@
 ## PS1.4.4 · 27/11/2026
 
 - Tra cứu lịch theo một phần tên hoặc mã lớp. Hỗ trợ cả tên Kiến thức nghề và tên viết tắt KTN.
+- Thẻ **Lớp của tôi** nhận mã rút gọn trong hồ sơ. Bỏ lối vào chế độ Giáo viên khỏi trang Lịch học.
 - Cập nhật địa chỉ Teacher Hub dùng để xem lịch và gửi hồ sơ.
+- Bật gửi hồ sơ trực tiếp từ địa chỉ GitHub Pages mới `/Learning/`.
 
 ## PS1.4.3 · 27/11/2026
 
