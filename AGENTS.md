@@ -1,5 +1,9 @@
 # AGENTS.md · Quy tắc cho mọi người và mọi công cụ AI sửa Proskills
 
+## Phân công Proskills Hub và Teacher Hub
+
+Đọc [Bàn giao Proskills Hub PS1.4.2 → PS1.4.3](BAN-GIAO-PROSKILLS.md) trước khi sửa. Claude AI phụ trách ứng dụng học viên. ChatGPT phụ trách Teacher Hub và các API/Trang Giáo vụ trên ChatGPT Sites. Giữ nguyên đường dẫn, hợp đồng gửi hồ sơ và luồng đọc lịch khi sửa các tính năng học viên. Báo người quản lý và phối hợp với ChatGPT nếu nhiệm vụ cần đổi giao diện tích hợp, địa chỉ, cấu trúc hồ sơ hay API.
+
 Đọc file này trước khi sửa. Thầy Khoa có thể làm tiếp bằng nhiều công cụ AI khác nhau; mọi công cụ theo cùng quy tắc.
 
 ## Lịch học tích hợp từ PS1.4.2

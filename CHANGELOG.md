@@ -1,5 +1,10 @@
 # CHANGELOG · Proskills
 
+## PS1.4.4 · 27/11/2026
+
+- Tra cứu lịch theo một phần tên hoặc mã lớp. Hỗ trợ cả tên Kiến thức nghề và tên viết tắt KTN.
+- Cập nhật địa chỉ Teacher Hub dùng để xem lịch và gửi hồ sơ.
+
 ## PS1.4.3 · 27/11/2026
 
 - Nút **Gửi hồ sơ cho thầy cô** trên Hub công khai gửi hồ sơ thẳng đến Hộp bài nộp của Teacher Hub. Hiện mã xác nhận khi đã nhận, có thể thử lại hoặc tải tệp JSON khi cần. Không có tệp cần xóa.

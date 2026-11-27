@@ -8,8 +8,8 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.3',
-  SCHEDULE_ORIGIN: 'https://proskills-phat-hanh-lich-hoc.esuhai-group-7126.chatgpt.site', // Dịch vụ phát hành lịch cho Hub.
+  APP_VER: 'PS1.4.4',
+  SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
   /* Mật khẩu bản demo giáo viên, dùng chung cho MỌI module (phân biệt hoa thường).
