@@ -50,10 +50,12 @@
     return classKey(value).replace(/^(?:kienthucnghe|ktn)/, '').replace(/\(.*$/, '');
   }
 
+  const japaneseClassKey = value => classKey(value).replace(/^esu(?=\d)/, 'e');
+
   function matchesClassSearch(name, query) {
-    const search = classKey(query);
+    const search = japaneseClassKey(query);
     if (!search) return false;
-    const className = classKey(name);
+    const className = japaneseClassKey(name);
     const expandKtn = key => key.replace(/^ktn/, 'kienthucnghe');
     return className.includes(search) || expandKtn(className).includes(expandKtn(search));
   }
@@ -67,7 +69,9 @@
     const key = classKey(value);
     if (!key) return [];
     const exact = classes.filter(item => classKey(item.name) === key);
-    if (exact.length || !/^\d+$/.test(key)) return exact;
+    if (exact.length) return exact;
+    const aliases = classes.filter(item => japaneseClassKey(item.name) === japaneseClassKey(value));
+    if (aliases.length || !/^\d+$/.test(key)) return aliases;
     return classes.filter(item => classKey(item.name).match(/^[a-z]+(\d+)$/)?.[1] === key);
   }
 

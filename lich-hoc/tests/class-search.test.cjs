@@ -5,6 +5,14 @@ const Weeks = require('../weeks.js');
 
 test('Tra cứu lịch theo một phần mã lớp hoặc tên Kiến thức nghề viết tắt', () => {
   assert.equal(Weeks.matchesClassSearch('E696', '696'), true);
+  for (const query of ['ESU696', 'ESU 696', 'E696', 'E 696']) {
+    assert.equal(Weeks.matchesClassSearch('ESU 696', query), true);
+    assert.equal(Weeks.matchesClassSearch('E 696', query), true);
+    assert.equal(Weeks.matchClass([{ id: 'e696', name: 'E 696' }], query).id, 'e696');
+  }
+  assert.equal(Weeks.matchesClassSearch('KN04', 'KN 04'), true);
+  assert.equal(Weeks.matchesClassSearch('TL04', 'TL 04'), true);
+  assert.equal(Weeks.matchesClassSearch('KS696', 'ESU696'), false);
   assert.equal(Weeks.matchesClassSearch('E696', 'Lớp e-69'), true);
   assert.equal(Weeks.matchesClassSearch('Kiến thức nghề 85A', 'KTN 85A'), true);
   assert.equal(Weeks.matchesClassSearch('Kiến thức nghề 85A', 'ktn 85'), true);

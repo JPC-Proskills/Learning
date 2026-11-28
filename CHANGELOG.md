@@ -1,5 +1,9 @@
 # CHANGELOG · Proskills
 
+## PS1.4.5 · 28/11/2026
+
+- Tra lịch đã phát hành theo mã KN/TL hoặc lớp tiếng Nhật liên kết. Một buổi Thể Chất học chung chỉ hiển thị một lần.
+
 ## PS1.4.4 · 27/11/2026
 
 - Tra cứu lịch theo một phần tên hoặc mã lớp. Hỗ trợ cả tên Kiến thức nghề và tên viết tắt KTN.

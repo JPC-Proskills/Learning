@@ -53,24 +53,35 @@
     try { await request; } finally { request = null; }
   }
 
+  const rowClassNames = row => [row.classAlias, ...row.aliasNames].filter(Boolean);
+  const belongsTo = (row, ids) => ids.has(row.classId) || row.memberIds.some(id => ids.has(id));
+
   function mapRows(feed) {
     const week = feed.data.weeks[0];
     const teachers = new Map(feed.data.teachers.map(item => [item.id, item.name]));
     const classes = new Map(feed.data.classes.map(item => [item.id, item]));
     const programs = new Map(feed.data.programs.map(item => [item.id, item.name]));
+    const shared = new Set();
     return week.entries.filter(item => item.status !== 'cancelled')
       .map(item => {
         const classInfo = classes.get(item.classId);
+        const memberIds = Array.isArray(item.linkedClassIds) ? item.linkedClassIds : [];
+        const aliasNames = Array.isArray(item.linkedClassNames) ? item.linkedClassNames : memberIds.map(id => classes.get(id)?.name).filter(Boolean);
+        if (item.classAlias && !aliasNames.length && classInfo?.name && classInfo.name !== item.classAlias)
+          aliasNames.push(classInfo.name);
+        const groupEvent = item.classAlias && memberIds.length && item.sharedEvent ? item.sharedEvent : '';
+        if (groupEvent && shared.has(groupEvent)) return null;
+        if (groupEvent) shared.add(groupEvent);
         return {
-          ...item, topicLabel: (item.title || '').split('\n')[0], date: Weeks.addDays(week.start, item.day),
-          className: classInfo?.name || 'Chưa rõ lớp',
+          ...item, memberIds, aliasNames, topicLabel: (item.title || '').split('\n')[0], date: Weeks.addDays(week.start, item.day),
+          className: item.classAlias ? [item.classAlias, aliasNames.join(', ')].filter(Boolean).join(' - ') : classInfo?.name || 'Chưa rõ lớp',
           teacherName: teachers.get(item.teacherId) || 'Chưa cập nhật',
           audience: programs.get(classInfo?.programId) || 'Chưa cập nhật',
           topic: item.title || 'Chưa cập nhật',
-          time: starts[item.start - 1] + ' – ' + ends[item.end - 1],
+          time: (item.startTime || starts[item.start - 1]) + ' – ' + (item.endTime || ends[item.end - 1]),
           period: item.start === item.end ? String(item.start) : item.start + '–' + item.end
         };
-      }).sort((a, b) => a.day - b.day || a.start - b.start || collator.compare(a.className, b.className));
+      }).filter(Boolean).sort((a, b) => a.day - b.day || a.start - b.start || collator.compare(a.className, b.className));
   }
 
   function rowHTML(item) {
@@ -102,7 +113,7 @@
 
   function searchHTML() {
     const classes = activeFeed.data.classes;
-    const classOptions = classes.map(item => item.name).sort(collator.compare)
+    const classOptions = [...new Set([...classes.map(item => item.name), ...rows.flatMap(rowClassNames)])].sort(collator.compare)
       .map(name => '<option value="' + esc(name) + '"></option>').join('');
     const fields = Object.entries(filters).map(([key, label]) => {
       const options = key === 'period' ? Array.from({ length: 12 }, (_, i) => String(i + 1)) :
@@ -118,13 +129,13 @@
         const responses = Object.keys(filters).filter(key => search[key]).map(key =>
           key === 'period' ? Number(search[key]) >= row.start && Number(search[key]) <= row.end :
             (key === 'topic' ? row.topicLabel : row[key]) === search[key]);
-        if (terms.length) responses.push(terms.some(term => Weeks.matchesClassSearch(row.className, term)));
+        if (terms.length) responses.push(terms.some(term => [row.className, ...rowClassNames(row)].some(name => Weeks.matchesClassSearch(name, term))));
         return !responses.length || (search.join === 'or' ? responses.some(Boolean) : responses.every(Boolean));
       });
       result = schedule(matches, 'day', 'Không tìm thấy buổi học phù hợp.');
     }
     return '<form id="ps-schedule-search" class="psc-search">' +
-      '<label>Lớp học<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ 696, KTN 85A" value="' + esc(search?.classes || '') + '"></label>' +
+      '<label>Lớp học<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ KN04, TL04, ESU 696" value="' + esc(search?.classes || '') + '"></label>' +
       '<datalist id="ps-schedule-classes">' + classOptions + '</datalist>' +
       '<details id="ps-schedule-refine"' + (filtersOpen ? ' open' : '') + '><summary>Tìm kiếm nâng cao</summary>' +
       '<fieldset class="psc-join"><legend>Điều kiện tìm kiếm</legend>' +
@@ -213,7 +224,7 @@
         const ids = new Set([mainClass?.id, vocational?.id].filter(Boolean));
         const unresolved = [profile.cls && !mainClass ? profile.cls : '', profile.clsKtn && !vocational ? profile.clsKtn : ''].filter(Boolean);
         body = '<div class="psc-classes">' + Array.from(names, name => '<span>' + esc(name) + '</span>').join('') + '</div>' +
-          (ids.size ? schedule(rows.filter(row => ids.has(row.classId)), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
+          (ids.size ? schedule(rows.filter(row => belongsTo(row, ids)), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
           (unresolved.length ? '<p class="psc-empty">Chưa khớp lớp ' + esc(unresolved.join(', ')) + ' với danh mục lịch.</p>' : '') +
           (!ids.size ? '<button type="button" class="ps-btn ps-btn--soft" data-ps-sched-mode="search">Mở Tra cứu</button>' : '');
       } else {
@@ -241,7 +252,7 @@
     const events = items.flatMap(row => {
       const time = raw => stamp(new Date(row.date + 'T' + raw + ':00+07:00'));
       return ['BEGIN:VEVENT', 'UID:' + encodeURIComponent(row.id) + '-' + row.date + '@proskills',
-        'DTSTAMP:' + now, 'DTSTART:' + time(starts[row.start - 1]), 'DTEND:' + time(ends[row.end - 1]),
+        'DTSTAMP:' + now, 'DTSTART:' + time(row.startTime || starts[row.start - 1]), 'DTEND:' + time(row.endTime || ends[row.end - 1]),
         'SUMMARY:' + value(row.className + ' · ' + row.topicLabel), 'LOCATION:' + value(place(row)),
         'DESCRIPTION:' + value([row.topic, row.teacherName, row.lessonNote].filter(Boolean).join('\n')),
         'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:' + value(row.topicLabel),
@@ -275,7 +286,8 @@
     const scheduled = [];
     for (const feed of Weeks.available(data?.feeds || [], Weeks.today(), data?.demo)) {
       for (const other of mapRows(feed)) {
-        if (other.classId !== row.classId || other.date < row.date ||
+        const sameGroup = row.classAlias ? other.classAlias === row.classAlias : other.classId === row.classId;
+        if (!sameGroup || other.date < row.date ||
             (other.date === row.date && other.start <= row.end)) continue;
         scheduled.push({ title: other.topicLabel, date: other.date, day: other.day, time: other.time, start: other.start });
       }
@@ -328,7 +340,7 @@
 
   function exportClassCalendar() {
     const ids = new Set(activeFeed ? profileClasses(activeFeed).map(item => item?.id).filter(Boolean) : []);
-    return downloadCalendar(rows.filter(row => ids.has(row.classId)));
+    return downloadCalendar(rows.filter(row => belongsTo(row, ids)));
   }
 
   function mount() {
