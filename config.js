@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.9',
+  APP_VER: 'PS1.4.10',
   SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
@@ -44,19 +44,25 @@ var PS_CONFIG = {
      kind   : 'routine' = Shin Routine (rèn luyện mỗi ngày): không nằm trong danh sách khóa học,
               trang chủ vẽ thẻ "Rèn luyện hôm nay" riêng ở trên cùng
      open   : 1 = không cần mật khẩu cổng
-     ev     : 1 = khóa đã có bộ dịch hồ sơ gửi thầy cô (PS.evidence, PS1.4.0); trang chủ nhắc mở khóa nếu hồ sơ cũ */
+     ev     : 1 = khóa đã có bộ dịch hồ sơ gửi thầy cô (PS.evidence, PS1.4.0); trang chủ nhắc mở khóa nếu hồ sơ cũ
+     kw     : từ khóa cho ô Tìm kiếm ở trang chủ (PS1.4.10, hub/search.js): cách gọi khác, viết tắt, tên cũ; không cần dấu, cách nhau bằng dấu phẩy */
   MODULES: [
     { id: 'routine', code: 'RÈN LUYỆN', title: 'Shin Routine', sub: 'Rèn luyện thói quen tốt mỗi ngày cùng Shin',
       icon: 'flame', color: '#2265C5', state: 'ready', kind: 'routine', open: 1, gateQ: '', pass: [], total: 0, ver: 'M.Claude.3.4.4', ev: 1,
+      kw: 'shin, ga shin, thoi quen, ren luyen, habit, the thoi quen, giu lua, routine',
       door: 0 /* PS1.3.28: tắt (thầy chốt 18/11). 1 = mở Proskills mà hôm nay chưa đóng dấu thì vào thẳng Shin Routine; 0 = tắt */ },
     { id: 'cd01', code: 'CD01', title: 'Career Design 1', sub: 'Hiểu mình, chọn nghề, kế hoạch JPC và 3 năm đầu ở Nhật',
-      icon: 'rail', color: '#2C5BC4', state: 'ready', gateQ: 'Shin thích ăn món gì nhất?', pass: ['oden', 'おでん', 'オデン'], total: 18, ver: 'CD01.2.0', ev: 1 },
+      icon: 'rail', color: '#2C5BC4', state: 'ready', gateQ: 'Shin thích ăn món gì nhất?', pass: ['oden', 'おでん', 'オデン'], total: 18, ver: 'CD01.2.0', ev: 1,
+      kw: 'career design 1, career 1, cd1, huong nghiep, chon nghe, nghe nghiep, ga tau, ve hanh trinh, riasec, ke hoach 3 nam, ga uoc mo' },
     { id: 'cd02', code: 'CD02', title: 'Career Design 2', sub: 'Hải Đồ La Bàn: những hướng đi sau 3 năm ở Nhật',
-      icon: 'compass', color: '#C15F3C', state: 'ready', gateQ: 'Thuyền của Shin xuất phát từ cảng nào?', pass: ['cang 3 nam', 'cảng 3 năm', '3 nam', 'ba nam', 'cang ba nam'], total: 20, ver: 'CD02.3.14' },
+      icon: 'compass', color: '#C15F3C', state: 'ready', gateQ: 'Thuyền của Shin xuất phát từ cảng nào?', pass: ['cang 3 nam', 'cảng 3 năm', '3 nam', 'ba nam', 'cang ba nam'], total: 20, ver: 'CD02.3.14',
+      kw: 'career design 2, career 2, cd2, hai do, la ban, thuyen, dao, ben, senpai, phong van, tuyen dung, sau 3 nam' },
     { id: 'tk', code: 'HP05', title: 'Nhật Bản Du Ký', sub: 'Kiến thức quy định: luật Nhật, luật cư trú, luật Việt Nam',
-      icon: 'scroll', color: '#2F4BD8', state: 'ready', gateQ: 'Ngộ Không thích ăn quả gì nhất?', pass: ['dao'], total: 26, ver: 'TK16.5' },
+      icon: 'scroll', color: '#2F4BD8', state: 'ready', gateQ: 'Ngộ Không thích ăn quả gì nhất?', pass: ['dao'], total: 26, ver: 'TK16.5',
+      kw: 'du ky, nhat ban du ky, hp5, hp05, kien thuc quy dinh, luat, luat nhat, luat cu tru, luat viet nam, ngo khong, tay du ky, ai' },
     { id: 'tc01', code: 'TC01', title: 'Huấn luyện thể chất', sub: 'Phòng tập HLV Shin: động tác đúng, dinh dưỡng, sức khỏe theo nghề',
-      icon: 'dumbbell', color: '#348A5F', state: 'ready', gateQ: 'Bài thể dục buổi sáng của người Nhật tên là gì?', pass: ['radio taiso', 'rajio taiso', 'radio taisou', 'rajio taisou', 'radiotaiso', 'ラジオ体操', 'radio'], total: 92, ver: 'TC01.2.0' },
+      icon: 'dumbbell', color: '#348A5F', state: 'ready', gateQ: 'Bài thể dục buổi sáng của người Nhật tên là gì?', pass: ['radio taiso', 'rajio taiso', 'radio taisou', 'rajio taisou', 'radiotaiso', 'ラジオ体操', 'radio'], total: 92, ver: 'TC01.2.0',
+      kw: 'the chat, the luc, gdtc, giao duc the chat, the duc, tap luyen, tap gym, radio taiso, dinh duong, an uong, suc khoe, y te, fitness, tc1' },
     { id: 'mau', code: 'MẪU', title: 'Module mẫu', sub: 'Dùng để thử khung và làm mẫu cho module mới',
       icon: 'spark', color: '#E8834A', state: 'hidden', gateQ: 'Mật khẩu thử là gì?', pass: ['mau'], total: 3, ver: '1.0.2' }
   ],
@@ -75,8 +81,10 @@ var PS_CONFIG = {
      state: 'soon' (Sắp có) · 'ready' (mở trang href) */
   GUIDES: [
     { id: 'nhom', code: 'HƯỚNG DẪN', title: 'Hoạt động nhóm gắn kết', sub: 'Cùng sang Nhật, cùng làm, cùng sống vài năm',
-      icon: 'team', color: '#C8507E', state: 'soon', href: '' },
+      icon: 'team', color: '#C8507E', state: 'soon', href: '',
+      kw: 'ngk, nhom gan ket, hoat dong nhom, lam viec nhom, team, doi nhom, gan ket' },
     { id: 'oden', code: 'ODEN', title: 'Viết bài cảm nhận', sub: 'Viết và nộp trực tiếp cho thầy cô',
-      icon: 'send', color: '#347858', state: 'ready', href: 'oden/index.html' }
+      icon: 'send', color: '#347858', state: 'ready', href: 'oden/index.html',
+      kw: 'oden, tht, bai cam nhan, cam nhan, cam tuong, thu hoach, bai thu hoach, viet bai, nop bai cam nhan, reflection, bai viet, nhat ky' }
   ]
 };

@@ -24,7 +24,7 @@ sw.js                 service worker duy nhất (đổi VERSION mỗi lần phá
 manifest.webmanifest  khai báo ứng dụng Proskills
 offline.html          trang báo mất mạng
 core/                 LÕI CHUNG, ít sửa: core.js (hồ sơ, lưu trữ, sao lưu, Cài đặt chuẩn, cỡ chữ), core.css, pwa.js, shin.js (gà Shin dùng chung)
-hub/                  giao diện trang chủ: hub.js, hub.css, lich.js, avatar.js (ảnh đại diện)
+hub/                  giao diện trang chủ: hub.js, hub.css, lich.js, avatar.js (ảnh đại diện), streak.js (bảng chuỗi ngày), search.js (tìm kiếm)
 icons/                biểu tượng ứng dụng
 mau/                  module mẫu (ẩn với học viên, mở bằng ?thu=1) — sao chép khi làm module mới
 <id>/                 mỗi module một thư mục, id trùng với config.js (cd01, tk, tc01, ...)
@@ -145,6 +145,17 @@ Hồ sơ tập luyện ở `S.mem` (job, g, g2, sex, inj 0/1, goal, h, w). Gợi
 - **Học tiếp**: khóa báo `extra.next = { t: 'Bến 4 · …', go: '<mã hoạt động>' }`; trang chủ mở `<id>/?go=<mã>` (`PS.open(id, q)`), khóa đọc `PS.goParam()` **trước** `NAV.start`, rồi `NAV.go(màn hoạt động)`. Khóa mới làm theo cd02/engine.js (`nextInfo`, `goView`, `parentOf`, `viewOf`).
 - **Cuối hoạt động** luôn có “Tiếp theo: …” và “Về <ga/bến/ải/bài>” (CD02 `doneOv`, CD01 `finish`, TK `endNav`, TC01 `finishAct`).
 
+### Tìm kiếm và chuỗi ngày ở trang chủ (PS1.4.10)
+- **Thanh trên trang chủ**: logo · Cài ứng dụng · nút chuỗi ngày (`data-act="streak"`) · kính lúp (`data-act="search"`).
+- **Chuỗi ngày** `hub/streak.js` (`PSStreak.open()`): lịch tháng / cả năm, phổ xanh dương (biến `--b0…--b5` ở `.sheet--stk`), ngưỡng phút `LV` = [10, 20, 40]. Chỉ đọc `ps.days` và `ps.trk`, không ghi gì mới. Phút học một ngày = tổng từng khóa của số lớn hơn giữa `ps.days` và giây có thao tác trong khóa (`ps.trk`, bỏ `home`). Con số chuỗi vẫn là `PS.streak()`.
+- **Tìm kiếm** `hub/search.js` (`PSSearch.open(q)`, liên kết `index.html?q=…`): khớp không dấu, số 01 = 1, viết tắt theo chữ đầu (NGK), từ đồng nghĩa `kw`, gõ sai 1–2 chữ ở từ dài, thiếu bớt một từ. Lưu tìm gần đây ở `ps.srch` (6 mục, không vào sao lưu). Gợi ý khi ô trống: `SUGGEST` + lịch lớp trong hồ sơ.
+- Hành động của kết quả do hub.js chạy qua `PSHub.run(go)`: `{tab}` · `{set: mã hàng Cài đặt}` (mở sẵn và tô sáng hàng; `openSettings(k)`) · `{act}` · `{mod}` · `{href}` · `{sched, mode}` (mở tab Lịch học ở Tra cứu / Lớp của tôi / Lịch tuần qua `PSOfficialSchedule.presetSearch`). Đóng tấm rồi mới làm tiếp: `closeSettings(false, after)` → `PSSheetDone(after)` chờ lần lùi lịch sử xong.
+- Lịch: `lich-hoc/student.js` mở thêm `PSOfficialSchedule.find(q)`, `teacherNames()`, `classNames()`, `showLesson(id)`, `load()` (tải lịch cả khi chưa mở tab), sự kiện `ps:schedule` khi lịch đổi. Chỉ đọc lịch đã lưu, không đổi API, đường dẫn hay cấu trúc dữ liệu lịch. Câu tìm gửi sang lịch bỏ chữ đệm (lịch, lớp, buổi, dạy…) ở `schedQuery`.
+- **BẮT BUỘC khi thêm tính năng mới:** cập nhật ô Tìm kiếm trong cùng lần sửa.
+  - Tính năng ở trang chủ hoặc hàng mới trong Cài đặt (`PS.settingsHTML`): thêm 1 dòng `ITEMS` trong `hub/search.js` (tên, mô tả, `kw` gồm cách học viên và thầy cô hay gọi, viết tắt, từ không dấu; `go`). Đổi tên tính năng thì giữ tên cũ trong `kw`.
+  - Khóa học, hướng dẫn mới: tự hiện (đọc `MODULES`, `GUIDES`); thêm trường `kw` trong config.js. Thầy cô, thẻ Shin, lớp và buổi học: tự có.
+  - Kiểm lại vài câu tìm bằng `PSSearch.find('…')` trong bảng điều khiển trình duyệt.
+
 ### Ảnh đại diện, cỡ chữ, gà Shin (PS1.3.36)
 - **Ảnh đại diện**: `hub/avatar.js` (`PSAvatar`): 12 hình `AV` [mã, tên, màu nền, hình 96×96] + chữ cái 8 màu `COLS`; lưu `PS.prefs().av`. Thêm hình: thêm dòng vào `AV`, không đổi mã cũ.
 - **Cỡ chữ**: `PS.fontBig()`, `PS.setFont()`, `PS.applyFont()` trong core.js; hàng "Cỡ chữ" nằm trong `PS.settingsHTML` (mọi khóa). Cỡ chữ trong CSS phải viết bằng px để được phóng; chữ đặt bằng `style=` trong JS không được phóng. Trang không muốn phóng: `window.PS_FS_OFF = 1`.
@@ -188,6 +199,7 @@ Hồ sơ tập luyện ở `S.mem` (job, g, g2, sex, inj 0/1, goal, h, w). Gợi
 1. Sao chép cả thư mục bản trước thành thư mục mới `PSa.b.c` rồi mới sửa.
 2. Đổi số phiên bản ở: `config.js` (APP_VER), `sw.js` (VERSION), các `?v=` trong `index.html` và trang module có sửa.
 3. Ghi CHANGELOG.md: đã đổi gì; **file nào cần xóa trên GitHub** (tải lên trên web không tự xóa file cũ).
+   Có tính năng mới, đổi tên hoặc bỏ tính năng: cập nhật ô Tìm kiếm (`hub/search.js` ITEMS hoặc `kw` trong config.js, xem mục PS1.4.10).
 4. Kiểm thử (mục 6), rồi kéo thả toàn bộ nội dung thư mục lên GitHub.
 
 ## 6. Kiểm thử tối thiểu

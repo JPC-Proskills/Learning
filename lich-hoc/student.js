@@ -40,8 +40,9 @@
     return dateLabel(day) + (year === endYear ? '' : '/' + year) + ' – ' + dateLabel(end) + '/' + endYear;
   }
 
-  async function refresh() {
-    if (!root() || request) return;
+  /* force: tải cả khi tab Lịch học chưa mở (ô Tìm kiếm ở trang chủ, PS1.4.10). */
+  async function refresh(force) {
+    if ((!root() && force !== true) || request) return request;
     request = (async () => {
       const before = JSON.stringify(data);
       const previousStatus = status;
@@ -53,6 +54,7 @@
         try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch (_) {}
       } catch (_) { status = 'unavailable'; }
       if (before !== JSON.stringify(data) || previousStatus !== status || renderedDay !== Weeks.today()) draw();
+      if (before !== JSON.stringify(data)) window.dispatchEvent(new CustomEvent('ps:schedule'));
     })();
     try { await request; } finally { request = null; }
   }
@@ -493,5 +495,38 @@
   window.addEventListener('online', refresh);
   window.addEventListener('ps:change', event => { if (event.detail?.field === 'profile' && root()) draw(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 15000);
-  window.PSOfficialSchedule = { mount };
+  /* ---- Cho ô Tìm kiếm ở trang chủ (hub/search.js, PS1.4.10). Chỉ đọc lịch đã lưu; không đổi API lịch. ---- */
+  function allRows() {
+    return Weeks.available(data?.feeds || [], Weeks.today(), data?.demo).flatMap(mapRows)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  }
+  /* Buổi học khớp câu tìm (cùng cách khớp với mục Tra cứu), buổi sắp tới trước, buổi đã qua sau. */
+  function find(query) {
+    const today = Weeks.today();
+    const found = allRows().filter(row => Weeks.matchesLessonSearch(lessonIndex(row), query, today));
+    return found.filter(row => row.date >= today).concat(found.filter(row => row.date < today)).map(row => ({
+      id: row.id, date: row.date, day: row.day, past: row.date < today, isToday: row.date === today,
+      when: weekdays[row.day] + ' ' + dateLabel(row.date) + ' · ' + row.time.split(' – ')[0],
+      title: titleParts(row).title, className: row.className, teacherName: row.teacherName, place: place(row),
+      kind: kindOf(row), kindLabel: kinds[kindOf(row)]
+    }));
+  }
+  /* Tên giáo viên trong lịch (để gợi ý lịch dạy khi tìm tên thầy cô). */
+  function teacherNames() {
+    const names = new Set();
+    for (const feed of Weeks.available(data?.feeds || [], Weeks.today(), data?.demo))
+      for (const item of feed.data.teachers) if (item.name) names.add(item.name);
+    return [...names];
+  }
+  function classNames() {
+    return [...new Set(allRows().flatMap(row => [row.className, ...rowClassNames(row)]))];
+  }
+  /* Mở mục Tra cứu với sẵn câu tìm (hub.js chuyển sang tab Lịch học rồi gọi mount). */
+  function presetSearch(query, to) { mode = modes[to] ? to : 'search'; if (mode === 'search') search = String(query || ''); }
+  function showLesson(id) {
+    const saved = rows;
+    rows = allRows();
+    try { lesson(id); } finally { rows = saved; }
+  }
+  window.PSOfficialSchedule = { mount, find, teacherNames, classNames, presetSearch, showLesson, load: () => refresh(true), ready: () => !!data };
 })(window, document);

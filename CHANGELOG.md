@@ -1,5 +1,16 @@
 # CHANGELOG · Proskills
 
+## PS1.4.10 · 29/11/2026
+
+- **Chuỗi ngày bấm được**: chạm ô ngọn lửa ở thanh trên để mở bảng **Chuỗi ngày học**. Lịch tháng cho thấy ngày nào có mở app, ngày nào có học. Học càng nhiều phút thì ô càng xanh đậm (phổ xanh dương: dưới 10, 10–19, 20–39, từ 40 phút). Chạm một ngày để xem số phút từng khóa và số lần mở app. Có số ngày học, phút học, ngày mở app trong tháng, kỷ lục chuỗi, và chế độ **Cả năm** (12 tháng nhỏ). Chỉ đọc dữ liệu thời gian sẵn có, không ghi thêm.
+- **Tìm kiếm ở trang chủ**: nút kính lúp bên phải chuỗi ngày. Tìm được tính năng ở cả 3 thẻ, các mục trong Cài đặt, khóa học, hướng dẫn, thẻ thói quen Shin, thầy cô và lịch học. Không cần dấu, không cần khớp đúng: "Cd02", "Career 01", "Du ký", "NGK", "Báo cáo" → Gửi hồ sơ cho thầy cô, "thu hoạch" → Viết bài cảm nhận, "oden" → bài cảm nhận và buổi ODEN · THT trong lịch, "E695" → các buổi của lớp, "chữ to" → Cỡ chữ.
+- Tìm tên thầy cô: hiện email (Gửi email, Chép email), buổi dạy gần nhất và nút **Lịch dạy tuần này** mở thẳng Tra cứu lịch.
+- Ô trống hiện 3 gợi ý (lịch lớp của bạn, Viết bài cảm nhận, Gửi hồ sơ) và 6 lần tìm gần đây. Liên kết `index.html?q=bài cảm nhận` mở sẵn kết quả, thầy cô gửi link hoặc mã QR cho lớp.
+- Chọn kết quả trong Cài đặt thì mở đúng hàng đó và tô sáng.
+- Sửa lỗi: đóng Cài đặt khi đang ở thẻ Khóa học hoặc Lịch học bị nhảy về thẻ Hôm nay.
+- Tệp mới: `hub/streak.js`, `hub/search.js`. Từ khóa tìm kiếm cho từng khóa và hướng dẫn: trường `kw` trong config.js. Quy tắc cập nhật ô tìm kiếm khi thêm tính năng: AGENTS.md mục PS1.4.10.
+- API lịch, `SCHEDULE_ORIGIN`, cấu trúc dữ liệu lịch, nút và hợp đồng **Gửi hồ sơ cho thầy cô** giữ nguyên. Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.9 · 29/11/2026
 
 - Tab **Lịch học**: thẻ buổi học bỏ viền màu bên trái, thay bằng nền nhạt theo môn (Kỹ năng, Thể chất, ODEN/THT). Chữ đậm đổi sang semibold cho nhẹ mắt.

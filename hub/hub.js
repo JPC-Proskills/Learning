@@ -383,11 +383,13 @@
       (k.st === 'go' || k.st === 'done' ? '<span class="ct__bar"><i style="width:' + k.pct + '%"></i></span>' : '') +
       '<span class="ct__go">' + (k.st === 'lock' ? icon('lock', 18, 2.4) : '') + '<span>' + btn + '</span>' + icon('next', 18, 2.6) + '</span></div>' + more + '</section>';
   }
+  var SEARCH_IC = '<svg class="ps-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   function vHome() {
     var t = PS.totals(), nm = shortName();
     var head = '<header class="hbar"><div class="hbar__brand">' + logo(32) + '<b>' + esc(CFG.APP) + '</b></div>' +
       '<div class="hbar__btns"><button type="button" class="hbar__btn hub-install" data-pwa="install" aria-label="Cài ứng dụng">' + icon('phone', 19) + '<span data-pwa-label>Cài ứng dụng</span></button>' +
-      '<span class="hbar__fire" title="Chuỗi ngày học" aria-label="Chuỗi ' + t.streak + ' ngày">' + icon('flame', 16) + '<b>' + t.streak + '</b> ngày</span>' +
+      '<button type="button" class="hbar__fire" data-act="streak" aria-label="Chuỗi ' + t.streak + ' ngày học. Xem lịch các ngày học">' + icon('flame', 16) + '<b>' + t.streak + '</b> ngày</button>' +
+      '<button type="button" class="hbar__btn hbar__srh" data-act="search" aria-label="Tìm kiếm trong Proskills">' + SEARCH_IC + '</button>' + /* PS1.4.10: hub/search.js */
       '</div></header>' + /* PS1.3.58: ảnh đại diện chuyển xuống ô Sổ tay ở thanh đáy */
       '<div class="hdeco" aria-hidden="true"><i class="hd hd--a">' + icon('bulb', 64, 1.6) + '</i><i class="hd hd--b">' + icon('rail', 58, 1.6) + '</i><i class="hd hd--c">' + icon('star', 46, 1.6) + '</i><i class="hd hd--d">' + icon('dumbbell', 52, 1.8) + '</i></div>';
     var body;
@@ -467,21 +469,44 @@
   }
 
   /* ---------------- Cài đặt ---------------- */
-  function openSettings() {
+  /* k: mở sẵn một hàng (từ ô Tìm kiếm, PS1.4.10): mã data-k của hàng, hoặc 'snd' / 'fs' (hàng công tắc) */
+  function openSettings(k) {
     var ov = D.createElement('div'); ov.className = 'sheet'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Cài đặt');
     ov.innerHTML = '<div class="sheet__in"><div class="sheet__top"><h2>Cài đặt</h2><button type="button" class="sheet__x" data-act="closeSet" aria-label="Đóng">' + icon('close', 20) + '</button></div><div id="setBody">' + PS.settingsHTML({ ctx: 'hub', extra: W.PSAvatar ? [W.PSAvatar.rowHTML()] : [] }) + '</div></div>';
     D.body.appendChild(ov); D.body.classList.add('ps-lock');
     PS.wireSettings(ov.querySelector('#setBody'), { ctx: 'hub' });
     if (W.PSAvatar) W.PSAvatar.wire(ov.querySelector('#setBody')); /* PS1.3.36: ảnh đại diện */
     W.PSSheetPush();
+    if (k) {
+      var r = ov.querySelector('.ps-srow[data-k="' + k + '"]') || PS.closest(ov.querySelector('[data-psact="' + k + '"]'), '.ps-srow');
+      if (r) {
+        var h = r.querySelector('.ps-srow__h[data-psact="row"]'); if (h) h.click();
+        r.classList.add('ps-srow--hl');
+        setTimeout(function () { try { r.scrollIntoView({ block: 'center', behavior: noMotion ? 'auto' : 'smooth' }); } catch (e) { r.scrollIntoView(); } }, 60);
+      }
+    }
   }
-  function closeSettings(fromBack) { var s = D.querySelector('.sheet'); if (s) s.parentNode.removeChild(s); D.body.classList.remove('ps-lock'); if (!fromBack) W.PSSheetDone(); render(false); }
+  /* đóng tấm đang mở (Cài đặt, Chuỗi ngày, Tìm kiếm); after: việc làm tiếp sau khi lịch sử trình duyệt đã lùi xong */
+  function closeSettings(fromBack, after) {
+    var s = D.querySelector('.sheet'); if (s) s.parentNode.removeChild(s); D.body.classList.remove('ps-lock');
+    render(false);
+    if (!fromBack) W.PSSheetDone(after); else if (after) after();
+  }
 
   /* PS1.3.34 · nút Back (Android, cử chỉ vuốt) đóng tấm Cài đặt / Lịch học thay vì thoát ứng dụng */
-  var SHEET = 0;
+  /* PS1.4.10: PSSheetDone tự lùi lịch sử thì bỏ qua đúng một popstate (trước đây đóng Cài đặt ở thẻ Khóa học/Lịch học bị nhảy về Hôm nay);
+     after chạy sau khi đã lùi xong, để việc mở thẻ/tấm khác không bị lần lùi này hủy. */
+  var SHEET = 0, POPSKIP = 0, AFTER = null, AFTER_T = null;
+  function runAfter() { var f = AFTER; AFTER = null; clearTimeout(AFTER_T); if (f) f(); }
   W.PSSheetPush = function () { if (SHEET) return; try { history.pushState({ psSheet: 1 }, ''); SHEET = 1; } catch (e) {} };
-  W.PSSheetDone = function () { if (!SHEET) return; SHEET = 0; try { history.back(); } catch (e) {} };
+  W.PSSheetDone = function (after) {
+    if (!SHEET) { if (after) after(); return; }
+    SHEET = 0; POPSKIP = 1; AFTER = after || null;
+    try { history.back(); } catch (e) { POPSKIP = 0; runAfter(); return; }
+    AFTER_T = setTimeout(function () { POPSKIP = 0; runAfter(); }, 600);
+  };
   W.addEventListener('popstate', function () {
+    if (POPSKIP) { POPSKIP = 0; runAfter(); return; }
     if (!SHEET) { if (TABPUSH && !D.querySelector('.sheet')) { TABPUSH = 0; setTab('today', true); } return; }
     SHEET = 0;
     Array.prototype.forEach.call(D.querySelectorAll('.ps-ov'), function (o) { o.parentNode.removeChild(o); });
@@ -512,6 +537,8 @@
     else if (a === 'kcPrev') kcGo(KC.i - 1);
     else if (a === 'kcNext') kcGo(KC.i + 1);
     else if (a === 'settings') openSettings();
+    else if (a === 'streak') { if (W.PSStreak) W.PSStreak.open(); }
+    else if (a === 'search') { if (W.PSSearch) W.PSSearch.open(); }
     else if (a === 'closeSet') closeSettings();
     else if (a === 'hsSend') { if (PS.sendReport()) render(false); }
     else if (a === 'backup') PS.backup();
@@ -532,6 +559,27 @@
   W.addEventListener('pageshow', function (e) { if (e.persisted) { D.body.classList.remove('leaving'); var g = D.querySelector('.ps-going'); if (g) g.parentNode.removeChild(g); render(false); } });
 
   W.PSHubRender = function () { if (!PS.needProfile()) render(false); };
+  /* PS1.4.10 · hành động của kết quả tìm kiếm (hub/search.js). go: xem đầu search.js */
+  function schedGo(q, mode) {
+    var S = W.PSOfficialSchedule; if (S && S.presetSearch) S.presetSearch(q || '', mode);
+    if (TAB === 'lich') { render(false); W.scrollTo(0, 0); } else setTab('lich');
+  }
+  function doGo(go) {
+    if (!go) return;
+    if (go.tab) setTab(go.tab);
+    else if (go.set) openSettings(go.set);
+    else if (go.mod) openMod(go.mod);
+    else if (go.href) { D.body.classList.add('leaving'); W.location.href = PS.url(go.href); }
+    else if (go.soon) PS.toast('<b>' + esc(go.soon) + '</b> sắp có. Thầy cô sẽ báo khi mở nhé.');
+    else if (go.sched !== undefined) schedGo(go.sched, go.mode);
+    else if (go.act === 'streak') { if (W.PSStreak) W.PSStreak.open(); }
+    else if (go.act === 'ci') goCheckin();
+    else if (go.act === 'settings') openSettings();
+    else if (go.act === 'hsSend') { setTab('course'); setTimeout(function () { if (PS.sendReport()) render(false); }, 120); }
+    else if (go.act === 'personal') { var go2 = function () { var d = D.querySelector('.psc-personal'); if (d) { d.open = true; try { d.scrollIntoView({ block: 'start' }); } catch (e) {} } }; if (TAB === 'lich') go2(); else { setTab('lich'); setTimeout(go2, 60); } }
+    else if (go.act === 'cont') { var c = contMods().m; if (c) { var x = (modState(c).s.extra || {}).next; openMod(c.id, x && x.go && modState(c).st === 'go' ? String(x.go) : ''); } }
+  }
+  W.PSHub = { run: function (go) { if (D.querySelector('.sheet')) closeSettings(false, function () { doGo(go); }); else doGo(go); } };
   /* trạng thái lịch học (Đang học, Còn … phút) tự cập nhật mỗi phút */
   setInterval(function () {
     var c = D.querySelector('.lc'); if (!c || !W.PSLich || D.hidden) return;
@@ -548,7 +596,7 @@
      index.html tô nền xanh mầm trước (lớp html.ps-intro) để không chớp trang chủ. Chạm để bỏ qua. Giảm chuyển động: hiện tĩnh rồi mờ đi.
      Vòng O bắt đầu vẽ ở góc 210° (nằm trọn dưới lá lớn, không lộ mối nối). Hình lá lấy từ icons/logo.svg (vẽ lại bằng vector từ logo gốc, cùng viewBox 71 71 370 370 để logo bay về khớp cỡ). */
   function introNeeded() {
-    if (QS.lich || QS.go || WANT || QS.tab === 'course' || SHOW_HIDDEN) return false;
+    if (QS.lich || QS.go || QS.q !== undefined || WANT || QS.tab === 'course' || SHOW_HIDDEN) return false;
     try { return W.localStorage.getItem('ps.intro') !== PS.today(); } catch (e) { return false; }
   }
   function intro() {
@@ -595,6 +643,8 @@
   }
   /* ?lich=1 mở tấm Lịch học; ?lich=nhac mở phần giờ tự học (link từ các khóa) */
   if (QS.lich && QS.lich !== 'trang' && !PS.needProfile() && W.PSLich) { try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { W.PSLich.open(QS.lich === 'nhac' ? 'nhac' : '', W.PSHubRender); }, 300); }
+  /* PS1.4.10 · ?q=… mở ô Tìm kiếm với sẵn câu tìm (thầy cô gửi link hoặc mã QR, ví dụ ?q=bài cảm nhận) */
+  if (QS.q !== undefined && !PS.needProfile() && W.PSSearch) { var q0 = String(QS.q).replace(/\+/g, ' '); try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { W.PSSearch.open(q0); }, 250); }
   /* Đến từ module chưa đủ điều kiện (?m=id): hỏi thông tin trước, rồi mở cổng */
   if (WANT && !PS.needProfile()) { var w0 = WANT; WANT = ''; setTimeout(function () { openMod(w0); }, 350); }
 })(window, document);
