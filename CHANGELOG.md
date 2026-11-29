@@ -1,5 +1,11 @@
 # CHANGELOG · Proskills
 
+## PS1.4.7 · 29/11/2026
+
+- Làm lại giao diện trang **Viết bài cảm nhận ODEN** theo phong cách trang chủ Proskills: nền kem, thẻ trắng bo tròn, tiêu đề Nunito, màu nhấn xanh ODEN. Phông chữ dùng lại bản có sẵn trong `routine/assets/fonts`, mất mạng vẫn hiện đúng.
+- Dễ làm bài trên điện thoại: thanh trên dính có nút về Khóa học, ô nhập cao 50px, chữ 16px để iPhone không tự phóng to, ô trả lời tự cao theo bài viết, chỗ đếm từ chuyển xanh khi đủ 100 từ, nút gửi rộng hết khung.
+- Chỉ đổi `oden/oden.css` và phần đầu `oden/index.html`. `oden.js`, các `id`, `name` và cách gửi đến Teacher Hub (`/teacher/api/oden/submit`, `kind: proskills-oden-reflection`) giữ nguyên. Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.6 · 29/11/2026
 
 - Thêm **Viết bài cảm nhận ODEN** bên cạnh Hướng dẫn hoạt động nhóm gắn kết trong tab Khóa học.
