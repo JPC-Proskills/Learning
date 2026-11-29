@@ -1,5 +1,13 @@
 # CHANGELOG · Proskills
 
+## PS1.4.9 · 29/11/2026
+
+- Tab **Lịch học**: thẻ buổi học bỏ viền màu bên trái, thay bằng nền nhạt theo môn (Kỹ năng, Thể chất, ODEN/THT). Chữ đậm đổi sang semibold cho nhẹ mắt.
+- **Ô tra cứu thông minh**: một ô duy nhất, kết quả hiện ngay khi gõ. Tìm được theo lớp (vẫn linh hoạt: 695 → E695, ESU 695), giáo viên, chuyên đề, thứ (thứ 4, T4, chủ nhật), ngày (02/12), hôm nay, ngày mai, tiết, giờ, cơ sở, phòng, đối tượng, loại lịch. Gõ nhiều từ để thu hẹp ("cô trang thứ 4"), dùng dấu phẩy để tìm nhiều thứ một lúc ("KN04, TL04"). Bỏ gợi ý dưới ô tìm và phần Tìm kiếm nâng cao. Cách khớp ở `Weeks.matchesLessonSearch` (`lich-hoc/weeks.js`), có kiểm thử.
+- Nút đổi **Danh sách / Lịch tuần** chuyển lên biểu tượng góc phải trên, có chữ nhỏ bên dưới, dùng được ở cả ba mục Lớp của tôi, Tra cứu, Lịch tuần. Lưới tuần trên điện thoại tự cuộn đến cột hôm nay.
+- Dòng "Lịch do Giáo vụ phát hành" đổi thành thời điểm cập nhật lịch gần nhất (chữ xám nhỏ), lấy từ `publishedAt` của lịch.
+- API lịch và cấu trúc dữ liệu giữ nguyên. Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.8 · 29/11/2026
 
 - Làm lại giao diện tab **Lịch học** cùng tông trang chủ: nền kem, thẻ trắng viền kem, tiêu đề Nunito 900, nhấn xanh lá như thẻ nhắc lịch cá nhân. Thanh Lớp của tôi / Tra cứu / Lịch tuần đổi sang kiểu viên thuốc như thanh đáy.

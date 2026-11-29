@@ -10,14 +10,15 @@
   const shortDays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
   /* Loại lịch chỉ để tô màu, đoán từ tên bài, chương trình và lớp; dữ liệu máy chủ giữ nguyên. */
   const kinds = { kn: 'Kỹ năng', tc: 'Thể chất', oden: 'ODEN · THT' };
+  const listIcon = '<svg class="ps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+    '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>';
   const starts = ['08:00', '08:45', '10:00', '10:45', '13:15', '14:00', '15:15', '16:00', '17:45', '18:30', '19:45', '20:30'];
   const ends = ['08:45', '09:30', '10:45', '11:30', '14:00', '14:45', '16:00', '16:45', '18:30', '19:15', '20:30', '21:15'];
   const modes = { mine: 'Lớp của tôi', search: 'Tra cứu', week: 'Lịch tuần' };
   const groups = { day: 'Ngày giờ', className: 'Lớp', teacherName: 'Giáo viên', campus: 'Cơ sở', audience: 'Đối tượng' };
   const collator = new Intl.Collator('vi', { numeric: true, sensitivity: 'base' });
-  const filters = { topic: 'Chuyên đề', teacherName: 'Giáo viên', campus: 'Cơ sở', audience: 'Đối tượng', period: 'Tiết' };
   const esc = PS.esc;
-  let mode = 'mine', group = 'day', weekView = 'list', filtersOpen = false, search = null;
+  let mode = 'mine', group = 'day', weekView = 'list', search = '';
   let data = null, status = 'loading', selected = '', primary = '', renderedDay = '', request = null;
   let rows = [], activeFeed = null;
   try { data = decode(JSON.parse(localStorage.getItem(storageKey))); } catch (_) {}
@@ -168,58 +169,51 @@
     }).join('') + '</div>';
   }
 
-  function searchHTML() {
-    const classes = activeFeed.data.classes;
-    const classOptions = [...new Set([...classes.map(item => item.name), ...rows.flatMap(rowClassNames)])].sort(collator.compare)
-      .map(name => '<option value="' + esc(name) + '"></option>').join('');
-    const fields = Object.entries(filters).map(([key, label]) => {
-      const options = key === 'period' ? Array.from({ length: 12 }, (_, i) => String(i + 1)) :
-        Array.from(new Set(rows.map(row => key === 'topic' ? row.topicLabel : row[key]).filter(Boolean))).sort(collator.compare);
-      return '<label>' + label + '<select name="' + key + '"><option value="">Tất cả</option>' +
-        options.map(value => '<option value="' + esc(value) + '"' +
-          (search?.[key] === value ? ' selected' : '') + '>' + esc(value) + '</option>').join('') + '</select></label>';
-    }).join('');
-    let result = '';
-    if (search) {
-      const terms = search.classes.split(/[,;]+/).map(value => value.trim()).filter(Boolean);
-      const matches = rows.filter(row => {
-        const responses = Object.keys(filters).filter(key => search[key]).map(key =>
-          key === 'period' ? Number(search[key]) >= row.start && Number(search[key]) <= row.end :
-            (key === 'topic' ? row.topicLabel : row[key]) === search[key]);
-        if (terms.length) responses.push(terms.some(term => [row.className, ...rowClassNames(row)].some(name => Weeks.matchesClassSearch(name, term))));
-        return !responses.length || (search.join === 'or' ? responses.some(Boolean) : responses.every(Boolean));
-      });
-      result = schedule(matches, 'day', 'Không tìm thấy buổi học phù hợp.');
-    }
-    return '<form id="ps-schedule-search" class="psc-search">' +
-      '<label>Lớp học<span class="psc-q"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ 695, KN04, ESU 696" autocomplete="off" enterkeyhint="search" value="' + esc(search?.classes || '') + '"></span></label>' +
-      '<datalist id="ps-schedule-classes">' + classOptions + '</datalist>' +
-      '<div class="psc-suggest" id="ps-schedule-suggest" aria-live="polite">' + suggestHTML(search?.classes || '') + '</div>' +
-      '<details id="ps-schedule-refine"' + (filtersOpen ? ' open' : '') + '><summary>Tìm kiếm nâng cao</summary>' +
-      '<fieldset class="psc-join"><legend>Điều kiện tìm kiếm</legend>' +
-      '<label><input type="radio" name="join" value="and"' + (search?.join !== 'or' ? ' checked' : '') + '> Đáp ứng tất cả điều kiện</label>' +
-      '<label><input type="radio" name="join" value="or"' + (search?.join === 'or' ? ' checked' : '') + '> Đáp ứng một trong các điều kiện</label></fieldset>' +
-      '<div class="psc-filters">' + fields + '</div></details>' +
-      '<button class="ps-btn ps-btn--go" type="submit">Tìm kiếm</button></form>' + result;
+  /* Ô tra cứu thông minh (PS1.4.9): một ô tìm theo lớp, giáo viên, chuyên đề, thứ, ngày, giờ, tiết, cơ sở, phòng, đối tượng.
+     Cách khớp nằm ở Weeks.matchesLessonSearch (có kiểm thử); lớp vẫn tìm linh hoạt như trước (695 → E695, ESU 695). */
+  function lessonIndex(row) {
+    return {
+      names: [row.className, ...rowClassNames(row)],
+      text: [row.className, row.teacherName, row.topic, row.campus, row.room, row.locationText, row.audience, place(row), kinds[kindOf(row)]].join(' '),
+      day: row.day, date: row.date, start: row.start, end: row.end, time: row.time
+    };
   }
 
-  /* Nhãn gợi ý lớp: chưa gõ thì gợi ý lớp trong hồ sơ; đang gõ thì lọc bằng cách tìm linh hoạt sẵn có. */
-  function suggestHTML(query) {
-    if (!activeFeed) return '';
-    const term = String(query).split(/[,;]+/).pop().trim();
-    let names, title;
-    if (term) {
-      const all = [...new Set([...activeFeed.data.classes.map(item => item.name), ...rows.flatMap(rowClassNames)])];
-      names = all.filter(name => Weeks.matchesClassSearch(name, term)).sort(collator.compare).slice(0, 8);
-      title = 'Gợi ý';
-    } else {
-      const profile = PS.profile();
-      names = [profile.cls, profile.clsKtn].filter(Boolean);
-      title = 'Lớp trong hồ sơ';
-    }
-    return names.length ? '<small>' + title + '</small>' + names.map(name =>
-      '<button type="button" data-ps-sched-pick="' + esc(name) + '">' + esc(name) + '</button>').join('') : '';
+  function searchResults(query) {
+    if (!String(query).trim()) return '<p class="psc-empty">Gõ bất kỳ thông tin nào của buổi học: lớp, giáo viên, chuyên đề, thứ, ngày, tiết, cơ sở, phòng…</p>';
+    const today = Weeks.today();
+    const found = rows.filter(row => Weeks.matchesLessonSearch(lessonIndex(row), query, today));
+    return '<p class="psc-count" role="status">' + (found.length ? 'Tìm thấy ' + found.length + ' buổi học' : 'Không tìm thấy buổi học phù hợp.') + '</p>' +
+      (found.length ? view(found, 'day', '') : '');
+  }
+
+  function searchHTML() {
+    return '<form id="ps-schedule-search" class="psc-search" role="search">' +
+      '<label class="psc-q"><span class="psc-sr">Tra cứu lịch học</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input type="search" name="q" placeholder="Lớp, giáo viên, chuyên đề, thứ, cơ sở…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(search) + '"></label></form>' +
+      '<div id="ps-schedule-results" class="psc-results">' + searchResults(search) + '</div>';
+  }
+
+  /* Danh sách hoặc lưới tuần, theo nút ở góc phải trên. */
+  function view(items, grouping, empty) {
+    return weekView === 'grid' && items.length ? gridHTML(items, activeFeed.data.weeks[0]) : schedule(items, grouping, empty);
+  }
+
+  /* Lưới tuần trên điện thoại: cuộn ngang sẵn đến cột hôm nay (cột Ca học dính bên trái). */
+  function scrollToToday() {
+    root()?.querySelectorAll('.psc-grid-wrap').forEach(wrap => {
+      const cell = wrap.querySelector('thead th.is-today');
+      const first = wrap.querySelector('thead th');
+      if (cell && first && wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = Math.max(0, cell.offsetLeft - first.offsetWidth);
+    });
+  }
+
+  function updatedLabel(feed) {
+    const date = new Date(feed?.publishedAt || '');
+    if (isNaN(date)) return 'Lịch do Giáo vụ phát hành';
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit',
+      day: '2-digit', month: '2-digit', year: 'numeric', hour12: false }).formatToParts(date).map(part => [part.type, part.value]));
+    return 'Cập nhật lúc ' + parts.hour + ':' + parts.minute + ' · ' + parts.day + '/' + parts.month + '/' + parts.year;
   }
 
   function greetingsHTML(feed) {
@@ -317,25 +311,32 @@
         const unresolved = matches.filter(match => !match.found).map(match => match.value);
         body = '<div class="psc-classes">' + matches.map(match => '<span' + (match.found ? '' : ' class="is-miss"') + '>' +
           esc(match.label) + '</span>').join('') + '</div>' +
-          (ok.length ? schedule(rows.filter(row => ok.some(match => mineHas(row, match))), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
+          (ok.length ? view(rows.filter(row => ok.some(match => mineHas(row, match))), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
           (unresolved.length ? '<p class="psc-empty">Chưa tìm thấy lớp ' + esc(unresolved.join(', ')) + ' trong lịch tuần này. Thử mục Tra cứu.</p>' : '') +
           (!ok.length ? '<button type="button" class="ps-btn ps-btn--soft" data-ps-sched-mode="search">Mở Tra cứu</button>' : '');
       } else {
         const grid = weekView === 'grid';
-        body = '<div class="psc-viewbar"><label class="psc-picker">Nhóm lịch theo <select id="ps-schedule-group"' +
-          (grid ? ' disabled' : '') + '>' +
+        body = (grid ? '' : '<div class="psc-viewbar"><label class="psc-picker">Nhóm lịch theo <select id="ps-schedule-group">' +
           Object.entries(groups).map(([key, name]) => '<option value="' + key + '"' +
-            ((grid ? 'day' : group) === key ? ' selected' : '') + '>' + name + '</option>').join('') + '</select></label>' +
-          '<button type="button" class="ps-btn ps-btn--soft psc-view" data-ps-sched-view>' +
-          PS.icon(grid ? 'text' : 'calendar', 17) + (grid ? 'Danh sách' : 'Lịch tuần') + '</button></div>' +
+            (group === key ? ' selected' : '') + '>' + name + '</option>').join('') + '</select></label></div>') +
           noticesHTML(activeFeed.data.weeks[0]) +
-          (grid && rows.length ? gridHTML(rows, activeFeed.data.weeks[0]) :
-            schedule(rows, group, 'Tuần này chưa có buổi học.')) + greetingsHTML(activeFeed);
+          view(rows, grid ? 'day' : group, 'Tuần này chưa có buổi học.') + greetingsHTML(activeFeed);
       }
     }
-    container.innerHTML = '<div class="psc-heading"><div><p>' + (data?.demo ? 'Bản thử · Lịch kỹ năng' : 'Lịch do Giáo vụ phát hành') +
-      '</p><h2>' + label + '</h2></div>' + PS.icon('calendar', 24) + '</div>' + weekPicker +
+    const typing = document.activeElement?.name === 'q' && root().contains(document.activeElement) ? document.activeElement.selectionStart : null;
+    const grid = weekView === 'grid';
+    const toggle = activeFeed ? '<button type="button" class="psc-viewbtn" data-ps-sched-view aria-label="' +
+      (grid ? 'Đang xem lịch tuần. Chuyển sang danh sách' : 'Đang xem danh sách. Chuyển sang lịch tuần') + '">' +
+      '<span>' + (grid ? listIcon : PS.icon('calendar', 22)) + '</span><small>' + (grid ? 'Danh sách' : 'Lịch tuần') + '</small></button>' : PS.icon('calendar', 24);
+    container.innerHTML = '<div class="psc-heading"><div><p>' + (data?.demo ? 'Bản thử · Lịch kỹ năng' : esc(updatedLabel(activeFeed))) +
+      '</p><h2>' + label + '</h2></div>' + toggle + '</div>' + weekPicker +
       controls + offline + body;
+    if (grid) scrollToToday();
+    if (typing !== null) {
+      const input = root().querySelector('input[name="q"]');
+      input?.focus({ preventScroll: true });
+      try { input?.setSelectionRange(typing, typing); } catch (_) {}
+    }
   }
 
   function calendarText(items) {
@@ -463,27 +464,18 @@
         const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
-    } else if (button.dataset.psSchedPick) {
-      const form = document.getElementById('ps-schedule-search');
-      if (!form) return;
-      const input = form.elements.classes;
-      const parts = input.value.split(/([,;]+)/);
-      if (parts.length > 1 && parts[parts.length - 1].trim()) parts[parts.length - 1] = ' ' + button.dataset.psSchedPick;
-      else if (parts.length > 1) parts.push(' ' + button.dataset.psSchedPick);
-      else parts[0] = button.dataset.psSchedPick;
-      input.value = parts.join('').trim();
-      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
     }
   });
   document.addEventListener('input', event => {
-    if (event.target.name !== 'classes' || event.target.form?.id !== 'ps-schedule-search') return;
-    const box = document.getElementById('ps-schedule-suggest');
-    if (box) box.innerHTML = suggestHTML(event.target.value);
+    if (event.target.name !== 'q' || event.target.form?.id !== 'ps-schedule-search') return;
+    search = event.target.value;
+    const box = document.getElementById('ps-schedule-results');
+    if (box) { box.innerHTML = searchResults(search); if (weekView === 'grid') scrollToToday(); }
   });
   document.addEventListener('change', event => {
     const { id, value } = event.target;
     if (id === 'ps-schedule-week' || id === 'ps-schedule-group') {
-      if (id === 'ps-schedule-week') { selected = value; search = null; }
+      if (id === 'ps-schedule-week') selected = value;
       else group = value;
       draw();
       document.getElementById(id)?.focus({ preventScroll: true });
@@ -492,9 +484,10 @@
   document.addEventListener('submit', event => {
     if (event.target.id !== 'ps-schedule-search') return;
     event.preventDefault();
-    filtersOpen = document.getElementById('ps-schedule-refine').open;
-    search = Object.fromEntries(new FormData(event.target));
-    draw();
+    search = event.target.elements.q.value;
+    document.getElementById('ps-schedule-results').innerHTML = searchResults(search);
+    if (weekView === 'grid') scrollToToday();
+    event.target.elements.q.blur();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   window.addEventListener('online', refresh);

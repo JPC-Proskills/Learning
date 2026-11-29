@@ -57,3 +57,19 @@ test('Lớp của tôi gộp các cách viết của cùng một lớp (E695, ES
   assert.deepEqual(ids(Weeks.matchProfileClasses([{ id: 'x', name: 'TL04' }], 'E695')), []);
   assert.deepEqual(ids(Weeks.matchProfileClasses(classes.map(c => ({ id: '@' + c.name, name: c.name })), 'e-695')), ['@E 695', '@ESU 695']);
 });
+
+test('Ô tra cứu thông minh tìm theo lớp, giáo viên, chuyên đề, thứ, ngày, tiết, cơ sở', () => {
+  const lesson = {
+    names: ['KN04 - ESU 695', 'KN04', 'ESU 695'],
+    text: 'Cô Nguyễn Thị Trang GDTC_Các động tác nâng cao thể lực Âu Cơ 702 Âu Cơ · Phòng 702 Kiến thức nghề Thể chất',
+    day: 2, date: '2026-12-02', start: 5, end: 6, time: '13:15 – 14:45'
+  };
+  const hit = q => Weeks.matchesLessonSearch(lesson, q, '2026-12-02');
+  for (const q of ['695', 'E695', 'ESU 695', 'kn04', 'trang', 'cô trang', 'nguyen thi', 'thể lực', 'the luc', 'âu cơ',
+    'phòng 702', 'thứ 4', 'Thứ Tư', 'T4', '02/12', '2/12', 'tiết 5', 'tiet 6', '13:15', '13', 'hôm nay', 'thể chất',
+    'gdtc', 'trang thứ 4', 'TL04, 695', 'cô trang tiết 6']) assert.equal(hit(q), true, q);
+  for (const q of ['', '696', 'thứ 5', 'T2', 'chủ nhật', '03/12', 'tiết 1', 'ngày mai', 'minh', 'trang thứ 5', 'phòng 701', '14:00'])
+    assert.equal(hit(q), false, q);
+  assert.equal(Weeks.matchesLessonSearch({ ...lesson, day: 6, date: '2026-12-06' }, 'chủ nhật', '2026-12-02'), true);
+  assert.equal(Weeks.matchesLessonSearch(lesson, 'ngày mai', '2026-12-01'), true);
+});

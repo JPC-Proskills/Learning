@@ -118,7 +118,51 @@
     return sameClass(classes.filter(item => matchesClassSearch(item.name, value)), ktn);
   }
 
-  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchProfileClasses, matchesClassSearch };
+  /* Ô tra cứu thông minh (PS1.4.9). lesson = { names: [tên lớp], text: 'giáo viên, chuyên đề, cơ sở…', day: 0–6, date, start, end, time }.
+     Dấu phẩy = "hoặc" (KN04, TL04). Trong một vế, mọi từ đều phải khớp (VD "cô trang thứ 4").
+     Hiểu: thứ 2…chủ nhật (T2…CN), hôm nay, ngày mai, tiết 5, ngày 02/12, giờ 13:15; lớp tìm linh hoạt như matchesClassSearch. */
+  const plain = value => String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/đ/g, 'd');
+  const dayWords = { hai: 2, ba: 3, tu: 4, nam: 5, sau: 6, bay: 7 };
+
+  function searchAlternatives(query) {
+    return String(query || '').split(/[,;]+/).map(part => {
+      const text = plain(part)
+        .replace(/tiet\s*(\d{1,2})/g, ' @p$1 ')
+        .replace(/hom\s*nay/g, ' @today ').replace(/ngay\s*mai/g, ' @tomorrow ')
+        .replace(/chu\s*nhat/g, ' cn ')
+        .replace(/thu\s*(hai|ba|tu|nam|sau|bay|[2-7])(?![a-z0-9])/g, (_, d) => ' t' + (dayWords[d] || d) + ' ');
+      return { raw: part.trim(), tokens: text.split(/[^a-z0-9@/:]+/).filter(Boolean) };
+    }).filter(part => part.tokens.length);
+  }
+
+  function matchesLessonSearch(lesson, query, todayDay = today()) {
+    const alternatives = searchAlternatives(query);
+    if (!alternatives.length) return false;
+    const names = (lesson.names || []).filter(Boolean);
+    const words = plain(names.join(' ') + ' ' + (lesson.text || '')).split(/[^a-z0-9]+/).filter(Boolean);
+    const exact = new Set();
+    if (Number.isInteger(lesson.day)) exact.add(lesson.day === 6 ? 'cn' : 't' + (lesson.day + 2));
+    if (lesson.date) {
+      const [, m, d] = lesson.date.split('-');
+      exact.add(d + '/' + m).add(Number(d) + '/' + Number(m)).add(d + '/' + Number(m)).add(Number(d) + '/' + m);
+      if (lesson.date === todayDay) exact.add('@today');
+      if (lesson.date === addDays(todayDay, 1)) exact.add('@tomorrow');
+    }
+    for (let p = lesson.start; p <= lesson.end; p++) exact.add('@p' + p);
+    const times = String(lesson.time || '').match(/\d{1,2}:\d\d/g) || [];
+    const classHit = term => names.some(name => matchesClassSearch(name, term));
+    const tokenHit = token => {
+      if (exact.has(token)) return true;
+      if (/^@|^(t[2-7]|cn)$|\//.test(token)) return false;
+      if (token.includes(':')) return times.some(time => time.startsWith(token) || time.padStart(5, '0').startsWith(token));
+      if (/^\d+$/.test(token)) return words.includes(token) || words.includes(String(Number(token))) ||
+        times.some(time => time.padStart(5, '0').startsWith(token.padStart(2, '0') + ':')) || classHit(token);
+      return words.some(word => word.startsWith(token)) || classHit(token);
+    };
+    return alternatives.some(({ raw, tokens }) => classHit(raw) || tokens.every(tokenHit));
+  }
+
+  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchProfileClasses, matchesClassSearch, matchesLessonSearch };
   if (typeof module !== 'undefined') module.exports = api;
   else root.PSLichWeeks = api;
 })(typeof window === 'undefined' ? globalThis : window);
