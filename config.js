@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.5',
+  APP_VER: 'PS1.4.6',
   SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
@@ -75,6 +75,8 @@ var PS_CONFIG = {
      state: 'soon' (Sắp có) · 'ready' (mở trang href) */
   GUIDES: [
     { id: 'nhom', code: 'HƯỚNG DẪN', title: 'Hoạt động nhóm gắn kết', sub: 'Cùng sang Nhật, cùng làm, cùng sống vài năm',
-      icon: 'team', color: '#C8507E', state: 'soon', href: '' }
+      icon: 'team', color: '#C8507E', state: 'soon', href: '' },
+    { id: 'oden', code: 'ODEN', title: 'Viết bài cảm nhận', sub: 'Viết và nộp trực tiếp cho thầy cô',
+      icon: 'send', color: '#347858', state: 'ready', href: 'oden/index.html' }
   ]
 };

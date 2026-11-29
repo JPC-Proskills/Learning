@@ -1,5 +1,11 @@
 # CHANGELOG · Proskills
 
+## PS1.4.6 · 29/11/2026
+
+- Thêm **Viết bài cảm nhận ODEN** bên cạnh Hướng dẫn hoạt động nhóm gắn kết trong tab Khóa học.
+- Tự lưu nháp, đếm từ từng câu và gửi bài trực tiếp đến Teacher Hub. Máy chủ xác nhận số lần nộp. Có thể thử gửi lại khi mất kết nối và tải bản sao JSON sau khi nhận xác nhận.
+- Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.5 · 28/11/2026
 
 - Tra lịch đã phát hành theo mã KN/TL hoặc lớp tiếng Nhật liên kết. Một buổi Thể Chất học chung chỉ hiển thị một lần.
