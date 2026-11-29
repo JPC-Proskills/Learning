@@ -36,7 +36,7 @@
   /* Vào thẳng Rèn luyện khi: có hồ sơ, hôm nay chưa đóng dấu, còn thẻ cần ghi nhận, phiên này chưa vào lần nào */
   function doorNeeded() {
     var m = routineMod(); if (!m || !m.door) return false;
-    if (PS.needProfile() || WANT || QS.lich || SHOW_HIDDEN) return false;
+    if (PS.needProfile() || WANT || QS.lich || QS.tab === 'course' || SHOW_HIDDEN) return false;
     var t = PS.today();
     try { if (W.sessionStorage.getItem('ps.door') === t) return false; } catch (e) { return false; }
     var r = routineInfo();
@@ -331,6 +331,7 @@
   var TAB = 'today', TABPUSH = 0;
   try { var t0 = W.sessionStorage.getItem('ps.tab'); if (t0 === 'course' || t0 === 'lich') TAB = t0; } catch (e) {}
   if (QS.lich) TAB = 'lich';
+  else if (QS.tab === 'course') TAB = 'course';
   var TAB_IC = {
     today: '<svg class="ps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
     course: '<svg class="ps-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v11"/></svg>',
@@ -547,7 +548,7 @@
      index.html tô nền xanh mầm trước (lớp html.ps-intro) để không chớp trang chủ. Chạm để bỏ qua. Giảm chuyển động: hiện tĩnh rồi mờ đi.
      Vòng O bắt đầu vẽ ở góc 210° (nằm trọn dưới lá lớn, không lộ mối nối). Hình lá lấy từ icons/logo.svg (vẽ lại bằng vector từ logo gốc, cùng viewBox 71 71 370 370 để logo bay về khớp cỡ). */
   function introNeeded() {
-    if (QS.lich || QS.go || WANT || SHOW_HIDDEN) return false;
+    if (QS.lich || QS.go || WANT || QS.tab === 'course' || SHOW_HIDDEN) return false;
     try { return W.localStorage.getItem('ps.intro') !== PS.today(); } catch (e) { return false; }
   }
   function intro() {
