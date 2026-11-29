@@ -20,6 +20,16 @@
   var savedAt = previous ? previous.savedAt : null;
   var base = { name: profile.name, sid: profile.sid, cls: profile.cls, clsKtn: profile.clsKtn };
   var loaded = state.draft || base;
+  /* PS1.4.9: họ tên, mã học viên, lớp theo hồ sơ hiện tại khi mở lại bản nháp (đổi lớp trong Cài đặt thì bài tự đổi theo).
+     Giữ ô học viên đã tự sửa khác hồ sơ lúc lưu. Bài đang gửi hoặc đã nộp giữ nguyên. */
+  if (state.draft && !state.pending && !state.receipt) {
+    var was = state.base;
+    loaded = JSON.parse(JSON.stringify(state.draft));
+    ['name', 'sid', 'cls', 'clsKtn'].forEach(function (key) {
+      var now = base[key] || '';
+      if (was ? (!loaded[key] || loaded[key] === (was[key] || '')) : now) loaded[key] = now;
+    });
+  }
   var sending = false, stale = false, touched = !!state.draft;
   var total = Number(state.total) || 0, active = Number(state.active) || 0;
   var timeout = 30000;
@@ -63,6 +73,7 @@
     tick();
     if (!matchesStorage()) { stopStale(); return; }
     state.draft = readFields();
+    state.base = base;
     state.total = total;
     state.active = active;
     if (PS.save(ID, state) && PS.storageOK) {

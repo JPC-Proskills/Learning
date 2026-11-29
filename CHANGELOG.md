@@ -6,6 +6,7 @@
 - **Ô tra cứu thông minh**: một ô duy nhất, kết quả hiện ngay khi gõ. Tìm được theo lớp (vẫn linh hoạt: 695 → E695, ESU 695), giáo viên, chuyên đề, thứ (thứ 4, T4, chủ nhật), ngày (02/12), hôm nay, ngày mai, tiết, giờ, cơ sở, phòng, đối tượng, loại lịch. Gõ nhiều từ để thu hẹp ("cô trang thứ 4"), dùng dấu phẩy để tìm nhiều thứ một lúc ("KN04, TL04"). Bỏ gợi ý dưới ô tìm và phần Tìm kiếm nâng cao. Cách khớp ở `Weeks.matchesLessonSearch` (`lich-hoc/weeks.js`), có kiểm thử.
 - Nút đổi **Danh sách / Lịch tuần** chuyển lên biểu tượng góc phải trên, có chữ nhỏ bên dưới, dùng được ở cả ba mục Lớp của tôi, Tra cứu, Lịch tuần. Lưới tuần trên điện thoại tự cuộn đến cột hôm nay.
 - Dòng "Lịch do Giáo vụ phát hành" đổi thành thời điểm cập nhật lịch gần nhất (chữ xám nhỏ), lấy từ `publishedAt` của lịch.
+- **Bài cảm nhận ODEN**: họ tên, mã học viên, lớp tiếng Nhật và lớp kỹ năng nghề tự theo hồ sơ hiện tại khi mở lại bản nháp (trước đây đổi lớp trong Cài đặt thì bài vẫn giữ lớp cũ). Ô học viên đã tự sửa khác hồ sơ được giữ nguyên. Bài đang gửi hoặc đã nộp không đổi. Cách gửi và dữ liệu nộp lên Teacher Hub giữ nguyên.
 - API lịch và cấu trúc dữ liệu giữ nguyên. Không có tệp cần xóa trên GitHub.
 
 ## PS1.4.8 · 29/11/2026
