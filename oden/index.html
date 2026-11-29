@@ -1,1 +1,77 @@
 <!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Proskills">
+<title>Bài cảm nhận ODEN · Proskills</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/app-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../core/core.css?v=PS1.4.2">
+<link rel="stylesheet" href="oden.css?v=PS1.4.6">
+</head>
+<body class="oden-page">
+<main class="oden-wrap">
+  <header class="oden-head">
+    <a class="oden-home" href="../index.html?tab=course"><img src="../icons/logo.svg" alt="" width="28" height="28">Khóa học</a>
+    <h1>Bài cảm nhận ODEN</h1>
+  </header>
+  <form id="oden-form">
+    <fieldset class="oden-fields" id="oden-fields">
+      <legend class="oden-sr">Nội dung bài cảm nhận</legend>
+      <section class="oden-card" aria-labelledby="oden-info">
+        <h2 id="oden-info">Thông tin buổi học</h2>
+        <div class="oden-grid">
+          <label>Họ và tên<input class="ps-inp" name="name" autocomplete="name" maxlength="160" required></label>
+          <label>Mã số học viên<input class="ps-inp" name="sid" autocomplete="off" maxlength="100" required></label>
+          <label>Lớp tiếng Nhật<input class="ps-inp" name="cls" autocomplete="off" maxlength="100" required></label>
+          <label>Lớp kỹ năng nghề <small>(nếu có)</small><input class="ps-inp" name="clsKtn" autocomplete="off" maxlength="100"></label>
+          <label>Ngày buổi học ODEN<input class="ps-inp" type="date" name="odenDate" required></label>
+          <label>Tên chủ đề<input class="ps-inp" name="topic" autocomplete="off" maxlength="300" required></label>
+        </div>
+      </section>
+      <div class="oden-writing">
+        <h2>Bài viết của bạn</h2>
+        <p id="oden-rule">Mỗi câu trả lời cần ít nhất 100 từ. Chọn hai câu bất kỳ để viết từ 150 từ trở lên.</p>
+        <section class="oden-card oden-question" aria-labelledby="oden-q1">
+          <h3 id="oden-q1">Câu 1</h3>
+          <label>Câu hỏi 1<textarea class="ps-inp" name="question1" rows="2" maxlength="3000" required></textarea></label>
+          <label>Câu trả lời 1<textarea class="ps-inp" name="answer1" rows="6" maxlength="24000" aria-describedby="oden-count1 oden-rule" required></textarea></label>
+          <p id="oden-count1" class="oden-count"></p>
+        </section>
+        <section class="oden-card oden-question" aria-labelledby="oden-q2">
+          <h3 id="oden-q2">Câu 2</h3>
+          <label>Câu hỏi 2<textarea class="ps-inp" name="question2" rows="2" maxlength="3000" required></textarea></label>
+          <label>Câu trả lời 2<textarea class="ps-inp" name="answer2" rows="6" maxlength="24000" aria-describedby="oden-count2 oden-rule" required></textarea></label>
+          <p id="oden-count2" class="oden-count"></p>
+        </section>
+        <section class="oden-card oden-question" aria-labelledby="oden-q3">
+          <h3 id="oden-q3">Câu 3</h3>
+          <label>Câu hỏi 3<textarea class="ps-inp" name="question3" rows="2" maxlength="3000" required></textarea></label>
+          <label>Câu trả lời 3<textarea class="ps-inp" name="answer3" rows="6" maxlength="24000" aria-describedby="oden-count3 oden-rule" required></textarea></label>
+          <p id="oden-count3" class="oden-count"></p>
+        </section>
+      </div>
+    </fieldset>
+    <section class="oden-card oden-actions" aria-label="Nộp bài">
+      <p id="oden-eligibility"></p>
+      <small id="oden-saved">Bản nháp lưu trên thiết bị này.</small>
+      <p id="oden-status" role="status" aria-live="polite" tabindex="-1"></p>
+      <div class="oden-buttons">
+        <button class="ps-btn" type="submit" id="oden-submit" disabled>Gửi bài cho thầy cô</button>
+        <button class="ps-btn ps-btn--soft" type="button" id="oden-new" hidden>Viết lượt nộp mới</button>
+        <button class="ps-btn ps-btn--soft" type="button" id="oden-download" hidden>Tải bản sao JSON</button>
+      </div>
+    </section>
+  </form>
+  <noscript><p>Bật JavaScript để viết và nộp bài.</p></noscript>
+</main>
+<script src="../config.js?v=PS1.4.6"></script>
+<script src="../core/core.js?v=PS1.4.4-learning"></script>
+<script src="../core/pwa.js?v=PS1.4.2"></script>
+<script src="oden.js?v=PS1.4.6"></script>
+</body>
+</html>
