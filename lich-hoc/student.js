@@ -7,6 +7,9 @@
   const serviceRoot = PS.cfg.SCHEDULE_ORIGIN ? new URL('/', PS.cfg.SCHEDULE_ORIGIN) : new URL('./', location.href);
   const endpoint = new URL('lich-hoc/api/schedule', serviceRoot);
   const weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
+  const shortDays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  /* Loại lịch chỉ để tô màu, đoán từ tên bài, chương trình và lớp; dữ liệu máy chủ giữ nguyên. */
+  const kinds = { kn: 'Kỹ năng', tc: 'Thể chất', oden: 'ODEN · THT' };
   const starts = ['08:00', '08:45', '10:00', '10:45', '13:15', '14:00', '15:15', '16:00', '17:45', '18:30', '19:45', '20:30'];
   const ends = ['08:45', '09:30', '10:45', '11:30', '14:00', '14:45', '16:00', '16:45', '18:30', '19:15', '20:30', '21:15'];
   const modes = { mine: 'Lớp của tôi', search: 'Tra cứu', week: 'Lịch tuần' };
@@ -84,11 +87,41 @@
       }).filter(Boolean).sort((a, b) => a.day - b.day || a.start - b.start || collator.compare(a.className, b.className));
   }
 
+  const plain = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd');
+
+  function kindOf(row) {
+    const text = plain([row.topic, row.audience, row.className].join(' '));
+    if (/(^|[^a-z])gdtc|the chat/.test(text)) return 'tc';
+    if (/(^|[^a-z])(oden|tht)([^a-z]|$)/.test(text)) return 'oden';
+    return 'kn';
+  }
+
+  /* Tách lời dặn "(*Mặc quần thể dục)" khỏi tên bài và bỏ tiền tố GDTC_ (đã có nhãn Thể chất). */
+  function titleParts(row) {
+    let title = row.topic.split('\n')[0];
+    let hint = '';
+    title = title.replace(/\(\s*\*+\s*([^)]*)\)/, (_, text) => { hint = text.trim(); return ''; });
+    title = title.replace(/^\s*GDTC\s*[_:-]\s*/i, '').replace(/[\s.,;:–-]+$/, '').trim() || row.topic.split('\n')[0];
+    return { title, hint };
+  }
+
+  function legendHTML(items) {
+    const present = Object.keys(kinds).filter(kind => items.some(row => kindOf(row) === kind));
+    return present.length > 1 ? '<div class="psc-legend" aria-label="Chú thích màu">' +
+      present.map(kind => '<span class="k-' + kind + '">' + kinds[kind] + '</span>').join('') + '</div>' : '';
+  }
+
   function rowHTML(item) {
-    return '<button type="button" class="psc-row" data-ps-sched-lesson="' + esc(item.id) + '">' +
-      '<span class="psc-time"><b>' + esc(item.time) + '</b><small>Tiết ' + esc(item.period) + '</small></span>' +
-      '<span class="psc-info"><b>' + esc(item.topic.split('\n')[0]) + '</b>' +
-      '<small>' + esc([item.className, item.teacherName, place(item)].filter(Boolean).join(' · ')) + '</small></span>' +
+    const kind = kindOf(item), today = Weeks.today();
+    const { title, hint } = titleParts(item);
+    const [from, to] = item.time.split(' – ');
+    const meta = [item.className, item.teacherName, place(item)].filter(Boolean);
+    return '<button type="button" class="psc-row k-' + kind + (item.date < today ? ' is-past' : item.date === today ? ' is-today' : '') +
+      '" data-ps-sched-lesson="' + esc(item.id) + '">' +
+      '<span class="psc-time"><b>' + esc(from) + '</b><span>' + esc(to || '') + '</span><small>Tiết ' + esc(item.period) + '</small></span>' +
+      '<span class="psc-info"><span class="psc-tag">' + kinds[kind] + '</span><b>' + esc(title) + '</b>' +
+      (hint ? '<span class="psc-hint">' + PS.icon('info', 14) + esc(hint) + '</span>' : '') +
+      '<span class="psc-meta">' + meta.map(text => '<span>' + esc(text) + '</span>').join('') + '</span></span>' +
       PS.icon('next', 16) + '</button>';
   }
 
@@ -105,10 +138,34 @@
     }
     const ordered = Array.from(sections);
     if (grouping !== 'day') ordered.sort((a, b) => collator.compare(a[0], b[0]));
-    return ordered.map(([key, entries]) => '<section class="psc-day"><h3>' + esc(key) + '</h3>' +
-      entries.map(row => (grouping === 'day' ? '' :
-        '<small class="psc-day-label">' + weekdays[row.day] + ' · ' + dateLabel(row.date) + '</small>') +
-        rowHTML(row)).join('') + '</section>').join('');
+    const today = Weeks.today();
+    return (grouping === 'day' ? stripHTML(items) : '') + legendHTML(items) +
+      ordered.map(([key, entries]) => {
+        const date = entries[0].date, isToday = grouping === 'day' && date === today;
+        return '<section class="psc-day' + (isToday ? ' is-today' : '') + (grouping === 'day' && date < today ? ' is-past' : '') + '"' +
+          (grouping === 'day' ? ' id="psc-d-' + date + '"' : '') + '><h3>' + esc(key) +
+          (isToday ? '<span class="psc-now">Hôm nay</span>' : '') + '</h3>' +
+          entries.map(row => (grouping === 'day' ? '' :
+            '<small class="psc-day-label">' + weekdays[row.day] + ' · ' + dateLabel(row.date) + '</small>') +
+            rowHTML(row)).join('') + '</section>';
+      }).join('');
+  }
+
+  /* Hàng T2…CN: chấm màu theo loại lịch, chạm để cuộn đến ngày đó. */
+  function stripHTML(items) {
+    if (!activeFeed) return '';
+    const start = Weeks.start(activeFeed), today = Weeks.today();
+    return '<div class="psc-strip" role="group" aria-label="Các ngày trong tuần">' + shortDays.map((name, day) => {
+      const date = Weeks.addDays(start, day);
+      const found = items.filter(row => row.date === date);
+      const dots = Object.keys(kinds).filter(kind => found.some(row => kindOf(row) === kind))
+        .map(kind => '<i class="k-' + kind + '"></i>').join('');
+      const cls = 'psc-strip__d' + (date === today ? ' is-today' : '') + (date < today ? ' is-past' : '') + (found.length ? ' has' : '');
+      const label = weekdays[day] + ' ' + dateLabel(date) + (found.length ? ', ' + found.length + ' buổi' : ', không có buổi học');
+      return found.length ?
+        '<button type="button" class="' + cls + '" data-ps-sched-day="' + date + '" aria-label="' + label + '"><small>' + name + '</small><b>' + date.slice(8, 10) + '</b><span>' + dots + '</span></button>' :
+        '<span class="' + cls + '" aria-label="' + label + '"><small>' + name + '</small><b>' + date.slice(8, 10) + '</b><span></span></span>';
+    }).join('') + '</div>';
   }
 
   function searchHTML() {
@@ -135,14 +192,34 @@
       result = schedule(matches, 'day', 'Không tìm thấy buổi học phù hợp.');
     }
     return '<form id="ps-schedule-search" class="psc-search">' +
-      '<label>Lớp học<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ KN04, TL04, ESU 696" value="' + esc(search?.classes || '') + '"></label>' +
+      '<label>Lớp học<span class="psc-q"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input name="classes" list="ps-schedule-classes" placeholder="Ví dụ 695, KN04, ESU 696" autocomplete="off" enterkeyhint="search" value="' + esc(search?.classes || '') + '"></span></label>' +
       '<datalist id="ps-schedule-classes">' + classOptions + '</datalist>' +
+      '<div class="psc-suggest" id="ps-schedule-suggest" aria-live="polite">' + suggestHTML(search?.classes || '') + '</div>' +
       '<details id="ps-schedule-refine"' + (filtersOpen ? ' open' : '') + '><summary>Tìm kiếm nâng cao</summary>' +
       '<fieldset class="psc-join"><legend>Điều kiện tìm kiếm</legend>' +
       '<label><input type="radio" name="join" value="and"' + (search?.join !== 'or' ? ' checked' : '') + '> Đáp ứng tất cả điều kiện</label>' +
       '<label><input type="radio" name="join" value="or"' + (search?.join === 'or' ? ' checked' : '') + '> Đáp ứng một trong các điều kiện</label></fieldset>' +
       '<div class="psc-filters">' + fields + '</div></details>' +
       '<button class="ps-btn ps-btn--go" type="submit">Tìm kiếm</button></form>' + result;
+  }
+
+  /* Nhãn gợi ý lớp: chưa gõ thì gợi ý lớp trong hồ sơ; đang gõ thì lọc bằng cách tìm linh hoạt sẵn có. */
+  function suggestHTML(query) {
+    if (!activeFeed) return '';
+    const term = String(query).split(/[,;]+/).pop().trim();
+    let names, title;
+    if (term) {
+      const all = [...new Set([...activeFeed.data.classes.map(item => item.name), ...rows.flatMap(rowClassNames)])];
+      names = all.filter(name => Weeks.matchesClassSearch(name, term)).sort(collator.compare).slice(0, 8);
+      title = 'Gợi ý';
+    } else {
+      const profile = PS.profile();
+      names = [profile.cls, profile.clsKtn].filter(Boolean);
+      title = 'Lớp trong hồ sơ';
+    }
+    return names.length ? '<small>' + title + '</small>' + names.map(name =>
+      '<button type="button" data-ps-sched-pick="' + esc(name) + '">' + esc(name) + '</button>').join('') : '';
   }
 
   function greetingsHTML(feed) {
@@ -155,25 +232,42 @@
       '</ul></details>';
   }
 
+  /* Lớp trong hồ sơ → các lớp của lịch. Tìm trong danh mục lớp trước, rồi trong tên lớp liên kết của từng buổi
+     (VD: E695 chỉ ghi trong buổi KN/TL ghép lớp). Trả về [{ value, label, ids, names }] cho lớp tiếng Nhật và lớp KTN. */
   function profileClasses(feed) {
     const profile = PS.profile();
     const classes = feed.data.classes;
-    return [Weeks.matchProfileClass(classes, profile.cls), Weeks.matchProfileClass(classes, profile.clsKtn, true)];
+    const linked = [...new Set(mapRows(feed).flatMap(rowClassNames))].map(name => ({ id: '@' + name, name }));
+    return [[profile.cls, false], [profile.clsKtn, true]].map(([value, ktn]) => {
+      if (!value) return null;
+      let found = Weeks.matchProfileClasses(classes, value, ktn);
+      const fromLinked = !found.length;
+      if (fromLinked) found = Weeks.matchProfileClasses(linked, value, ktn);
+      return {
+        value, label: found[0]?.name || value, found: found.length > 0,
+        ids: new Set(fromLinked ? [] : found.map(item => item.id)),
+        names: new Set(found.map(item => item.name))
+      };
+    }).filter(Boolean);
   }
+
+  const mineHas = (row, match) => belongsTo(row, match.ids) || rowClassNames(row).some(name => match.names.has(name));
 
   function gridHTML(items, week) {
     const days = [...new Set([0, 1, 2, 3, 4,
       ...items.map(item => item.day), ...(week.notices || []).map(item => item.day)])].sort();
-    const headers = days.map(day => '<th scope="col">' + weekdays[day] +
+    const today = Weeks.today();
+    const todayCls = day => Weeks.addDays(week.start, day) === today ? ' class="is-today"' : '';
+    const headers = days.map(day => '<th scope="col"' + todayCls(day) + '>' + weekdays[day] +
       '<small>' + dateLabel(Weeks.addDays(week.start, day)) + '</small></th>').join('');
     const blocks = Array.from({ length: 6 }, (_, index) => {
       const start = index * 2 + 1;
       return '<tr><th scope="row">Tiết ' + start + '–' + (start + 1) +
         '<small>' + starts[start - 1] + ' – ' + ends[start] + '</small></th>' +
-        days.map(day => '<td>' + items.filter(item => item.day === day && Math.ceil(item.start / 2) === index + 1)
+        days.map(day => '<td' + todayCls(day) + '>' + items.filter(item => item.day === day && Math.ceil(item.start / 2) === index + 1)
           .map(rowHTML).join('') + '</td>').join('') + '</tr>';
     }).join('');
-    return '<div class="psc-grid-wrap" tabindex="0" aria-label="Lịch theo ngày và tiết, có thể cuộn ngang">' +
+    return legendHTML(items) + '<div class="psc-grid-wrap" tabindex="0" aria-label="Lịch theo ngày và tiết, có thể cuộn ngang">' +
       '<table class="psc-grid"><thead><tr><th scope="col">Ca học</th>' + headers +
       '</tr></thead><tbody>' + blocks + '</tbody></table></div>';
   }
@@ -218,15 +312,14 @@
       rows = mapRows(activeFeed);
       if (mode === 'search') body = searchHTML();
       else if (mode === 'mine') {
-        const profile = PS.profile();
-        const [mainClass, vocational] = profileClasses(activeFeed);
-        const names = new Set([mainClass?.name || profile.cls, vocational?.name || profile.clsKtn].filter(Boolean));
-        const ids = new Set([mainClass?.id, vocational?.id].filter(Boolean));
-        const unresolved = [profile.cls && !mainClass ? profile.cls : '', profile.clsKtn && !vocational ? profile.clsKtn : ''].filter(Boolean);
-        body = '<div class="psc-classes">' + Array.from(names, name => '<span>' + esc(name) + '</span>').join('') + '</div>' +
-          (ids.size ? schedule(rows.filter(row => belongsTo(row, ids)), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
-          (unresolved.length ? '<p class="psc-empty">Chưa khớp lớp ' + esc(unresolved.join(', ')) + ' với danh mục lịch.</p>' : '') +
-          (!ids.size ? '<button type="button" class="ps-btn ps-btn--soft" data-ps-sched-mode="search">Mở Tra cứu</button>' : '');
+        const matches = profileClasses(activeFeed);
+        const ok = matches.filter(match => match.found);
+        const unresolved = matches.filter(match => !match.found).map(match => match.value);
+        body = '<div class="psc-classes">' + matches.map(match => '<span' + (match.found ? '' : ' class="is-miss"') + '>' +
+          esc(match.label) + '</span>').join('') + '</div>' +
+          (ok.length ? schedule(rows.filter(row => ok.some(match => mineHas(row, match))), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
+          (unresolved.length ? '<p class="psc-empty">Chưa tìm thấy lớp ' + esc(unresolved.join(', ')) + ' trong lịch tuần này. Thử mục Tra cứu.</p>' : '') +
+          (!ok.length ? '<button type="button" class="ps-btn ps-btn--soft" data-ps-sched-mode="search">Mở Tra cứu</button>' : '');
       } else {
         const grid = weekView === 'grid';
         body = '<div class="psc-viewbar"><label class="psc-picker">Nhóm lịch theo <select id="ps-schedule-group"' +
@@ -234,7 +327,7 @@
           Object.entries(groups).map(([key, name]) => '<option value="' + key + '"' +
             ((grid ? 'day' : group) === key ? ' selected' : '') + '>' + name + '</option>').join('') + '</select></label>' +
           '<button type="button" class="ps-btn ps-btn--soft psc-view" data-ps-sched-view>' +
-          PS.icon(grid ? 'list' : 'calendar', 17) + (grid ? 'Danh sách' : 'Lịch tuần') + '</button></div>' +
+          PS.icon(grid ? 'text' : 'calendar', 17) + (grid ? 'Danh sách' : 'Lịch tuần') + '</button></div>' +
           noticesHTML(activeFeed.data.weeks[0]) +
           (grid && rows.length ? gridHTML(rows, activeFeed.data.weeks[0]) :
             schedule(rows, group, 'Tuần này chưa có buổi học.')) + greetingsHTML(activeFeed);
@@ -318,7 +411,7 @@
       ['calendar', 'Ngày học', weekdays[row.day] + ' · ' + dateLabel(row.date)],
       ['clock', 'Giờ học', row.time + ' · Tiết ' + row.period],
       ['user', 'Giáo viên', row.teacherName],
-      ['pin', 'Cơ sở / phòng', place(row) || 'Chưa ghi trong lịch']
+      ['map', 'Cơ sở / phòng', place(row) || 'Chưa ghi trong lịch']
     ];
     const detail = facts.map(([icon, label, value]) => '<div>' + PS.icon(icon, 18) +
       '<dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>').join('');
@@ -329,7 +422,7 @@
     PS.dialog({
       title: 'Chi tiết buổi học',
       wide: true,
-      html: '<div class="psc-lesson"><div class="psc-lesson-hero"><p>' + esc(row.className) +
+      html: '<div class="psc-lesson k-' + kindOf(row) + '"><div class="psc-lesson-hero"><span class="psc-tag">' + kinds[kindOf(row)] + '</span><p>' + esc(row.className) +
         '</p><h4 class="psc-topic">' + esc(row.topic) + '</h4></div><dl class="psc-facts">' + detail +
         '</dl>' + (row.lessonNote ? '<p class="psc-note">' + esc(row.lessonNote) + '</p>' : '') +
         '<h4 class="psc-next">Các buổi học kế tiếp</h4>' + timeline + '</div>',
@@ -339,8 +432,8 @@
   }
 
   function exportClassCalendar() {
-    const ids = new Set(activeFeed ? profileClasses(activeFeed).map(item => item?.id).filter(Boolean) : []);
-    return downloadCalendar(rows.filter(row => belongsTo(row, ids)));
+    const matches = activeFeed ? profileClasses(activeFeed).filter(match => match.found) : [];
+    return downloadCalendar(rows.filter(row => matches.some(match => mineHas(row, match))));
   }
 
   function mount() {
@@ -364,6 +457,28 @@
       root().querySelector('[data-ps-sched-view]')?.focus({ preventScroll: true });
     } else if ('psSchedLesson' in button.dataset) lesson(button.dataset.psSchedLesson);
     else if ('psSchedRefresh' in button.dataset) refresh();
+    else if (button.dataset.psSchedDay) {
+      const target = document.getElementById('psc-d-' + button.dataset.psSchedDay);
+      if (target) {
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    } else if (button.dataset.psSchedPick) {
+      const form = document.getElementById('ps-schedule-search');
+      if (!form) return;
+      const input = form.elements.classes;
+      const parts = input.value.split(/([,;]+)/);
+      if (parts.length > 1 && parts[parts.length - 1].trim()) parts[parts.length - 1] = ' ' + button.dataset.psSchedPick;
+      else if (parts.length > 1) parts.push(' ' + button.dataset.psSchedPick);
+      else parts[0] = button.dataset.psSchedPick;
+      input.value = parts.join('').trim();
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }
+  });
+  document.addEventListener('input', event => {
+    if (event.target.name !== 'classes' || event.target.form?.id !== 'ps-schedule-search') return;
+    const box = document.getElementById('ps-schedule-suggest');
+    if (box) box.innerHTML = suggestHTML(event.target.value);
   });
   document.addEventListener('change', event => {
     const { id, value } = event.target;

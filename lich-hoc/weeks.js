@@ -92,7 +92,33 @@
     return uniqueMatch(classes.filter(item => matchesClassSearch(item.name, value)));
   }
 
-  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchesClassSearch };
+  /* Lớp của tôi (PS1.4.8): nhận mọi lớp cùng một mã sau khi chuẩn hóa (E695, ESU 695, E 695 là một lớp).
+     Chỉ bỏ qua khi các kết quả là những lớp khác nhau thật (E696 và N696 khi nhập 696). */
+  function sameClass(matches, ktn) {
+    if (!matches.length) return [];
+    const key = item => ktn ? ktnKey(item.name) : japaneseClassKey(item.name);
+    const first = key(matches[0]);
+    return matches.every(item => key(item) === first) ? matches : [];
+  }
+
+  function allSpellings(classes, matches, ktn) {
+    const group = sameClass(matches, ktn);
+    if (!group.length) return [];
+    if (ktn) return group;
+    const key = japaneseClassKey(group[0].name);
+    return classes.filter(item => japaneseClassKey(item.name) === key);
+  }
+
+  function matchProfileClasses(classes, value, ktn = false) {
+    const preferred = classMatches(classes, value, ktn);
+    if (preferred.length) return allSpellings(classes, preferred, ktn);
+    const alternate = classMatches(classes, value, !ktn);
+    if (alternate.length) return allSpellings(classes, alternate, !ktn);
+    if (classKey(value).length < 3) return [];
+    return sameClass(classes.filter(item => matchesClassSearch(item.name, value)), ktn);
+  }
+
+  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchProfileClasses, matchesClassSearch };
   if (typeof module !== 'undefined') module.exports = api;
   else root.PSLichWeeks = api;
 })(typeof window === 'undefined' ? globalThis : window);

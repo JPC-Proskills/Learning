@@ -37,3 +37,23 @@ test('Lớp của tôi nhận mã rút gọn và bỏ qua kết quả không duy
   assert.equal(Weeks.matchProfileClass(classes, 'KTN 85', true), null);
   assert.equal(Weeks.matchProfileClass([...classes, { id: 'n696', name: 'N696' }], '696'), null);
 });
+
+test('Lớp của tôi gộp các cách viết của cùng một lớp (E695, ESU 695)', () => {
+  const ids = list => list.map(item => item.id).sort();
+  const classes = [
+    { id: 'a', name: 'ESU 695' },
+    { id: 'b', name: 'E 695' },
+    { id: 'c', name: 'E696' },
+    { id: 'n', name: 'N696' },
+    { id: 'k1', name: 'Kiến thức nghề 85B (Cơ khí - Khác)' },
+    { id: 'k2', name: 'KTN 85B' }
+  ];
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes, 'E695')), ['a', 'b']);
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes, '695')), ['a', 'b']);
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes, 'ESU695')), ['a', 'b']);
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes, '696')), []);
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes, 'E696')), ['c']);
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes, '85B', true)), ['k1', 'k2']);
+  assert.deepEqual(ids(Weeks.matchProfileClasses([{ id: 'x', name: 'TL04' }], 'E695')), []);
+  assert.deepEqual(ids(Weeks.matchProfileClasses(classes.map(c => ({ id: '@' + c.name, name: c.name })), 'e-695')), ['@E 695', '@ESU 695']);
+});

@@ -1,5 +1,15 @@
 # CHANGELOG · Proskills
 
+## PS1.4.8 · 29/11/2026
+
+- Làm lại giao diện tab **Lịch học** cùng tông trang chủ: nền kem, thẻ trắng viền kem, tiêu đề Nunito 900, nhấn xanh lá như thẻ nhắc lịch cá nhân. Thanh Lớp của tôi / Tra cứu / Lịch tuần đổi sang kiểu viên thuốc như thanh đáy.
+- Màu theo loại lịch, đoán từ tên bài, chương trình và lớp: Kỹ năng xanh lá, Thể chất (GDTC) cam, ODEN/THT xanh dương. Có chú thích màu khi tuần có từ hai loại.
+- Thẻ buổi học dễ đọc trên điện thoại: giờ bắt đầu to, tên bài là dòng chính, lời dặn như "(*Mặc quần thể dục)" tách thành dòng nhắc riêng. Giáo viên, lớp, phòng thành các nhãn nhỏ. Buổi hôm nay tô viền, buổi đã qua làm mờ.
+- Thêm hàng T2…CN có chấm màu theo loại lịch, chạm để cuộn đến ngày. Lưới Lịch tuần tô cột hôm nay và tô ô theo loại lịch.
+- Tra cứu: ô tìm có kính lúp, gợi ý lớp thành nhãn bấm được (lớp trong hồ sơ, hoặc lọc theo chữ đang gõ bằng cách tìm linh hoạt sẵn có).
+- Sửa lỗi **Lớp của tôi** báo "Chưa khớp" (VD lớp E695) trong khi Tra cứu vẫn tìm ra. Nay nhận mọi cách viết của cùng một lớp (E695, ESU 695, E 695), và tìm thêm trong tên lớp liên kết của từng buổi. Thêm `matchProfileClasses` trong `lich-hoc/weeks.js` và kiểm thử trong `lich-hoc/tests/class-search.test.cjs`.
+- API lịch, `SCHEDULE_ORIGIN`, đường dẫn `/lich-hoc/api/schedule` và cấu trúc dữ liệu giữ nguyên. Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.7 · 29/11/2026
 
 - Làm lại giao diện trang **Viết bài cảm nhận ODEN** theo phong cách trang chủ Proskills: nền kem, thẻ trắng bo tròn, tiêu đề Nunito, màu nhấn xanh ODEN. Phông chữ dùng lại bản có sẵn trong `routine/assets/fonts`, mất mạng vẫn hiện đúng.
