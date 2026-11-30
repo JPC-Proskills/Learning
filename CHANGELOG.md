@@ -1,5 +1,12 @@
 # CHANGELOG · Proskills
 
+## PS1.4.13 · 30/11/2026
+- **Lịch học · xem hai tuần:** học viên xem được cả tuần hiện tại và tuần kế tiếp khi cả hai đã phát hành, vào bất kỳ ngày nào (giờ Việt Nam). Trước đây, khi tuần kế tiếp có lịch thì tuần hiện tại bị ẩn (trừ thứ Sáu, thứ Bảy). Lỗi gặp ngày 30/11/2026: Kỹ năng phát hành tuần 30/11–06/12, GDTC phát hành tuần 07–13/12, học viên chỉ thấy tuần 07/12.
+- Mặc định mở tuần hiện tại. Ô **Chọn tuần** có “Tuần hiện tại · ngày” và “Tuần kế tiếp · ngày”; dòng trên tiêu đề ghi tuần đang xem. Chỉ một tuần đã phát hành thì mở tuần đó; chưa có tuần nào thì giữ thông báo cũ.
+- Tuần học viên tự chọn được giữ khi Hub tự tải lịch mới, miễn là tuần đó còn trong dữ liệu. Lớp của tôi, Tra cứu, Lịch tuần, chi tiết buổi học và ô Tìm kiếm ở trang chủ dùng cả hai tuần như cũ.
+- `lich-hoc/weeks.js`: `visible` trả [tuần hiện tại, tuần kế tiếp] (trùng tuần lấy bản mới nhất); thêm `defaultWeek`, `relation`. Máy chủ lịch trong repo (`lich-hoc/server/start.cjs`) dùng cùng quy tắc nên API trả đủ hai tuần. **Teacher Hub trên ChatGPT Sites cần cập nhật cùng quy tắc** (phối hợp ChatGPT).
+- `lich-hoc/server/workbook.cjs` chỉ nạp bộ dữ liệu tháng 11 khi chạy bản thử. Kiểm thử mới: `lich-hoc/tests/two-weeks.test.cjs`, `lich-hoc/tests/two-weeks.ui.cjs`, `lich-hoc/tests/two-weeks-fixture.cjs`. Không có tệp cần xóa trên GitHub. Endpoint, cấu trúc JSON, nút và hợp đồng **Gửi hồ sơ cho thầy cô** giữ nguyên.
+
 ## PS1.4.12 · 30/11/2026
 - **Bài thu hoạch ODEN · thông tin khóa theo hồ sơ:** Họ và tên, Mã số học viên, Lớp tiếng Nhật lấy từ hồ sơ, không sửa trong bài (ô xám có ổ khóa). Muốn sửa: liên kết **Cài đặt › Thông tin của bạn** (trang chủ mở bằng `index.html?set=info`). Hồ sơ thiếu mã học viên thì báo ngay khi bấm gửi.
 - **Không bắt buộc:** Tên chủ đề (đổi nhãn thành “Tên chủ đề (hoặc số buổi học)”) và Lớp kỹ năng nghề. Bỏ trống vẫn nộp được; chủ đề trống gửi `topic: ""`.

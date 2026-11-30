@@ -25,17 +25,19 @@ test('Khớp đúng mã lớp và chỉ dùng mã rút gọn nếu duy nhất', 
   assert.equal(Weeks.matchClass(classes, ''), null);
 });
 
-test('Tuần kế tiếp mặc định, từ Chủ nhật chỉ hiện tuần kế tiếp nếu đã phát hành', () => {
+test('PS1.4.13: tuần hiện tại và tuần kế tiếp đã phát hành đều hiện, mọi ngày trong tuần (giờ Việt Nam)', () => {
   const data = sample(friday);
   const feeds = data.weeks.map(w => Feed.create(data, w.id));
   const displayed = iso => Weeks.visible(feeds, Weeks.today(new Date(iso))).map(Weeks.start);
-  assert.deepEqual(displayed('2026-11-26T16:59:59Z'), [next]);
-  assert.deepEqual(displayed('2026-11-26T17:00:00Z'), [next, current]);
-  assert.deepEqual(displayed('2026-11-28T16:59:59Z'), [next, current]);
-  assert.deepEqual(displayed('2026-11-28T17:00:00Z'), [next]);
-  assert.deepEqual(displayed('2026-11-29T17:00:00Z'), [next]);
+  assert.deepEqual(displayed('2026-11-22T17:00:00Z'), [current, next]); // 00:00 thứ Hai 23/11
+  assert.deepEqual(displayed('2026-11-26T16:59:59Z'), [current, next]);
+  assert.deepEqual(displayed('2026-11-26T17:00:00Z'), [current, next]);
+  assert.deepEqual(displayed('2026-11-28T17:00:00Z'), [current, next]); // Chủ nhật 29/11
+  assert.deepEqual(displayed('2026-11-29T16:59:59Z'), [current, next]); // 23:59 Chủ nhật 29/11
+  assert.deepEqual(displayed('2026-11-29T17:00:00Z'), [next]);          // thứ Hai 30/11: 23/11 đã qua
   assert.deepEqual(displayed('2026-12-06T17:00:00Z'), []);
   assert.deepEqual(Weeks.visible(feeds.slice(0, 1), '2026-11-29').map(Weeks.start), [current]);
+  assert.equal(Weeks.defaultWeek(Weeks.visible(feeds, '2026-11-26'), '2026-11-26'), current);
 });
 
 test('Phát hành qua HTTP, chỉ nhận người đăng nhập và giữ lịch sau khi khởi động lại', async t => {
@@ -89,12 +91,14 @@ test('Phát hành qua HTTP, chỉ nhận người đăng nhập và giữ lịch
   assert.deepEqual(await visible(), []);
 
   for (const feed of approved) assert.equal((await post('publish', feed, cookie)).status, 200);
-  assert.deepEqual(await visible(), [next, current]);
+  assert.deepEqual(await visible(), [current, next]);
   const publicData = await (await get()).text();
   assert.ok(!publicData.includes('Ghi chú nội bộ') && !publicData.includes('"cancelled"'));
   assert.equal((await post('publish', approved[0], cookie)).status, 200);
-  assert.deepEqual(await visible(), [next, current]);
-  now = new Date('2026-11-28T17:00:00Z');
+  assert.deepEqual(await visible(), [current, next]);
+  now = new Date('2026-11-28T17:00:00Z'); // Chủ nhật 29/11 vẫn thuộc tuần 23/11
+  assert.deepEqual(await visible(), [current, next]);
+  now = new Date('2026-11-29T17:00:00Z'); // thứ Hai 30/11
   assert.deepEqual(await visible(), [next]);
 
   await stop();

@@ -15,11 +15,13 @@
   const starts = ['08:00', '08:45', '10:00', '10:45', '13:15', '14:00', '15:15', '16:00', '17:45', '18:30', '19:45', '20:30'];
   const ends = ['08:45', '09:30', '10:45', '11:30', '14:00', '14:45', '16:00', '16:45', '18:30', '19:15', '20:30', '21:15'];
   const modes = { mine: 'Lớp của tôi', search: 'Tra cứu', week: 'Lịch tuần' };
+  const relationNames = { current: 'Tuần hiện tại', next: 'Tuần kế tiếp' };
   const groups = { day: 'Ngày giờ', className: 'Lớp', teacherName: 'Giáo viên', campus: 'Cơ sở', audience: 'Đối tượng' };
   const collator = new Intl.Collator('vi', { numeric: true, sensitivity: 'base' });
   const esc = PS.esc;
   let mode = 'mine', group = 'day', weekView = 'list', search = '';
-  let data = null, status = 'loading', selected = '', primary = '', renderedDay = '', request = null;
+  /* selected: tuần đang xem (ngày thứ Hai). chosen: học viên đã tự chọn ở ô Chọn tuần, giữ tuần đó qua các lần tải lại. */
+  let data = null, status = 'loading', selected = '', chosen = false, renderedDay = '', request = null;
   let rows = [], activeFeed = null;
   try { data = decode(JSON.parse(localStorage.getItem(storageKey))); } catch (_) {}
 
@@ -277,21 +279,22 @@
     const container = root();
     if (!container) return;
     renderedDay = Weeks.today();
+    /* PS1.4.13: tuần hiện tại và tuần kế tiếp đã phát hành đều xem được. Mặc định tuần hiện tại;
+       tuần học viên đã chọn được giữ khi Hub tự tải lịch mới, miễn là tuần đó vẫn còn trong dữ liệu. */
     const feeds = Weeks.available(data?.feeds || [], renderedDay, data?.demo);
-    const topFeed = feeds[0];
-    const newPrimary = topFeed ? Weeks.start(topFeed) + ':' + topFeed.publishedAt : '';
-    if (newPrimary !== primary || !feeds.some(feed => Weeks.start(feed) === selected)) {
-      selected = topFeed ? Weeks.start(topFeed) : '';
+    if (!chosen || !feeds.some(feed => Weeks.start(feed) === selected)) {
+      selected = Weeks.defaultWeek(feeds, renderedDay);
+      chosen = false;
     }
-    primary = newPrimary;
     activeFeed = feeds.find(feed => Weeks.start(feed) === selected);
     const label = activeFeed ? weekLabel(selected) : 'Lịch đã phát hành';
     const weekPicker = feeds.length > 1 ? '<label class="psc-picker">Chọn tuần <select id="ps-schedule-week">' +
-      feeds.map((feed, i) => {
-        const day = Weeks.start(feed);
+      feeds.map(feed => {
+        const day = Weeks.start(feed), name = relationNames[Weeks.relation(day, renderedDay)];
         return '<option value="' + day + '"' + (day === selected ? ' selected' : '') +
-          '>' + weekLabel(day) + (i === 0 ? ' · Mới nhất' : '') + '</option>';
+          '>' + (name ? name + ' · ' : '') + weekLabel(day) + '</option>';
       }).join('') + '</select></label>' : '';
+    const relation = activeFeed ? relationNames[Weeks.relation(selected, renderedDay)] : '';
     const controls = '<div class="psc-switch" aria-label="Cách xem lịch">' +
       Object.entries(modes).map(([key, name]) => '<button type="button" data-ps-sched-mode="' + key +
         '" aria-pressed="' + (mode === key) + '">' + name + '</button>').join('') + '</div>';
@@ -313,7 +316,8 @@
         const unresolved = matches.filter(match => !match.found).map(match => match.value);
         body = '<div class="psc-classes">' + matches.map(match => '<span' + (match.found ? '' : ' class="is-miss"') + '>' +
           esc(match.label) + '</span>').join('') + '</div>' +
-          (ok.length ? view(rows.filter(row => ok.some(match => mineHas(row, match))), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.') : '') +
+          (ok.length ? view(rows.filter(row => ok.some(match => mineHas(row, match))), 'day', 'Các lớp trong hồ sơ chưa có buổi học trong tuần này.' +
+            (feeds.length > 1 ? ' Xem tuần khác ở ô Chọn tuần.' : '')) : '') +
           (unresolved.length ? '<p class="psc-empty">Chưa tìm thấy lớp ' + esc(unresolved.join(', ')) + ' trong lịch tuần này. Thử mục Tra cứu.</p>' : '') +
           (!ok.length ? '<button type="button" class="ps-btn ps-btn--soft" data-ps-sched-mode="search">Mở Tra cứu</button>' : '');
       } else {
@@ -322,7 +326,7 @@
           Object.entries(groups).map(([key, name]) => '<option value="' + key + '"' +
             (group === key ? ' selected' : '') + '>' + name + '</option>').join('') + '</select></label></div>') +
           noticesHTML(activeFeed.data.weeks[0]) +
-          view(rows, grid ? 'day' : group, 'Tuần này chưa có buổi học.') + greetingsHTML(activeFeed);
+          view(rows, grid ? 'day' : group, 'Tuần đang xem chưa có buổi học.') + greetingsHTML(activeFeed);
       }
     }
     const typing = document.activeElement?.name === 'q' && root().contains(document.activeElement) ? document.activeElement.selectionStart : null;
@@ -330,7 +334,7 @@
     const toggle = activeFeed ? '<button type="button" class="psc-viewbtn" data-ps-sched-view aria-label="' +
       (grid ? 'Đang xem lịch tuần. Chuyển sang danh sách' : 'Đang xem danh sách. Chuyển sang lịch tuần') + '">' +
       '<span>' + (grid ? listIcon : PS.icon('calendar', 22)) + '</span><small>' + (grid ? 'Danh sách' : 'Lịch tuần') + '</small></button>' : PS.icon('calendar', 24);
-    container.innerHTML = '<div class="psc-heading"><div><p>' + (data?.demo ? 'Bản thử · Lịch kỹ năng' : esc(updatedLabel(activeFeed))) +
+    container.innerHTML = '<div class="psc-heading"><div><p>' + (relation ? relation + ' · ' : '') + (data?.demo ? 'Bản thử · Lịch kỹ năng' : esc(updatedLabel(activeFeed))) +
       '</p><h2>' + label + '</h2></div>' + toggle + '</div>' + weekPicker +
       controls + offline + body;
     if (grid) scrollToToday();
@@ -477,7 +481,7 @@
   document.addEventListener('change', event => {
     const { id, value } = event.target;
     if (id === 'ps-schedule-week' || id === 'ps-schedule-group') {
-      if (id === 'ps-schedule-week') selected = value;
+      if (id === 'ps-schedule-week') { selected = value; chosen = true; }
       else group = value;
       draw();
       document.getElementById(id)?.focus({ preventScroll: true });

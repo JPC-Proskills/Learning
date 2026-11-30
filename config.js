@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.12',
+  APP_VER: 'PS1.4.13',
   SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 

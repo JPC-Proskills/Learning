@@ -22,12 +22,27 @@
     return { current, next: addDays(current, 7), overlap: offset === 4 || offset === 5 };
   }
 
+  /* PS1.4.13: học viên xem được cả tuần hiện tại và tuần kế tiếp nếu cả hai đã phát hành, vào bất kỳ ngày nào
+     (giờ Việt Nam). Thứ tự trả về: tuần hiện tại trước, tuần kế tiếp sau. Mỗi tuần một bản phát hành;
+     nếu trùng tuần, lấy bản phát hành mới nhất. ("overlap" giữ lại cho mã cũ, không còn dùng để ẩn tuần.) */
   function visible(feeds, day) {
-    const { current, next, overlap } = windowFor(day);
-    const upcoming = feeds.find(feed => start(feed) === next);
-    const ongoing = feeds.find(feed => start(feed) === current);
-    if (upcoming) return overlap && ongoing ? [upcoming, ongoing] : [upcoming];
-    return ongoing ? [ongoing] : [];
+    const { current, next } = windowFor(day);
+    const latest = date => feeds.filter(feed => start(feed) === date)
+      .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))[0];
+    return [latest(current), latest(next)].filter(Boolean);
+  }
+
+  /* Tuần mở mặc định: tuần hiện tại nếu đã phát hành, nếu không thì tuần còn lại. */
+  function defaultWeek(feeds, day) {
+    const current = windowFor(day).current;
+    const found = feeds.find(feed => start(feed) === current) || feeds[0];
+    return found ? start(found) : '';
+  }
+
+  /* "Tuần hiện tại" / "Tuần kế tiếp" theo ngày ở Việt Nam; tuần khác (bản thử) trả về ''. */
+  function relation(weekStart, day) {
+    const { current, next } = windowFor(day);
+    return weekStart === current ? 'current' : weekStart === next ? 'next' : '';
   }
 
   function available(feeds, day, demo) {
@@ -162,7 +177,7 @@
     return alternatives.some(({ raw, tokens }) => classHit(raw) || tokens.every(tokenHit));
   }
 
-  const api = { today, addDays, windowFor, visible, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchProfileClasses, matchesClassSearch, matchesLessonSearch };
+  const api = { today, addDays, windowFor, visible, defaultWeek, relation, available, start, classKey, ktnKey, matchClass, matchProfileClass, matchProfileClasses, matchesClassSearch, matchesLessonSearch };
   if (typeof module !== 'undefined') module.exports = api;
   else root.PSLichWeeks = api;
 })(typeof window === 'undefined' ? globalThis : window);
