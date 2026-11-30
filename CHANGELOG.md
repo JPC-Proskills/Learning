@@ -9,6 +9,13 @@
   - Gõ **“động tác …”** hoặc tên động tác (chống đẩy, hít đất, squat, plank…): hướng dẫn trong TC01, chạm là mở đúng thẻ động tác; có nút **Xem video hướng dẫn** nếu động tác có video. Lịch học (nếu khớp) vẫn ra trước.
   - Gõ **nội quy, quy định ở Nhật** (thẻ cư trú, bỏ trốn, làm thêm, xe đạp, đổ rác, KTX…): lịch học ra trước nếu có, rồi đến **lời giải thích của chú Tanaka** trong HP05 Du Ký và câu Hỏi nhanh chú Tanaka. Chưa học tới ải đó thì chỉ hiện tên và ải sẽ học.
   - Gõ **“od”, “lịch oden”, “hội trường”, “THT chia sẻ”**: các buổi ODEN · THT sắp tới và **Viết bài thu hoạch**.
+- **Thêm 6 kiểu tìm (đề xuất đã duyệt):**
+  - **“hôm nay học gì”, “mai học gì”, “thứ 5 học gì”, “tuần này học gì”**: các buổi của lớp mình (cả lớp KTN, lớp liên kết, GDTC) ngày đó, kèm giờ, tiết, thầy cô, phòng.
+  - **“xin nghỉ”, “đi trễ”, “về sớm”, “bị ốm”**: buổi học sắp tới của lớp, thầy cô dạy, **mẫu tin nhắn xin phép** đã điền tên, lớp, buổi, tiết (chừa [lý do]); nút Chép tin nhắn, Gửi email nếu có email thầy cô; gợi ý thẻ Shin Báo cáo và xác nhận.
+  - **“đau lưng”, “say nắng”, “chấn thương”, “sơ cứu”, “ăn gì”, “mì gói”, “ca đêm”…**: mở thẳng bài Y tế, Bếp dinh dưỡng, Nghề của TC01.
+  - **Câu tiếng Nhật**: gõ romaji (ohayo), chữ Nhật, hoặc “cảm ơn tiếng Nhật” → câu mẫu, cách đọc, nghĩa; chạm mở thẻ Shin hoặc động tác Radio Taiso có câu đó.
+  - **“chưa nộp”, “còn thiếu bài”**: khóa đang mở còn dở (x/y hoạt động), bài thu hoạch chưa gửi được hoặc viết dở, buổi ODEN của lớp đã qua mà chưa nộp, hồ sơ có bài mới chưa gửi thầy cô.
+  - **Chép liên kết kết quả**: cuối mỗi kết quả có nút chép link `index.html?q=…` để thầy cô gửi lớp hoặc làm mã QR.
 - **Chuỗi ngày:** bỏ viền quanh ô ngày và bỏ chú thích màu cùng dòng giải thích.
 - Liên kết mở thẳng mới: `tc01/index.html?go=<hoạt động>&ex=<động tác>` (TC01.2.1), `routine/index.html?how=<mã thẻ>`. HP05 dùng `?go=<chặng>` sẵn có.
 - Tệp mới: `hub/search-index.js` (chỉ mục ~30 KB, tự sinh), `hub/tools/build-search-index.cjs`, `hub/tests/smart-search.ui.cjs`. Không có tệp cần xóa trên GitHub. API lịch, hợp đồng **Gửi hồ sơ cho thầy cô** giữ nguyên.

@@ -49,10 +49,11 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 400, height: 860 }, serviceWorkers: 'block', reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1 });
     const page = await context.newPage();
     await page.clock.setFixedTime(MONDAY);
-    await page.addInitScript(tk => {
+    await page.addInitScript(([tk, pre]) => {
       localStorage.setItem('ps.profile', JSON.stringify({ name: 'Nguyễn Văn An', by: '2004', cls: 'E696' }));
       if (tk) localStorage.setItem('ps.mod.tk', JSON.stringify(tk));
-    }, (init && init.tk) || null);
+      for (const key of Object.keys(pre || {})) localStorage.setItem(key, JSON.stringify(pre[key]));
+    }, [(init && init.tk) || null, (init && init.pre) || null]);
     await page.route('**/lich-hoc/api/schedule', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(schedule()) }));
     await page.route('**/lich-hoc/api/physical-month?*', route => route.fulfill({ contentType: 'application/json',
       body: JSON.stringify({ month: new URL(route.request().url()).searchParams.get('month'), published: false, feeds: [], demo: false }) }));
@@ -147,6 +148,46 @@ async function main() {
       await page.waitForFunction(() => /routine/.test(location.pathname), null, { timeout: 4000 });
       assert.equal(new URL(opened).searchParams.get('how'), id, q);
     }
+  });
+
+  await scenario('"hôm nay học gì", "thứ 4 học gì" → buổi của lớp mình ngày đó', async page => {
+    let box = await search(page, 'hôm nay học gì');
+    assert.match((await heads(box))[0], /Lịch lớp bạn · Hôm nay · Thứ Hai 30\/11/i);
+    assert.match(await box.innerText(), /Thực hành 5S/);
+    assert.doesNotMatch(await box.locator('.srh-sec').first().innerText(), /Bóng chuyền|E697/); // chỉ lớp E696, ngày 30/11
+    box = await search(page, 'thứ 4 học gì');
+    assert.match((await heads(box))[0], /Thứ Tư 02\/12/i);
+    assert.match(await box.innerText(), /Cách báo cáo trong công việc/);
+  });
+
+  await scenario('"xin nghỉ", "đi trễ" → buổi kế tiếp của lớp, thầy cô dạy, mẫu tin nhắn chép được', async page => {
+    let box = await search(page, 'xin nghỉ');
+    const msg = await box.locator('.srh-msg p').innerText();
+    // 09:00 thứ Hai: buổi 5S (08:00–09:30) chưa xong nên vẫn là buổi gần nhất
+    assert.match(msg, /^Em chào cô Minh Anh\. Em là Nguyễn Văn An, lớp E696\. Em xin phép nghỉ buổi “Thực hành 5S” thứ hai 30\/11 \(tiết 1–2\) vì \[lý do\]/);
+    box = await search(page, 'đi trễ');
+    assert.match(await box.locator('.srh-msg p').innerText(), /xin phép đến trễ[\s\S]*\[giờ\]/);
+    assert.equal(await box.locator('[data-srh="copyleave"]').count(), 1);
+    await shot(page, 'search-3-xin-phep.png');
+  });
+
+  await scenario('"chưa nộp" → khóa còn dở và hồ sơ chưa gửi', async page => {
+    const box = await search(page, 'chưa nộp');
+    const text = await box.innerText();
+    assert.match(text, /CD01 · Career Design 1[\s\S]*3\/18 hoạt động/);
+    assert.match(text, /Chưa gửi hồ sơ cho thầy cô lần nào/);
+  }, { pre: { 'ps.unlock': { cd01: 1 }, 'ps.sum.cd01': { xp: 30, done: 3, total: 18, last: 1764460000000 } } });
+
+  await scenario('Đau lưng, say nắng, ăn gì → bài TC01; ohayo, cảm ơn tiếng Nhật → câu tiếng Nhật', async page => {
+    for (const [q, id] of [['đau lưng', 'y5'], ['say nắng', 'y2'], ['ăn gì', 'd1']]) {
+      const box = await search(page, q);
+      assert.match(await box.locator('.srh-ex__go').first().getAttribute('href'), new RegExp('tc01/index\\.html\\?go=' + id + '$'), q);
+    }
+    let box = await search(page, 'ohayo');
+    assert.match(await box.locator('.srh-jp').first().innerText(), /おはようございます[\s\S]*Ohayō gozaimasu/);
+    box = await search(page, 'cảm ơn tiếng Nhật');
+    assert.match(await box.locator('.srh-jp').first().innerText(), /ありがとう/);
+    assert.equal(await box.locator('[data-srh="share"]').count(), 1); // thầy cô chép liên kết kết quả
   });
 
   await scenario('Chuỗi ngày: ô ngày không viền, không chú thích', async page => {

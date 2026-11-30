@@ -44,8 +44,13 @@ const shin = run(core.slice(core.indexOf('var HABITS = ['), core.indexOf('var HM
 const habit = shin.HABITS.map(h => ({ id: h.id, t: h.t, s: h.s || '', act: h.act || '',
   how: (h.steps || []).map(x => x[0]).join(', ') }));
 
-const index = { ex, law, qa, ais, aiActs, habit };
+/* bài TC01 (Bếp, Nghề, Y tế, Test…) để mở thẳng ?go=<mã bài> */
+const tcBai = lessons.filter(b => !b.soon).map(b => ({ id: b.id, t: b.t, sub: b.sub || '' }));
+/* câu tiếng Nhật: thẻ Shin (jp) + tên động tác Radio Taiso */
+const jp = shin.HABITS.filter(h => h.jp && h.jp.j).map(h => ({ j: h.jp.j, r: h.jp.r || '', v: h.jp.v || '', h: h.id }))
+  .concat((tc.RT || []).map((x, i) => { const id = 'rt' + String(i + 1).padStart(2, '0'); return { j: x.j || '', r: x.k || '', v: 'Radio Taiso · ' + x.n, ex: id, act: where[id] ? where[id].act : '' }; }).filter(x => x.j));
+const index = { ex, law, qa, ais, aiActs, habit, tcBai, jp };
 const out = '/* Tự sinh bởi hub/tools/build-search-index.cjs — không sửa tay. Nguồn: tc01/content.js, tk/content.js, routine/scripts/core.js */\n' +
   'window.PS_SEARCH_INDEX = ' + JSON.stringify(index) + ';\n';
 fs.writeFileSync(path.join(root, 'hub/search-index.js'), out);
-console.log('hub/search-index.js:', ex.length, 'động tác,', law.length, 'thẻ luật,', qa.length, 'hỏi đáp,', habit.length, 'thẻ Shin,', Math.round(out.length / 1024), 'KB');
+console.log('hub/search-index.js:', ex.length, 'động tác,', tcBai.length, 'bài TC01,', jp.length, 'câu tiếng Nhật,', law.length, 'thẻ luật,', qa.length, 'hỏi đáp,', habit.length, 'thẻ Shin,', Math.round(out.length / 1024), 'KB');

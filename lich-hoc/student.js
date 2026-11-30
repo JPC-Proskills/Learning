@@ -658,7 +658,7 @@
   function allRows() {
     const feeds = Weeks.available(data?.feeds || [], Weeks.today(), data?.demo);
     const extra = monthRows(Weeks.today().slice(0, 7)).filter(row => !feeds.some(feed => inWeek(row, feed)));
-    return feeds.flatMap(mapRows).concat(extra).sort(byDate);
+    return feeds.flatMap(feed => mapRows(feed).map(row => ({ ...row, feed }))).concat(extra).sort(byDate);
   }
   /* Buổi học khớp câu tìm (cùng cách khớp với mục Tra cứu), buổi sắp tới trước, buổi đã qua sau. */
   function find(query) {
@@ -753,5 +753,17 @@
       title: titleParts(row).title, className: row.className, teacherName: row.teacherName, place: place(row), kind, kindLabel: kinds[kind]
     }));
   }
-  window.PSOfficialSchedule = { mount, find, topics, upcoming, teacherNames, classNames, presetSearch, showLesson, load: () => refresh(true), ready: () => !!data };
+  /* Buổi của lớp trong hồ sơ (cả lớp liên kết, GDTC tháng này), cùng dạng với find(); thêm topic (tên bài đầy đủ). */
+  function mine() {
+    const today = Weeks.today();
+    const now = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+    return mineOf(allRows(), null).map(row => ({
+      ended: row.date < today || (row.date === today && (row.time.split(' – ')[1] || '') <= now),
+      id: rowKey(row), date: row.date, day: row.day, past: row.date < today, isToday: row.date === today,
+      when: weekdays[row.day] + ' ' + dateLabel(row.date) + ' · ' + row.time.split(' – ')[0], time: row.time, period: row.period,
+      title: titleParts(row).title, topic: row.topicLabel, className: row.className, teacherName: row.teacherName, place: place(row),
+      kind: kindOf(row), kindLabel: kinds[kindOf(row)]
+    }));
+  }
+  window.PSOfficialSchedule = { mount, find, topics, upcoming, mine, teacherNames, classNames, presetSearch, showLesson, load: () => refresh(true), ready: () => !!data };
 })(window, document);
