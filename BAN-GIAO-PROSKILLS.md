@@ -1,19 +1,94 @@
-# Bổ sung PS1.4.12 · Bài thu hoạch ODEN (30/11/2026)
+# Bàn giao Proskills Hub PS1.4.12 · Bài thu hoạch ODEN (30/11/2026)
 
-Thay đổi phía học viên (Claude), trên nhánh `claude/funny-albattani-nuqykr`, **chưa đưa lên `main`**. Chi tiết ở CHANGELOG mục PS1.4.12.
+Cập nhật ngày **30/11/2026**, giờ Việt Nam. Phần này ghi việc Claude đã làm phía học viên và các việc **ChatGPT cần xác nhận hoặc làm tiếp ở Teacher Hub**. Phần PS1.4.11 bên dưới vẫn đúng cho những gì không nhắc lại ở đây.
 
-- Họ và tên, MSHV, Lớp tiếng Nhật chỉ đọc từ hồ sơ; sửa ở Cài đặt › Thông tin của bạn (`index.html?set=info`).
-- Tên chủ đề (hoặc số buổi học) và Lớp kỹ năng nghề không bắt buộc.
-- Mục **Bài đã nộp** (lưu trên thiết bị, `state.history` trong `ps.mod.oden`): xem lại trong trang, tải PDF/JSON.
-- Nút **Tải bản PDF về máy** sau khi nhận biên nhận; PDF tạo ngay trên máy bằng `oden/pdf.js`.
-- Payload gửi đi **không đổi cấu trúc** (`kind: proskills-oden-reflection`, `v: 1`, cùng các trường). Thứ duy nhất khác là `topic` có thể là chuỗi rỗng.
+## 1. Trạng thái
 
-## Cần ChatGPT xác nhận phía Teacher Hub trước khi phát hành PS1.4.12
+- **Proskills Hub học viên PS1.4.12** đã đưa lên nhánh `main` của https://github.com/JPC-Proskills/Learning ngày 30/11/2026, theo đồng ý của thầy Đăng Khoa. Trang học viên: https://jpc-proskills.github.io/Learning/oden/ (GitHub Pages tự cập nhật sau vài phút; học viên nhận bản mới khi mở lại app).
+- Điểm xuất phát: PS1.4.11, commit `5d4cd5a`. Commit chức năng: `24a879b`. Commit sau đó chỉ cập nhật tài liệu bàn giao này.
+- **Teacher Hub chưa đổi gì trong phiên này.** Vẫn là Sites phiên bản 22, địa chỉ https://proskills.esuhai-group-7126.chatgpt.site/teacher/#oden .
+- Cấu trúc dữ liệu gửi lên **không đổi**: `POST /teacher/api/oden/submit`, `kind: proskills-oden-reflection`, `v: 1`. Điểm khác duy nhất: `topic` nay có thể là chuỗi rỗng (xem mục 4, việc 1).
 
-1. **Chấp nhận `topic: ""`.** Nếu máy chủ đang bắt buộc chủ đề, bài không ghi chủ đề sẽ bị trả 422 và học viên thấy lời báo lỗi. Teacher Hub nên hiện “Không ghi chủ đề”.
-2. **Chống nộp hộ phải làm ở máy chủ.** Khóa ô trên ứng dụng chỉ giảm nhầm lẫn; học viên vẫn đổi được hồ sơ trong Cài đặt. Đề xuất: đối chiếu MSHV + họ tên với danh sách tham dự của buổi, gắn nhãn “Không khớp danh sách” cho giáo viên.
-3. **Mã nhận bài** học viên thấy là 8 ký tự đầu của `id` trong biên nhận. Teacher Hub nên hiện và tìm được theo mã này.
-4. Đề xuất cho bản sau (chưa làm, cần API mới): `GET` trạng thái bài theo `requestId` hoặc MSHV để mục Bài đã nộp hiện thêm “Đã chấm” và xem được trên thiết bị khác.
+## 2. Thay đổi học viên thấy (yêu cầu 13–16 của thầy)
+
+| Số | Yêu cầu | Đã làm |
+| --- | --- | --- |
+| 13 | Không cho sửa Họ và tên, MSHV, Lớp tiếng Nhật | Ba ô chỉ đọc, lấy từ hồ sơ (ô xám có ổ khóa). Liên kết **Cài đặt › Thông tin của bạn** mở thẳng mục sửa ở trang chủ (`index.html?set=info`). Quay lại trang bài thì tự lấy thông tin mới. Hồ sơ thiếu MSHV/họ tên/lớp thì báo ngay khi bấm gửi. |
+| 14 | Chủ đề và Lớp kỹ năng nghề không bắt buộc | Nhãn “Tên chủ đề (hoặc số buổi học) · không bắt buộc” và “Lớp kỹ năng nghề · không bắt buộc”. Bỏ trống vẫn nộp được. |
+| 15 | Danh sách bài đã nộp | Mục **Bài đã nộp** dưới khu nộp bài: ngày học (có thứ), chủ đề, giờ nộp, trạng thái “Teacher Hub đã nhận” hoặc “Chưa có xác nhận”, mã nhận bài, “Đã tải PDF”. Chạm một bài để **xem toàn bộ ngay trong trang** (chọn cách này vì nhanh, xem được khi mất mạng, không để tệp rác), trong đó có nút tải PDF và JSON. Nút Back điện thoại đóng màn xem. |
+| 16 | Khuyên tải PDF sau khi nộp | Sau biên nhận hiện lời khuyên và nút **Tải bản PDF về máy**; tải rồi thì ghi giờ đã tải. PDF A4 gồm thông tin học viên, ngày học, chủ đề, giờ nộp, mã nhận bài, thời gian làm bài (thời gian viết và thời gian mở bài), ngày tải về, ba câu hỏi, bài viết, số từ từng câu, số trang. Tên tệp **`ODEN_<yyyy-mm-dd ngày học>_<Ho_Ten_khong_dau>.pdf`** (thầy đã đồng ý; không dùng `dd/mm/yyyy` vì dấu `/` không được phép trong tên tệp). |
+
+Giới hạn cần biết:
+- Danh sách Bài đã nộp **chỉ lưu trên thiết bị** (có trong tệp sao lưu của Proskills). Đổi máy hoặc xóa dữ liệu trình duyệt thì không còn; ngày đã nộp nhưng máy không còn nội dung hiện “Đã nộp · Máy này không còn lưu nội dung bài”. Giữ đủ nội dung 30 bài gần nhất.
+- Trạng thái chỉ có “đã nhận / chưa xác nhận”. Chưa biết bài **đã chấm** hay chưa vì chưa có API tra trạng thái (mục 4, việc 4).
+- PDF tạo ngay trên máy (canvas → ảnh JPEG → PDF), không cần mạng hay thư viện ngoài. Chữ trong PDF là ảnh: đọc, in được, không bôi đen chép chữ được. Khoảng 200 KB mỗi trang.
+- Khóa ô chỉ là chặn nhầm lẫn ở app; học viên vẫn sửa được hồ sơ trong Cài đặt. **Chống nộp hộ phải làm ở máy chủ** (mục 4, việc 2).
+
+## 3. Hợp đồng gửi bài mà app học viên đang dựa vào (giữ nguyên)
+
+Yêu cầu gửi đi (ví dụ chủ đề trống):
+
+```json
+{
+  "kind": "proskills-oden-reflection",
+  "v": 1,
+  "requestId": "uuid v4, giữ nguyên khi Thử gửi lại",
+  "student": { "name": "Nguyễn Văn Ánh", "sid": "HV12345", "cls": "E695", "clsKtn": "" },
+  "odenDate": "2026-11-28",
+  "topic": "",
+  "responses": [ { "question": "…", "answer": "…" }, { "question": "…", "answer": "…" }, { "question": "…", "answer": "…" } ],
+  "timing": { "totalSeconds": 2710, "activeSeconds": 1985 }
+}
+```
+
+App coi là **đã nhận** khi: HTTP 200 hoặc 201, JSON có `id` (chuỗi), `day` trùng `odenDate`, `attempt` là số nguyên ≥ 1. Mã nhận bài học viên thấy = **8 ký tự đầu của `id`**. Giờ nộp hiển thị là giờ app nhận được biên nhận (app chưa đọc trường thời gian nào từ máy chủ).
+
+Mã lỗi app đang xử lý:
+- `409` kèm `message` chứa cụm **“đã nộp bài cho buổi”** → app ghi nhớ ngày đó đã nộp, khóa nộp lại. Giữ nguyên cụm chữ này nếu đổi câu báo.
+- `409`, `422`, `413` khác → hiện `message` của máy chủ, cho học viên sửa bài và gửi lại (yêu cầu mới).
+- Lỗi mạng, hết giờ (20 giây), mã khác → giữ nguyên yêu cầu, nút “Thử gửi lại” gửi lại cùng `requestId`.
+
+## 4. Việc ChatGPT cần làm ở Teacher Hub
+
+**Việc 1 · Bắt buộc, làm ngay: nhận `topic` rỗng.** App đã chạy bản cho phép bỏ trống chủ đề. Nếu máy chủ còn bắt buộc `topic`, học viên bỏ trống sẽ bị `422` và không nộp được cho đến khi tự điền chủ đề.
+- Kiểm tra `worker/oden-api.js` (và `teacher-api.mjs` nếu có kiểm tra trùng) xem `topic` rỗng có bị chặn không; nếu có thì bỏ điều kiện bắt buộc, vẫn giữ giới hạn độ dài 300 ký tự.
+- Kiểm tra trùng nội dung khi nạp JSON vẫn đúng với `topic` rỗng.
+- Giao diện chấm (danh sách, trang chi tiết, Chọn buổi học, xuất dữ liệu): `topic` rỗng hiện “Không ghi chủ đề”, không hiện chuỗi trống hay lỗi.
+- Đạt khi: gửi thử payload ở mục 3 nhận `201` kèm `id`, `day`, `attempt`; bài hiện đúng trong buổi 28/11.
+
+**Việc 2 · Nên làm: đối chiếu học viên với danh sách tham dự.** Khi buổi đã có danh sách (Excel giáo vụ), so MSHV của bài với danh sách:
+- MSHV không có trong danh sách, hoặc có nhưng họ tên khác hẳn (so không dấu, không phân biệt hoa thường) → gắn nhãn “Không khớp danh sách” cho giáo viên xem. **Vẫn nhận bài**, không trả lỗi cho học viên.
+- Lọc được theo nhãn này.
+
+**Việc 3 · Nên làm: tìm theo mã nhận bài.** Hiện 8 ký tự đầu của `id` trong trang chi tiết bài và cho ô tìm kiếm khớp theo mã này, để học viên đọc mã khi hỏi thầy cô.
+
+**Việc 4 · Đề xuất cho bản sau (cần thầy duyệt, làm cùng Claude): API tra trạng thái.** Để mục Bài đã nộp hiện “Đã chấm” và xem được trên máy khác. Gợi ý:
+- `POST /teacher/api/oden/status` với `{ sid, requestIds: [...] }` hoặc `{ sid, days: [...] }`, CORS cho `https://jpc-proskills.github.io`.
+- Trả `[{ requestId, id, day, received (ISO), state: "received" | "grading" | "graded" }]`. **Không trả điểm, nhận xét hay nội dung bài** khi chưa có cách xác thực học viên (ai biết MSHV cũng gọi được).
+- Thống nhất xong thì báo Claude để làm phía app; chưa có API thì app giữ như hiện tại.
+
+## 5. Tệp học viên thay đổi trong PS1.4.12
+
+| Tệp | Nội dung |
+| --- | --- |
+| `oden/index.html` | Ô chỉ đọc, nhãn không bắt buộc, liên kết Cài đặt, mục Bài đã nộp, màn xem lại, nút PDF, nạp `pdf.js` |
+| `oden/oden.js` | Lấy thông tin từ hồ sơ, chủ đề không bắt buộc, lưu lịch sử bài nộp (`history` trong `ps.mod.oden`), chuyển bài nộp ở bản cũ vào danh sách, màn xem lại, tải PDF/JSON |
+| `oden/pdf.js` (mới) | Dựng PDF A4 ngay trên máy (`ODENPdf.build`, `fileName`) |
+| `oden/oden.css` | Ô khóa, lời khuyên tải PDF, danh sách Bài đã nộp, màn xem lại |
+| `hub/hub.js` | `index.html?set=<mã hàng>` mở sẵn một hàng Cài đặt |
+| `config.js`, `sw.js`, `index.html` | PS1.4.12, cache `oden/pdf.js`, từ khóa tìm kiếm (bài đã nộp, tải PDF, mã nhận bài) |
+| `CHANGELOG.md`, `BAN-GIAO-PROSKILLS.md` | Ghi thay đổi và bàn giao |
+
+Không có tệp cần xóa trên GitHub.
+
+## 6. Đã kiểm tra và còn phải kiểm
+
+Đã kiểm (Chromium, màn 390px, Teacher Hub giả lập bằng biên nhận `201`): ba ô bị khóa theo hồ sơ; nộp khi chủ đề trống (payload `topic: ""`); biên nhận, mã 8 ký tự; danh sách sau khi nộp, sau khi Viết bài cho buổi khác và sau khi tải lại trang; bài nộp từ PS1.4.11 vào danh sách; màn xem lại và nút Back; tải PDF (3 trang, tiếng Việt và tiếng Nhật hiện đúng, tên tệp đúng); liên kết mở Cài đặt › Thông tin của bạn; hồ sơ thiếu MSHV báo khi bấm gửi. Cú pháp ES5 đạt; test tìm lớp 4/4 đạt.
+
+Còn phải kiểm sau khi ChatGPT xong việc 1:
+1. Trên https://jpc-proskills.github.io/Learning/oden/ gửi một bài thử **bỏ trống chủ đề** (MSHV thử, ví dụ `DEMO-ODEN-1212`), xác nhận nhận biên nhận và bài hiện ở Teacher Hub với “Không ghi chủ đề”.
+2. Tải PDF trên **iPhone (Safari)** và **Android (Chrome)** thật: tệp vào mục Tải về/Tệp, mở được.
+3. Xóa bài thử khỏi dữ liệu thật nếu cần.
 
 ---
 
