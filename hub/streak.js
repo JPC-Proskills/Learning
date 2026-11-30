@@ -88,10 +88,6 @@
     return '<div class="stk-g' + (big ? ' stk-g--big' : '') + '">' + h + '</div>';
   }
   function wdHTML() { return '<div class="stk-wd" aria-hidden="true">' + WD.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>'; }
-  function legendHTML() {
-    return '<div class="stk-leg"><span><i class="stk-c stk-l0"></i>Chưa mở</span><span><i class="stk-c stk-l1"></i>Mở app</span>' +
-      '<span class="stk-leg__sc">Ít <i class="stk-c stk-l2"></i><i class="stk-c stk-l3"></i><i class="stk-c stk-l4"></i><i class="stk-c stk-l5"></i> Nhiều</span></div>';
-  }
   function dayHTML(data, k) {
     var x = data[k], d = new Date(k + 'T12:00:00'), wd = WD_LONG[(d.getDay() + 6) % 7];
     var head = '<b>' + wd + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + (k === todayKey() ? ' · Hôm nay' : '') + '</b>';
@@ -135,8 +131,7 @@
         '<div class="stk-stats"><div><b>' + ms2.days + '</b><small>Ngày có học</small></div><div><b>' + ms2.min + '</b><small>Phút học</small></div><div><b>' + ms2.open + '</b><small>Ngày mở app</small></div></div>' +
         wdHTML() + gridHTML(data, ST.y, ST.m, true) + (ST.sel ? dayHTML(data, ST.sel) : '');
     }
-    return hero + seg + body + legendHTML() +
-      '<p class="ps-small stk-note">Ô càng xanh đậm là ngày học càng nhiều phút. Chuỗi ngày tính những ngày liên tiếp có học trong các khóa và Shin Routine.</p>';
+    return hero + seg + body; /* PS1.4.15: bỏ chú thích màu và lời giải thích (nhìn là hiểu) */
   }
   function draw() { var b = D.getElementById('stkBody'); if (b) b.innerHTML = bodyHTML(); }
 

@@ -1,5 +1,5 @@
 /* =========================================================
-   PROSKILLS · TÌM KIẾM Ở TRANG CHỦ (hub/search.js, PS1.4.10)
+   PROSKILLS · TÌM KIẾM Ở TRANG CHỦ (hub/search.js, PS1.4.10 · PS1.4.15 tìm theo ý định, xem AGENTS.md)
    Nút kính lúp ở thanh trên (cạnh chuỗi ngày) → tấm Tìm kiếm. Liên kết thẳng: index.html?q=bài thu hoạch
    Tìm được: tính năng ở 3 thẻ trang chủ, mục trong Cài đặt, khóa học, hướng dẫn, thầy cô (email + lịch dạy tuần này),
    thẻ thói quen Shin, lớp và buổi học trong lịch đã phát hành.
@@ -18,7 +18,7 @@
 (function (W, D) {
   'use strict';
   var PS = W.PS, CFG = PS.cfg, esc = PS.esc, icon = PS.icon;
-  var GROUPS = { feat: 'Tính năng', set: 'Cài đặt', course: 'Khóa học', guide: 'Hướng dẫn', teacher: 'Thầy cô', lich: 'Lịch học', shin: 'Thẻ Shin Routine' };
+  var GROUPS = { feat: 'Tính năng', set: 'Cài đặt', course: 'Khóa học', guide: 'Hướng dẫn', teacher: 'Thầy cô', lich: 'Lịch học', shin: 'Shin Routine · Cách làm' };
 
   var ITEMS = [
     /* --- Thẻ Hôm nay --- */
@@ -52,6 +52,44 @@
   var SUGGEST = ['Viết bài thu hoạch', 'Gửi hồ sơ cho thầy cô', 'Lịch học hôm nay'];
   var STOP = ' cua cho va voi la o toi minh em ban nao gi the sao dau muon can xem mo tim kiem trong ve di ra hay giup ';
   var RECENT_KEY = 'ps.srch', RECENT_MAX = 6;
+
+  /* ---------------- PS1.4.15 · tìm theo ý định ----------------
+     Chỉ mục nội dung khóa (động tác TC01, luật HP05, thẻ Shin) ở hub/search-index.js, tạo bằng
+     node hub/tools/build-search-index.cjs. Từ đồng nghĩa học viên hay gõ thì thêm ở các bảng dưới (không dấu). */
+  var IDX = W.PS_SEARCH_INDEX || { ex: [], law: [], qa: [], ais: {}, aiActs: {}, habit: [] };
+  /* "học bù", "tìm lớp" → mở thẳng mục Tra cứu của Lịch học */
+  var GO_TRACUU = ['hoc bu', 'tim lop', 'tim lop hoc bu', 'lop hoc bu', 'tim lop bu', 'lop bu', 'hoc bu o dau', 'tim buoi hoc bu', 'tim lich hoc bu', 'di hoc bu'];
+  /* ODEN · THT: lịch ODEN sắp tới + Viết bài thu hoạch */
+  var ODEN_Q = ['od', 'ode', 'oden', 'lich oden', 'buoi oden', 'hoi truong', 'tht', 'lich tht', 'tht chia se', 'chia se tht', 'oden tht', 'lich hoi truong'];
+  var EX_KW = {
+    pushup: 'chong day, hit dat, push up, nguc, tay', pushknee: 'chong day quy goi, hit dat quy goi, push up goi', kneepush: 'hit dat khuy goi, chong day nu, hit dat nu',
+    plank: 'plank, tam van, giu bung, bung', legraise: 'nang chan, gap bung duoi, bung duoi', superman: 'sieu nhan, lung duoi, nam sap nang tay chan',
+    lift: 'nang vat, be do, khieng hang, nang hang, nang thung, mang vac', squat: 'squat, ngoi xom, ganh dui, chan mong', squat20: 'squat, ngoi xom',
+    lunge: 'lunge, buoc dai, chuong chan', jj: 'jumping jack, bat nhay, dang tay chan', kneehigh: 'chay nang cao dui, nang goi',
+    kxuong: 'khoi dong khop, xoay khop', kcobap: 'khoi dong co bap', ktim: 'khoi dong tim mach', warm: 'khoi dong',
+    stretch: 'gian co, keo gian, thu gian', preshift: 'truoc ca lam, khoi dong truoc ca', midstretch: 'giua ca, gian co giua ca, moi vai',
+    backcare: 'dau lung, cham soc lung, moi lung, cot song', dip: 'dip, chong tay sau, tay sau', crunch: 'gap bung, bung, cuon bung',
+    sidelunge: 'lunge ngang, buoc ngang', hinge: 'gap hong, cui nguoi, ban le hong'
+  };
+  var HABIT_KW = {
+    chao: 'chao hoi, loi chao, aisatsu, ohayo, cui chao', som: 'dung gio, di som, tre gio, den muon, dung hen, tre hen', memo: 'ghi chep, so tay, ghi lai, so memo',
+    '5s': '5s, don dep, gon gang, ngan nap, sap xep, ve sinh', camon: 'cam on, biet on, arigato', xinloi: 'xin loi, nhan loi, sumimasen, lam sai, mac loi',
+    loihua: 'loi hua, giu loi, hua voi ban than', '5phut': 'tan dung thoi gian, 5 phut, thoi gian cho, ranh', gopy: 'gop y, phe binh, bi la, bi mang, bi nhac',
+    camxuc: 'cam xuc, buc tuc, nong gian, cang thang, stress, binh tinh, tap tho, lo lang, buon', vandong: 'van dong, tap the duc, the duc, chay bo, di bo',
+    anuong: 'an uong, dinh duong, uong nuoc, an sang, an du', ngu: 'ngu som, thuc khuya, mat ngu, ngu du, di ngu', bot: 'bo thoi quen xau, choi game, luot dien thoai, tri hoan, an vat',
+    chitieu: 'chi tieu, tiet kiem, tien, tai chinh, quan ly tien, ghi chi tieu', tiengnhat: 'noi tieng nhat, tieng nhat, giao tiep, ngai noi',
+    quansat: 'quan sat, dat cau hoi, hoi, tinh y', viecko: 'viec kho, thu thach, xung phong, dam thu', horenso: 'horenso, ho ren so, bao cao, lien lac, ban bac, xac nhan',
+    giup: 'giup do, ho tro, dong doi, lam viec nhom'
+  };
+  /* Từ chung của câu hỏi về luật (bỏ khi khớp nội dung luật, trừ khi chỉ có các từ này) */
+  var LAW_FILL = ' quy dinh noi quy luat phap luat nhat ban o co duoc khong bi phat neu thi la gi sao ';
+  function intentOf(qn) {
+    if (GO_TRACUU.indexOf(qn) >= 0) return 'tracuu';
+    if (ODEN_Q.indexOf(qn) >= 0 || /(^| )(oden|hoi truong)( |$)/.test(qn) || /(^| )tht chia se/.test(qn)) return 'oden';
+    if (/(^| )(kiem tra|lich thi|di thi|thi cuoi khoa|bai thi|kiem tra cuoi khoa)( |$)/.test(qn) || qn === 'thi' || qn === 'test') return 'test';
+    if (/^(dong tac|cach tap|huong dan tap|bai tap)( |$)/.test(qn)) return 'ex';
+    return '';
+  }
 
   /* ---------------- chuẩn hóa, khớp mềm ---------------- */
   function plain(s) {
@@ -146,8 +184,16 @@
       var core = bareName(n); if (!core || seen[plain(core)]) return; seen[plain(core)] = 1;
       a.push({ id: 'tl-' + core, g: 'teacher', t: n.replace(/\s*\(.*?\)\s*/g, ' ').trim(), s: 'Giáo viên trong lịch học', ic: 'people', teacher: { name: n, core: core, email: '' }, kw: core + ', giao vien, gv' });
     });
-    var lib = PS.routineOn() ? PS.routineLib() : {};
-    for (var k in lib) if (lib.hasOwnProperty(k)) a.push({ id: 'r-' + k, g: 'shin', t: lib[k], s: 'Thẻ thói quen · mở trong Shin Routine', ic: 'flame', go: { href: PS.routineURL(k, '') }, kw: 'the shin, thoi quen', w: 0.8 });
+    /* PS1.4.15: thẻ Shin khớp theo tên, việc nhỏ, các bước và từ đồng nghĩa (HABIT_KW); chạm là mở thẳng Cách làm. */
+    if (PS.routineOn()) {
+      var lib = PS.routineLib(), had = {};
+      IDX.habit.forEach(function (h) {
+        had[h.id] = 1;
+        a.push({ id: 'r-' + h.id, g: 'shin', t: lib[h.id] || h.t, s: 'Cách làm · ' + (h.act || h.s), ic: 'flame', go: { href: 'routine/index.html?how=' + encodeURIComponent(h.id) },
+          kw: [h.t, h.s, HABIT_KW[h.id] || '', h.how].join(', '), w: 0.9 });
+      });
+      for (var k in lib) if (lib.hasOwnProperty(k) && !had[k]) a.push({ id: 'r-' + k, g: 'shin', t: lib[k], s: 'Thẻ thói quen · mở trong Shin Routine', ic: 'flame', go: { href: PS.routineURL(k, '') }, kw: 'the shin, thoi quen', w: 0.8 });
+    }
     return a;
   }
 
@@ -157,15 +203,62 @@
   function schedQuery(q) {
     return String(q || '').split(/\s+/).filter(function (w) { var p = plain(w); return p && SCHED_FILL.indexOf(' ' + p + ' ') < 0; }).join(' ');
   }
+  /* Động tác TC01: khớp tên, động tác con, từ đồng nghĩa. */
+  function findEx(qn, intent) {
+    var q = intent === 'ex' ? qn.replace(/^(dong tac|cach tap|huong dan tap|bai tap)( |$)/, '').replace(/^(cach |lam |tap )+/, '') : qn;
+    if (!q) return intent === 'ex' ? IDX.ex.filter(function (e) { return e.yt && e.act; }).slice(0, 6) : [];
+    return IDX.ex.map(function (e) {
+      return { e: e, s: score(e._it || (e._it = { t: e.n, kw: [EX_KW[e.id] || (/^rt/.test(e.id) ? 'radio taiso, the duc buoi sang' : ''), e.sub].join(', '), s: e.bai }), q) };
+    }).filter(function (r) { return r.s >= (intent === 'ex' ? 40 : 76); }).sort(function (a, b) { return b.s - a.s; })
+      .slice(0, 4).map(function (r) { return r.e; });
+  }
+  /* Luật HP05: mọi từ (bỏ từ chung) phải có trong tiêu đề + lời giải thích; ưu tiên khớp ở tiêu đề. */
+  function lawWords(x) { return x._w || (x._w = (' ' + plain(x.t || x.q) + ' ' + plain((x.p || []).join(' ') + ' ' + (x.a || '')) + ' ')); }
+  function findLaw(qn) {
+    qn = (' ' + qn + ' ').replace(/ ky tuc xa /g, ' ktx ').replace(/ can cuoc | the cu tru /g, ' the cu tru ').trim();
+    var toks = qn.split(' '), keep = toks.filter(function (t) { return LAW_FILL.indexOf(' ' + t + ' ') < 0; });
+    if (keep.length) toks = keep;
+    if (!toks.some(function (t) { return t.length >= 3 || /\d/.test(t); })) return [];
+    var phrase = ' ' + toks.join(' ');
+    function sc(x) {
+      var head = ' ' + plain(x.t || x.q) + ' ', all = lawWords(x), s = 0, inHead = 0;
+      for (var i = 0; i < toks.length; i++) {
+        if (head.indexOf(' ' + toks[i]) >= 0) { s += 2; inHead++; } else if (all.indexOf(' ' + toks[i]) >= 0) s += 1; else return 0;
+      }
+      /* cần trùng cả cụm, hoặc ít nhất một từ nằm ở tiêu đề / câu hỏi */
+      if (all.indexOf(phrase) >= 0) s += 3; else if (!inHead) return 0;
+      return s;
+    }
+    var seen = {};
+    return IDX.law.filter(function (l) { return l.by === 'tan'; }).concat(IDX.qa).map(function (x) { return { x: x, s: sc(x) }; })
+      .filter(function (r) { var k = plain(r.x.t || r.x.q); if (!r.s || seen[k]) return false; seen[k] = 1; return true; })
+      .sort(function (a, b) { return b.s - a.s; }).slice(0, 4).map(function (r) { return r.x; });
+  }
   function find(q) {
-    var qn = plain(q); if (!qn) return { items: [], lessons: [] };
+    var qn = plain(q); if (!qn) return { items: [], lessons: [], topics: [], ex: [], law: [], intent: '' };
+    var intent = intentOf(qn);
     var res = allItems().map(function (it) { return { it: it, s: score(it, qn) }; }).filter(function (r) { return r.s >= 25; })
       .sort(function (a, b) { return b.s - a.s; });
     /* bỏ mục chung chung khi đã có mục khớp rất rõ */
     if (res.length && res[0].s >= 80) res = res.filter(function (r) { return r.s >= 50; });
-    var S = W.PSOfficialSchedule, lessons = [], sq = schedQuery(q);
-    if (S && S.find && plain(sq).length >= 2) { try { lessons = S.find(sq); } catch (e) { lessons = []; } }
-    return { items: res.slice(0, 10).map(function (r) { return r.it; }), lessons: lessons };
+    var items = res.slice(0, 10).map(function (r) { return r.it; });
+    var lift = intent === 'tracuu' ? 'tracuu' : intent === 'oden' ? 'g-oden' : '';
+    if (lift) items = allItems().filter(function (it) { return it.id === lift; }).concat(items.filter(function (it) { return it.id !== lift; }));
+    var S = W.PSOfficialSchedule, lessons = [], topics = [], sq = schedQuery(q);
+    try {
+      if (S && intent === 'oden' && S.upcoming) lessons = S.upcoming('oden');
+      else if (S && intent === 'test' && S.topics) topics = S.topics('kiem tra');
+      else if (S && intent !== 'tracuu') {
+        if (S.topics && intent !== 'ex') topics = S.topics(sq);
+        if (!topics.length && S.find && plain(sq).length >= 2) lessons = S.find(sq);
+        /* "động tác bóng chuyền": không có buổi ghi đủ cụm thì tìm theo phần sau "động tác" */
+        var rest = intent === 'ex' ? plain(sq).replace(/^(dong tac|cach tap|huong dan tap|bai tap)( |$)/, '') : '';
+        if (!lessons.length && rest.length >= 3) lessons = S.find(rest);
+      }
+    } catch (e) { lessons = []; topics = []; }
+    return { items: items, top: res.length ? res[0].s : 0, lessons: lessons, topics: topics, intent: intent,
+      ex: intent === 'tracuu' || intent === 'oden' || intent === 'test' ? [] : findEx(qn, intent),
+      law: intent ? [] : findLaw(qn) };
   }
 
   /* ---------------- giao diện ---------------- */
@@ -215,17 +308,83 @@
         '<span class="srh-tx"><b>' + esc(l.title) + '</b><span>' + esc([l.className, l.teacherName].filter(Boolean).join(' · ')) + '</span></span>' + icon('next', 16) + '</button>';
     }).join('') + '<button type="button" class="srh-all" data-srh="sched" data-v="' + esc(q) + '">' + icon('calendar', 16) + 'Xem ' + (ls.length > show.length ? 'tất cả ' + ls.length + ' buổi' : 'trong Lịch học') + '</button></div>';
   }
-  var LAST = [];
+  /* Chuyên đề (tìm lớp học bù) hoặc lịch kiểm tra: buổi đã xếp từ hôm nay + tuần dự kiến. */
+  function topicsHTML(groups, q, test) {
+    if (!groups.length) return '';
+    var head = test ? 'Lịch kiểm tra' : 'Chuyên đề · tìm lớp học bù';
+    return '<div class="srh-sec"><div class="srh-h"><b>' + head + '</b><small>' + groups.length + ' chuyên đề</small></div>' +
+      groups.slice(0, 3).map(function (g) {
+        var ss = g.sessions.slice(0, 4), pl = g.planned.slice(0, Math.max(2, 5 - ss.length));
+        return '<div class="srh-tp"><b class="srh-tp__t">' + esc(g.title) + '</b><small class="srh-tp__p">' + esc(g.program || '') + '</small>' +
+          ss.map(function (l) {
+            return '<button type="button" class="srh-ls k-' + esc(l.kind) + '" data-srh="lesson" data-v="' + esc(l.id) + '"><span class="srh-ls__t"><b>' + esc(l.when) + '</b><small>' + (l.isToday ? 'Hôm nay' : 'Đã xếp lịch') + '</small></span>' +
+              '<span class="srh-tx"><b>' + esc(l.className) + '</b><span>' + esc([l.teacherName, l.place].filter(Boolean).join(' · ')) + '</span></span>' + icon('next', 16) + '</button>';
+          }).join('') + (g.sessions.length > ss.length ? '<p class="srh-more">+ ' + (g.sessions.length - ss.length) + ' buổi khác</p>' : '') +
+          pl.map(function (p) {
+            return '<div class="srh-plan"><span class="srh-ls__t"><b>Tuần ' + esc(p.label.replace(/\/\d{4}/g, '')) + '</b><small>Dự kiến' + (p.offset > 0 ? ' · ' + p.offset + ' tuần nữa' : '') + '</small></span>' +
+              '<span class="srh-tx"><b>' + esc(p.className) + '</b><span>' + esc([p.teacherName, p.campus].filter(Boolean).join(' · ') || 'Chưa có giờ cụ thể') + '</span></span></div>';
+          }).join('') + (g.planned.length > pl.length ? '<p class="srh-more">+ ' + (g.planned.length - pl.length) + ' lớp dự kiến khác</p>' : '') + '</div>';
+      }).join('') + (groups.length > 3 ? '<p class="srh-more">+ ' + (groups.length - 3) + ' chuyên đề khác, gõ cụ thể hơn để thu hẹp.</p>' : '') +
+      '<button type="button" class="srh-all" data-srh="sched" data-v="' + esc(test ? 'kiểm tra' : schedQuery(q)) + '">' + icon('calendar', 16) + 'Mở Tra cứu lịch học</button>' +
+      '<p class="ps-small srh-tip">Lịch dự kiến có thể đổi. Hỏi thầy cô trước khi đến học bù hoặc dự kiểm tra.</p></div>';
+  }
+  function exHTML(list) {
+    if (!list.length) return '';
+    return '<div class="srh-sec"><div class="srh-h"><b>Huấn luyện thể chất · TC01</b></div>' + list.map(function (e) {
+      var href = PS.url('tc01/index.html' + (e.act ? '?go=' + encodeURIComponent(e.act) + '&ex=' + encodeURIComponent(e.id) : ''));
+      return '<div class="srh-ex"><a class="srh-ex__go" href="' + esc(href) + '"><span class="srh-ic" style="--sc:#348A5F">' + icon('dumbbell', 20) + '</span><span class="srh-tx"><small>' + esc(e.bai || 'Động tác') + '</small><b>' + esc(e.n) + '</b><span>' + esc(e.key || e.who) + '</span></span>' + icon('next', 16) + '</a>' +
+        (e.yt ? '<a class="srh-btn" href="https://www.youtube.com/watch?v=' + esc(e.yt) + '" target="_blank" rel="noopener">' + PLAY + 'Xem video hướng dẫn</a>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  /* Luật HP05: hiện lời giải thích của chú Tanaka khi học viên đã/đang học ải đó; chưa tới thì chỉ hiện tên và ải sẽ học. */
+  function tkReached(ai) {
+    var st = PS.load('tk') || {}, done = st.done || {}, acts = IDX.aiActs || {};
+    var any = function (n) { return (acts[n] || []).some(function (id) { return !!done[id]; }); };
+    var all = function (n) { return (acts[n] || []).length && acts[n].every(function (id) { return !!done[id]; }); };
+    return any(ai) || (ai > 1 ? all(ai - 1) : !!(done.s1 || done.s2));
+  }
+  function lawHTML(list) {
+    if (!list.length) return '';
+    return '<div class="srh-sec"><div class="srh-h"><b>Quy định ở Nhật · HP05 Du Ký</b></div>' + list.map(function (x, i) {
+      var open = tkReached(x.ai), where = 'Ải ' + x.ai + (IDX.ais[x.ai] ? ' · ' + IDX.ais[x.ai] : '');
+      var title = x.t || x.q;
+      if (!open) return '<div class="srh-law is-lock"><b>' + esc(title) + '</b><span>' + icon('lock', 14) + 'Chú Tanaka giải thích ở ' + esc(where) + '. Học tới đó để mở.</span>' +
+        '<a class="srh-btn" href="' + esc(PS.url('tk/index.html')) + '">Mở Nhật Bản Du Ký</a></div>';
+      var body = x.p ? x.p.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') : '<p>' + esc(x.a) + '</p>';
+      return '<details class="srh-law"' + (i === 0 ? ' open' : '') + '><summary>' + esc(title) + '</summary><small class="srh-law__by">Chú Tanaka giải thích</small>' + body +
+        ((x.src || x.s) ? '<small class="srh-law__src">' + esc(x.src || x.s) + '</small>' : '') +
+        '<a class="srh-btn" href="' + esc(PS.url('tk/index.html' + (x.act ? '?go=' + encodeURIComponent(x.act) : ''))) + '">' + icon('scroll', 15) + (x.act ? 'Học lại chặng này' : 'Mở Nhật Bản Du Ký') + '</a></details>';
+    }).join('') + '</div>';
+  }
+  var LAST = [], AUTO = null;
+  var PLAY = '<svg class="ps-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
   function draw() {
     var box = OV && OV.querySelector('#srhRes'); if (!box) return;
     var q = Q.trim();
+    clearTimeout(AUTO);
     if (!q) { box.innerHTML = emptyHTML(); LAST = []; return; }
     var r = find(q); LAST = r.items;
-    var lessonsFirst = r.lessons.length && (!r.items.length || /\d/.test(q) && (!r.items.length || r.items[0].g !== 'course'));
     var items = r.items.length ? '<div class="srh-sec">' + r.items.map(itemHTML).join('') + '</div>' : '';
-    var none = !r.items.length && !r.lessons.length ? '<div class="srh-none"><b>Chưa tìm thấy “' + esc(q) + '”</b><p>Thử từ khác ngắn hơn, ví dụ: lịch, nộp bài, đổi lớp, CD01.</p>' +
+    var lessons = r.intent === 'oden' && !r.lessons.length ? '<div class="srh-sec"><div class="srh-h"><b>Buổi học trong lịch</b></div><p class="ps-small">Chưa có buổi ODEN · THT nào sắp tới trong lịch đã phát hành.</p></div>' : lessonsHTML(r.lessons, r.intent === 'oden' ? 'ODEN' : q);
+    var extra = exHTML(r.ex) + lawHTML(r.law);
+    var none = !r.items.length && !r.lessons.length && !r.topics.length && !extra ? '<div class="srh-none"><b>Chưa tìm thấy “' + esc(q) + '”</b><p>Thử từ khác ngắn hơn, ví dụ: lịch, nộp bài, đổi lớp, CD01.</p>' +
       '<div class="srh-chips">' + suggestions().map(function (x) { return chip(x); }).join('') + '</div></div>' : '';
-    box.innerHTML = (lessonsFirst ? lessonsHTML(r.lessons, q) + items : items + lessonsHTML(r.lessons, q)) + none;
+    var html;
+    if (r.intent === 'tracuu') html = '<p class="srh-auto">' + icon('calendar', 16) + 'Đang mở Tra cứu lịch học…</p>' + items;
+    else if (r.intent === 'oden') html = lessons + items;
+    /* chuyên đề: 90% là tìm lớp học bù → ra trước, trừ khi gõ đúng tên một tính năng */
+    else if (r.topics.length && (r.intent === 'test' || r.top < 96)) html = topicsHTML(r.topics, q, r.intent === 'test') + extra + items;
+    else {
+      /* Lịch học ra trước khi khớp lớp/ngày, khi tìm động tác hay quy định (PS1.4.15), hoặc không có mục nào khác */
+      var lessonsFirst = r.lessons.length && (!r.items.length || r.intent === 'ex' || r.law.length || r.ex.length ||
+        /\d/.test(q) && r.items[0].g !== 'course');
+      var mid = extra && r.top < 80 ? extra + items : items + extra; /* động tác, quy định khớp rõ thì ra trước các mục chung */
+      html = r.topics.length ? items + topicsHTML(r.topics, q, false) + extra :
+        lessonsFirst ? lessons + mid : r.top >= 96 ? items + lessons + extra : lessons + mid;
+    }
+    box.innerHTML = html + none;
+    /* "học bù", "tìm lớp": dừng gõ một chút là mở thẳng Tra cứu */
+    if (r.intent === 'tracuu') AUTO = setTimeout(function () { if (Q.trim() === q) run({ sched: '', mode: 'search' }, q); }, 900);
   }
   function setQ(q, focus) {
     Q = q; var inp = OV && OV.querySelector('#srhIn'); if (inp && inp.value !== q) inp.value = q;

@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.14',
+  APP_VER: 'PS1.4.15',
   SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
@@ -61,7 +61,7 @@ var PS_CONFIG = {
       icon: 'scroll', color: '#2F4BD8', state: 'ready', gateQ: 'Ngộ Không thích ăn quả gì nhất?', pass: ['dao'], total: 26, ver: 'TK16.5',
       kw: 'du ky, nhat ban du ky, hp5, hp05, kien thuc quy dinh, luat, luat nhat, luat cu tru, luat viet nam, ngo khong, tay du ky, ai' },
     { id: 'tc01', code: 'TC01', title: 'Huấn luyện thể chất', sub: 'Phòng tập HLV Shin: động tác đúng, dinh dưỡng, sức khỏe theo nghề',
-      icon: 'dumbbell', color: '#348A5F', state: 'ready', gateQ: 'Bài thể dục buổi sáng của người Nhật tên là gì?', pass: ['radio taiso', 'rajio taiso', 'radio taisou', 'rajio taisou', 'radiotaiso', 'ラジオ体操', 'radio'], total: 92, ver: 'TC01.2.0',
+      icon: 'dumbbell', color: '#348A5F', state: 'ready', gateQ: 'Bài thể dục buổi sáng của người Nhật tên là gì?', pass: ['radio taiso', 'rajio taiso', 'radio taisou', 'rajio taisou', 'radiotaiso', 'ラジオ体操', 'radio'], total: 92, ver: 'TC01.2.1',
       kw: 'the chat, the luc, gdtc, giao duc the chat, the duc, tap luyen, tap gym, radio taiso, dinh duong, an uong, suc khoe, y te, fitness, tc1' },
     { id: 'mau', code: 'MẪU', title: 'Module mẫu', sub: 'Dùng để thử khung và làm mẫu cho module mới',
       icon: 'spark', color: '#E8834A', state: 'hidden', gateQ: 'Mật khẩu thử là gì?', pass: ['mau'], total: 3, ver: '1.0.2' }

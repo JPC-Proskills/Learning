@@ -269,7 +269,7 @@
   }
 
   function searchResults(query) {
-    if (!String(query).trim()) return '<p class="psc-empty">Gõ bất kỳ thông tin nào của buổi học: lớp, giáo viên, chuyên đề, thứ, ngày, tiết, cơ sở, phòng…</p>';
+    if (!String(query).trim()) return '<p class="psc-empty">Gõ bất kỳ thông tin nào của buổi học: lớp, giáo viên, chuyên đề, thứ, ngày, tiết, cơ sở, phòng… <b>Tìm lớp học bù:</b> gõ tên chuyên đề bạn vắng, ví dụ “5S”, “tài chính”.</p>';
     const today = Weeks.today();
     const found = searchPool().filter(row => Weeks.matchesLessonSearch(lessonIndex(row), query, today));
     return '<p class="psc-count" role="status">' + (found.length ? 'Tìm thấy ' + found.length + ' buổi học' : 'Không tìm thấy buổi học phù hợp.') + '</p>' +
@@ -688,5 +688,70 @@
     rows = allRows();
     try { lesson(id); } finally { rows = saved; }
   }
-  window.PSOfficialSchedule = { mount, find, teacherNames, classNames, presetSearch, showLesson, load: () => refresh(true), ready: () => !!data };
+  /* ---- PS1.4.15 · Tìm lớp học bù / lịch kiểm tra theo chuyên đề (hub/search.js) ----
+     Khớp tên chuyên đề (mọi dòng của tên bài). Trả về từng chuyên đề: các buổi đã xếp lịch từ hôm nay
+     (lịch tuần + GDTC tháng này) và các tuần dự kiến (feed.estimates, offset tuần tính từ tuần của bản phát hành). */
+  const TOPIC_STOP = new Set('hoc bu lop tim chuyen de bai buoi lich nao o dau khi co can muon xem cho the thi va voi cua'.split(' '));
+  function topicTokens(query) {
+    const toks = plain(query).split(/[^a-z0-9]+/).filter(t => t && !TOPIC_STOP.has(t));
+    return toks.some(t => t.length >= 3 || /\d/.test(t)) ? toks : [];
+  }
+  function topicHit(title, toks) {
+    const words = plain(title).split(/[^a-z0-9]+/).filter(Boolean);
+    /* các từ phải đi liền nhau như gõ ("tài chính", "kiểm tra"); từ ngắn (≤ 3 chữ) phải trùng cả từ, tránh "nội" khớp "nội dung" */
+    const hit = (w, t) => w === t || (t.length > 3 && w.startsWith(t));
+    return words.some((_, i) => toks.every((t, j) => words[i + j] !== undefined && hit(words[i + j], t)));
+  }
+  function topics(query) {
+    const toks = topicTokens(query);
+    if (!toks.length) return [];
+    const today = Weeks.today(), groups = new Map();
+    const group = (key, title, program) => {
+      if (!groups.has(key)) groups.set(key, { title: title.split('\n')[0], full: title, program, sessions: [], planned: [], first: '9999' });
+      return groups.get(key);
+    };
+    for (const row of allRows()) {
+      if (row.date < today || !topicHit(row.topic, toks)) continue;
+      const g = group(plain(row.topicLabel), row.topic, row.audience);
+      g.sessions.push({ id: rowKey(row), date: row.date, when: weekdays[row.day] + ' ' + dateLabel(row.date) + ' · ' + row.time.split(' – ')[0],
+        isToday: row.date === today, className: row.className, teacherName: row.teacherName, place: place(row), kind: kindOf(row), kindLabel: kinds[kindOf(row)] });
+      if (row.date < g.first) g.first = row.date;
+    }
+    const feeds = Weeks.available(data?.feeds || [], today, data?.demo);
+    const published = new Set(feeds.map(Weeks.start));
+    const seen = new Set();
+    for (const feed of [...feeds].sort((a, b) => Weeks.start(b).localeCompare(Weeks.start(a)))) {
+      const lessons = new Map(feed.data.programs.flatMap(p => p.lessons.map(l => [l.id, { title: l.title, program: p.name }])));
+      const classes = new Map(feed.data.classes.map(c => [c.id, c.name]));
+      const teachers = new Map(feed.data.teachers.map(t => [t.id, t.name]));
+      for (const est of feed.estimates || []) {
+        const week = Weeks.addDays(Weeks.start(feed), 7 * est.offset);
+        if (published.has(week) || week < Weeks.windowFor(today).current) continue;
+        for (const id of est.lessonId ? [est.lessonId] : est.topics || []) {
+          const lesson = lessons.get(id), key = est.classId + '|' + id + '|' + week;
+          if (!lesson || seen.has(key) || !topicHit(lesson.title, toks)) continue;
+          seen.add(key);
+          const g = group(plain(lesson.title.split('\n')[0]), lesson.title, lesson.program);
+          g.planned.push({ week, label: weekLabel(week), offset: Math.round((Date.parse(week) - Date.parse(Weeks.windowFor(today).current)) / 6048e5),
+            className: classes.get(est.classId) || 'Chưa rõ lớp', teacherName: teachers.get(est.teacherId) || '', campus: est.campus || '' });
+          if (week < g.first) g.first = week;
+        }
+      }
+    }
+    return [...groups.values()].filter(g => g.sessions.length || g.planned.length).map(g => {
+      g.sessions.sort((a, b) => a.date.localeCompare(b.date));
+      g.planned.sort((a, b) => a.week.localeCompare(b.week) || collator.compare(a.className, b.className));
+      return g;
+    }).sort((a, b) => a.first.localeCompare(b.first));
+  }
+  /* Buổi ODEN · THT sắp tới (từ hôm nay), cùng dạng với find(). */
+  function upcoming(kind) {
+    const today = Weeks.today();
+    return allRows().filter(row => row.date >= today && kindOf(row) === kind).map(row => ({
+      id: rowKey(row), date: row.date, day: row.day, past: false, isToday: row.date === today,
+      when: weekdays[row.day] + ' ' + dateLabel(row.date) + ' · ' + row.time.split(' – ')[0],
+      title: titleParts(row).title, className: row.className, teacherName: row.teacherName, place: place(row), kind, kindLabel: kinds[kind]
+    }));
+  }
+  window.PSOfficialSchedule = { mount, find, topics, upcoming, teacherNames, classNames, presetSearch, showLesson, load: () => refresh(true), ready: () => !!data };
 })(window, document);

@@ -2360,13 +2360,15 @@
   }
 
   /* ---------- khởi động ---------- */
-  var GO = PS.goParam();
+  var GO = PS.goParam(), GO_EX = (/[?&]ex=([a-z0-9_]+)/i.exec(W.location.search || '') || [])[1] || '';
   function start() {
     loadState();
     if (!S.mem) { V = { v: 'join', step: 0 }; J = {}; } else V = { v: 'home' };
     NAV.start(W.location.pathname); /* PS1.3.55: bỏ ?demo, ?go khỏi địa chỉ; đếm mục lịch sử cho nút ‹ */
     var ga = S.mem && GO ? actById(GO) : null, gb = S.mem && GO ? BAI_BY[GO] : null;
-    if (ga && BAI_BY[ga.bai] && !BAI_BY[ga.bai].soon) { T = newT(ga); NAV.go({ v: 'act', a: ga.id, b: ga.bai, step: 0 }); V = { v: 'act', a: ga.id, b: ga.bai, step: 0 }; }
+    if (ga && BAI_BY[ga.bai] && !BAI_BY[ga.bai].soon) { T = newT(ga); NAV.go({ v: 'act', a: ga.id, b: ga.bai, step: 0 }); V = { v: 'act', a: ga.id, b: ga.bai, step: 0 };
+      /* PS1.4.15: ?go=<hoạt động>&ex=<động tác> (ô Tìm kiếm ở trang chủ) mở sẵn đúng thẻ động tác */
+      var exi = GO_EX && ga.k === 'how' ? exOf(ga).indexOf(GO_EX) : -1; if (exi > 0) T.ex = exi; }
     else if (gb && !gb.soon) { NAV.go({ v: 'bai', id: gb.id }); V = { v: 'bai', id: gb.id }; }
     markDay(); render(true); save(true);
     if (IS_DEMO) PS.toast('Bản demo giáo viên · học viên giả định đã làm 2 bài Sàn tập, 1 bài Bếp.', 4200);

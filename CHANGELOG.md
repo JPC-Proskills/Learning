@@ -1,5 +1,18 @@
 # CHANGELOG · Proskills
 
+## PS1.4.15 · 30/11/2026
+- **Tìm kiếm thông minh hơn** (ý 4–10 của thầy):
+  - Gõ **“học bù”, “tìm lớp”, “tìm lớp học bù”**: dừng gõ chưa đến 1 giây là mở thẳng mục **Tra cứu** của Lịch học. Ô Tra cứu có thêm gợi ý “Tìm lớp học bù: gõ tên chuyên đề”.
+  - Gõ **tên chuyên đề / bài học** (5S, tài chính, cách báo cáo…): mục **Chuyên đề · tìm lớp học bù** ra đầu tiên, gồm các buổi đã xếp lịch từ hôm nay (lịch tuần và GDTC tháng này, chạm để xem chi tiết) và các lớp **dự kiến** học chuyên đề đó ở 1–4 tuần tới (theo dự kiến Giáo vụ đính kèm bản phát hành).
+  - Gõ **“kiểm tra”, “lịch thi”**: mục **Lịch kiểm tra** với lớp có kiểm tra tuần này và lớp dự kiến kiểm tra những tuần tới.
+  - Gõ **thói quen** (đúng giờ, dọn dẹp, tiết kiệm, căng thẳng…): thẻ Shin liên quan, chạm là vào thẳng phần **Cách làm**.
+  - Gõ **“động tác …”** hoặc tên động tác (chống đẩy, hít đất, squat, plank…): hướng dẫn trong TC01, chạm là mở đúng thẻ động tác; có nút **Xem video hướng dẫn** nếu động tác có video. Lịch học (nếu khớp) vẫn ra trước.
+  - Gõ **nội quy, quy định ở Nhật** (thẻ cư trú, bỏ trốn, làm thêm, xe đạp, đổ rác, KTX…): lịch học ra trước nếu có, rồi đến **lời giải thích của chú Tanaka** trong HP05 Du Ký và câu Hỏi nhanh chú Tanaka. Chưa học tới ải đó thì chỉ hiện tên và ải sẽ học.
+  - Gõ **“od”, “lịch oden”, “hội trường”, “THT chia sẻ”**: các buổi ODEN · THT sắp tới và **Viết bài thu hoạch**.
+- **Chuỗi ngày:** bỏ viền quanh ô ngày và bỏ chú thích màu cùng dòng giải thích.
+- Liên kết mở thẳng mới: `tc01/index.html?go=<hoạt động>&ex=<động tác>` (TC01.2.1), `routine/index.html?how=<mã thẻ>`. HP05 dùng `?go=<chặng>` sẵn có.
+- Tệp mới: `hub/search-index.js` (chỉ mục ~30 KB, tự sinh), `hub/tools/build-search-index.cjs`, `hub/tests/smart-search.ui.cjs`. Không có tệp cần xóa trên GitHub. API lịch, hợp đồng **Gửi hồ sơ cho thầy cô** giữ nguyên.
+
 ## PS1.4.14 · 30/11/2026
 - **Lịch học · Lớp của tôi gọn hơn:** hai khối **Kỹ năng · tuần đang chọn** (gồm ODEN · THT) và **Thể chất · cả tháng**. Một lớp thường chỉ có 1–2 buổi GDTC mỗi tháng nên GDTC xem theo tháng; nút ‹ › đổi tháng, mặc định tháng hiện tại (giờ Việt Nam).
 - Khối Thể chất đọc API mới của Teacher Hub `GET /lich-hoc/api/physical-month?month=YYYY-MM` (`credentials: "omit"`), lấy mọi tuần API trả về (kể cả tuần bắt đầu ở tháng trước như 30/11 cho tháng 12 và tuần ngoài hai tuần đang mở). Lọc theo lớp trong hồ sơ, gồm lớp liên kết. Thông báo: “Lịch GDTC tháng này chưa được phát hành.”, “Lớp của bạn không có lịch GDTC trong tháng này.”, đang tải, lỗi kèm nút Thử lại. Bản đã tải lưu trên máy (3 tháng gần nhất) để xem khi mất mạng.

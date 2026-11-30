@@ -31,7 +31,7 @@
   /* PS1.3.28: ?ci=1 = vào từ nút Check-in trên trang chủ (kèm #checkin) */
   var DOOR_CI = /[?&]ci=1/.test(location.search || '');
   function qp(n) { var m = new RegExp('[?&]' + n + '=([^&#]*)').exec(location.search || ''); if (!m) return ''; try { return decodeURIComponent(m[1]); } catch (e) { return ''; } }
-  var ADD = qp('add'), FROM = qp('from');
+  var ADD = qp('add'), FROM = qp('from'), HOW = qp('how'); /* PS1.4.15: ?how=<mã thẻ> mở thẳng Cách làm (ô Tìm kiếm ở trang chủ) */
   var FROM_MOD = FROM ? PS.mod(FROM) : null; if (FROM_MOD && FROM_MOD.kind === 'routine') FROM_MOD = null;
   var FIRST = false;
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -39,7 +39,7 @@
   function today() { return PS.today(); }
 
   /* bỏ ?door=1 khỏi địa chỉ (giữ #checkin nếu có) */
-  if (DOOR || ADD || FROM) { try { history.replaceState(null, '', location.pathname + (location.hash || '')); } catch (e) {} }
+  if (DOOR || ADD || FROM || HOW) { try { history.replaceState(null, '', location.pathname + (location.hash || '')); } catch (e) {} }
   /* đã vào Rèn luyện trong phiên này: trang chủ không tự chuyển sang nữa */
   try { sessionStorage.setItem('ps.door', today()); } catch (e) {}
 
@@ -408,7 +408,9 @@
     demoStart();
     if (W.DEMO || !W.S) return;
     var S = W.S;
-    if (ADD && W.HMAP[ADD]) {
+    if (HOW && W.HMAP[HOW] && typeof W.openHow === 'function') {
+      whenFree(function () { W.openHow(HOW); }, 0);
+    } else if (ADD && W.HMAP[ADD]) {
       whenFree(function () { openAdd(); setTimeout(function () { whenFree(backCard, 0); }, 300); }, 0);
     } else if (FROM_MOD) whenFree(backCard, 0);
     else if (FIRST && !Object.keys(S.habits || {}).length && typeof W.openFirstChoice32 === 'function') {
