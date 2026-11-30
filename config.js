@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.11',
+  APP_VER: 'PS1.4.12',
   SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
@@ -85,6 +85,6 @@ var PS_CONFIG = {
       kw: 'ngk, nhom gan ket, hoat dong nhom, lam viec nhom, team, doi nhom, gan ket' },
     { id: 'oden', code: 'ODEN', title: 'Viết bài thu hoạch', sub: 'Viết và nộp trực tiếp cho thầy cô',
       icon: 'send', color: '#347858', state: 'ready', href: 'oden/index.html',
-      kw: 'bài cảm nhận,oden, tht, bai cam nhan, cam nhan, cam tuong, thu hoach, bai thu hoach, viet bai, nop bai cam nhan, reflection, bai viet, nhat ky' }
+      kw: 'bài cảm nhận,oden, tht, bai cam nhan, cam nhan, cam tuong, thu hoach, bai thu hoach, viet bai, nop bai cam nhan, reflection, bai viet, nhat ky, bai da nop, lich su nop bai, xem lai bai, ma nhan bai, tai pdf, ban pdf, sao luu bai thu hoach' }
   ]
 };

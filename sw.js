@@ -27,7 +27,7 @@
    - Không bao giờ đụng tới bài làm (localStorage) của học viên.
    ========================================================= */
 'use strict';
-const VERSION = 'PS1.4.11';
+const VERSION = 'PS1.4.12';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'proskills-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION + '-lich2';
@@ -40,7 +40,7 @@ const CORE = [
   'hub/streak.js?v=' + VERSION, 'hub/search.js?v=' + VERSION,
   'hub/lich.js?v=PS1.4.2-lich2', 'lich-hoc/weeks.js?v=' + VERSION, 'lich-hoc/student.js?v=' + VERSION,
   'lich-hoc/student.css?v=' + VERSION,
-  'oden/index.html', 'oden/oden.css?v=' + VERSION, 'oden/oden.js?v=' + VERSION,
+  'oden/index.html', 'oden/oden.css?v=' + VERSION, 'oden/oden.js?v=' + VERSION, 'oden/pdf.js?v=' + VERSION,
   'icons/logo.svg', 'icons/app-192.png', 'icons/app-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   'routine/index.html', 'routine/proskills.js?v=' + VERSION
 ];

@@ -11,7 +11,7 @@
 <link rel="icon" href="../icons/app-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../core/core.css?v=PS1.4.2">
-<link rel="stylesheet" href="oden.css?v=PS1.4.11">
+<link rel="stylesheet" href="oden.css?v=PS1.4.12">
 </head>
 <body class="oden-page">
 <nav class="oden-bar" aria-label="Điều hướng">
@@ -30,13 +30,14 @@
       <section class="oden-card" aria-labelledby="oden-info">
         <h2 id="oden-info">Thông tin buổi học</h2>
         <div class="oden-grid">
-          <label>Họ và tên<input class="ps-inp" name="name" autocomplete="name" maxlength="160" required></label>
-          <label>Mã số học viên<input class="ps-inp" name="sid" autocomplete="off" maxlength="100" required></label>
-          <label>Lớp tiếng Nhật<input class="ps-inp" name="cls" autocomplete="off" maxlength="100" required></label>
-          <label>Lớp kỹ năng nghề <small>(nếu có)</small><input class="ps-inp" name="clsKtn" autocomplete="off" maxlength="100"></label>
+          <label class="oden-locked">Họ và tên<input class="ps-inp" name="name" autocomplete="off" maxlength="160" readonly aria-describedby="oden-lock"></label>
+          <label class="oden-locked">Mã số học viên<input class="ps-inp" name="sid" autocomplete="off" maxlength="100" readonly aria-describedby="oden-lock"></label>
+          <label class="oden-locked">Lớp tiếng Nhật<input class="ps-inp" name="cls" autocomplete="off" maxlength="100" readonly aria-describedby="oden-lock"></label>
+          <label>Lớp kỹ năng nghề <small>không bắt buộc</small><input class="ps-inp" name="clsKtn" autocomplete="off" maxlength="100"></label>
           <label>Ngày buổi học ODEN<input class="ps-inp" type="date" name="odenDate" required></label>
-          <label>Tên chủ đề<input class="ps-inp" name="topic" autocomplete="off" maxlength="300" required></label>
+          <label>Tên chủ đề (hoặc số buổi học) <small>không bắt buộc</small><input class="ps-inp" name="topic" autocomplete="off" maxlength="300" placeholder="Ví dụ: Buổi 3 · Làm việc nhóm"></label>
         </div>
+        <p class="oden-lock" id="oden-lock">Họ tên, mã số học viên và lớp tiếng Nhật lấy từ hồ sơ của bạn. Muốn sửa: <a href="../index.html?set=info">Cài đặt › Thông tin của bạn</a>.</p>
       </section>
       <div class="oden-writing">
         <h2>Bài viết của bạn</h2>
@@ -65,18 +66,31 @@
       <p id="oden-eligibility"></p>
       <small id="oden-saved">Bản nháp lưu trên thiết bị này.</small>
       <p id="oden-status" role="status" aria-live="polite" tabindex="-1"></p>
+      <p id="oden-backup" hidden></p>
       <div class="oden-buttons">
         <button class="ps-btn" type="submit" id="oden-submit" disabled>Gửi bài cho thầy cô</button>
+        <button class="ps-btn oden-pdf" type="button" id="oden-download" hidden>Tải bản PDF về máy</button>
         <button class="ps-btn ps-btn--soft" type="button" id="oden-new" hidden>Viết bài cho buổi khác</button>
-        <button class="ps-btn ps-btn--soft" type="button" id="oden-download" hidden>Tải bản sao JSON</button>
       </div>
     </section>
   </form>
+  <section class="oden-card oden-history" id="oden-history" aria-labelledby="oden-hist-t" hidden>
+    <h2 id="oden-hist-t">Bài đã nộp</h2>
+    <p class="oden-hist-note">Lưu trên thiết bị này. Chạm một bài để xem lại hoặc tải PDF.</p>
+    <ul class="oden-hist" id="oden-hist-list"></ul>
+  </section>
   <noscript><p>Bật JavaScript để viết và nộp bài.</p></noscript>
 </main>
-<script src="../config.js?v=PS1.4.11"></script>
+<div class="oden-view" id="oden-view" role="dialog" aria-modal="true" aria-labelledby="oden-view-t" hidden>
+  <div class="oden-view__bar">
+    <button type="button" class="oden-home" id="oden-view-x"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bài đã nộp</button>
+  </div>
+  <div class="oden-view__in" id="oden-view-body" tabindex="-1"></div>
+</div>
+<script src="../config.js?v=PS1.4.12"></script>
 <script src="../core/core.js?v=PS1.4.4-learning"></script>
 <script src="../core/pwa.js?v=PS1.4.2"></script>
-<script src="oden.js?v=PS1.4.11"></script>
+<script src="pdf.js?v=PS1.4.12"></script>
+<script src="oden.js?v=PS1.4.12"></script>
 </body>
 </html>

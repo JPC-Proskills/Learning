@@ -36,7 +36,7 @@
   /* Vào thẳng Rèn luyện khi: có hồ sơ, hôm nay chưa đóng dấu, còn thẻ cần ghi nhận, phiên này chưa vào lần nào */
   function doorNeeded() {
     var m = routineMod(); if (!m || !m.door) return false;
-    if (PS.needProfile() || WANT || QS.lich || QS.tab === 'course' || SHOW_HIDDEN) return false;
+    if (PS.needProfile() || WANT || QS.lich || QS.set || QS.tab === 'course' || SHOW_HIDDEN) return false;
     var t = PS.today();
     try { if (W.sessionStorage.getItem('ps.door') === t) return false; } catch (e) { return false; }
     var r = routineInfo();
@@ -596,7 +596,7 @@
      index.html tô nền xanh mầm trước (lớp html.ps-intro) để không chớp trang chủ. Chạm để bỏ qua. Giảm chuyển động: hiện tĩnh rồi mờ đi.
      Vòng O bắt đầu vẽ ở góc 210° (nằm trọn dưới lá lớn, không lộ mối nối). Hình lá lấy từ icons/logo.svg (vẽ lại bằng vector từ logo gốc, cùng viewBox 71 71 370 370 để logo bay về khớp cỡ). */
   function introNeeded() {
-    if (QS.lich || QS.go || QS.q !== undefined || WANT || QS.tab === 'course' || SHOW_HIDDEN) return false;
+    if (QS.lich || QS.go || QS.set || QS.q !== undefined || WANT || QS.tab === 'course' || SHOW_HIDDEN) return false;
     try { return W.localStorage.getItem('ps.intro') !== PS.today(); } catch (e) { return false; }
   }
   function intro() {
@@ -645,6 +645,8 @@
   if (QS.lich && QS.lich !== 'trang' && !PS.needProfile() && W.PSLich) { try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { W.PSLich.open(QS.lich === 'nhac' ? 'nhac' : '', W.PSHubRender); }, 300); }
   /* PS1.4.10 · ?q=… mở ô Tìm kiếm với sẵn câu tìm (thầy cô gửi link hoặc mã QR, ví dụ ?q=bài thu hoạch) */
   if (QS.q !== undefined && !PS.needProfile() && W.PSSearch) { var q0 = String(QS.q).replace(/\+/g, ' '); try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { W.PSSearch.open(q0); }, 250); }
+  /* PS1.4.12 · ?set=info mở Cài đặt ở sẵn một hàng (bài thu hoạch ODEN dẫn sang để sửa họ tên, mã học viên, lớp) */
+  if (QS.set && !PS.needProfile()) { var set0 = String(QS.set).replace(/[^\w-]/g, ''); try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { openSettings(set0); }, 250); }
   /* Đến từ module chưa đủ điều kiện (?m=id): hỏi thông tin trước, rồi mở cổng */
   if (WANT && !PS.needProfile()) { var w0 = WANT; WANT = ''; setTimeout(function () { openMod(w0); }, 350); }
 })(window, document);

@@ -1,3 +1,22 @@
+# Bổ sung PS1.4.12 · Bài thu hoạch ODEN (30/11/2026)
+
+Thay đổi phía học viên (Claude), trên nhánh `claude/funny-albattani-nuqykr`, **chưa đưa lên `main`**. Chi tiết ở CHANGELOG mục PS1.4.12.
+
+- Họ và tên, MSHV, Lớp tiếng Nhật chỉ đọc từ hồ sơ; sửa ở Cài đặt › Thông tin của bạn (`index.html?set=info`).
+- Tên chủ đề (hoặc số buổi học) và Lớp kỹ năng nghề không bắt buộc.
+- Mục **Bài đã nộp** (lưu trên thiết bị, `state.history` trong `ps.mod.oden`): xem lại trong trang, tải PDF/JSON.
+- Nút **Tải bản PDF về máy** sau khi nhận biên nhận; PDF tạo ngay trên máy bằng `oden/pdf.js`.
+- Payload gửi đi **không đổi cấu trúc** (`kind: proskills-oden-reflection`, `v: 1`, cùng các trường). Thứ duy nhất khác là `topic` có thể là chuỗi rỗng.
+
+## Cần ChatGPT xác nhận phía Teacher Hub trước khi phát hành PS1.4.12
+
+1. **Chấp nhận `topic: ""`.** Nếu máy chủ đang bắt buộc chủ đề, bài không ghi chủ đề sẽ bị trả 422 và học viên thấy lời báo lỗi. Teacher Hub nên hiện “Không ghi chủ đề”.
+2. **Chống nộp hộ phải làm ở máy chủ.** Khóa ô trên ứng dụng chỉ giảm nhầm lẫn; học viên vẫn đổi được hồ sơ trong Cài đặt. Đề xuất: đối chiếu MSHV + họ tên với danh sách tham dự của buổi, gắn nhãn “Không khớp danh sách” cho giáo viên.
+3. **Mã nhận bài** học viên thấy là 8 ký tự đầu của `id` trong biên nhận. Teacher Hub nên hiện và tìm được theo mã này.
+4. Đề xuất cho bản sau (chưa làm, cần API mới): `GET` trạng thái bài theo `requestId` hoặc MSHV để mục Bài đã nộp hiện thêm “Đã chấm” và xem được trên thiết bị khác.
+
+---
+
 # Bàn giao Proskills Hub PS1.4.11 và module bài thu hoạch ODEN
 
 Cập nhật ngày **30/11/2026**, giờ Việt Nam. Tài liệu này ghi các thay đổi thực hiện trong phiên làm việc cùng thầy Đăng Khoa và trạng thái bàn giao thực tế.

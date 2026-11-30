@@ -1,5 +1,12 @@
 # CHANGELOG · Proskills
 
+## PS1.4.12 · 30/11/2026
+- **Bài thu hoạch ODEN · thông tin khóa theo hồ sơ:** Họ và tên, Mã số học viên, Lớp tiếng Nhật lấy từ hồ sơ, không sửa trong bài (ô xám có ổ khóa). Muốn sửa: liên kết **Cài đặt › Thông tin của bạn** (trang chủ mở bằng `index.html?set=info`). Hồ sơ thiếu mã học viên thì báo ngay khi bấm gửi.
+- **Không bắt buộc:** Tên chủ đề (đổi nhãn thành “Tên chủ đề (hoặc số buổi học)”) và Lớp kỹ năng nghề. Bỏ trống vẫn nộp được; chủ đề trống gửi `topic: ""`.
+- **Mục Bài đã nộp** dưới khu nộp bài: ngày học, chủ đề, giờ nộp, trạng thái “Teacher Hub đã nhận” hoặc “Chưa có xác nhận”, mã nhận bài (8 ký tự đầu của `id`). Chạm một bài để xem lại toàn bộ ngay trong trang, tải PDF hoặc JSON. Danh sách lưu trên thiết bị (giữ đủ nội dung 30 bài gần nhất, có trong tệp sao lưu). Bài nộp ở bản cũ được chuyển vào danh sách; ngày đã nộp nhưng máy không còn nội dung vẫn hiện “Đã nộp”.
+- **Tải bản PDF:** sau khi Teacher Hub nhận bài, trang khuyên tải PDF và có nút **Tải bản PDF về máy**. PDF khổ A4 gồm thông tin học viên, ngày học, chủ đề, giờ nộp, mã nhận bài, thời gian làm bài, ngày tải về, ba câu hỏi và bài viết (kèm số từ). Tên tệp `ODEN_<năm-tháng-ngày học>_<Ho_Ten_khong_dau>.pdf`. Tạo ngay trên máy (`oden/pdf.js`), không cần mạng hay thư viện ngoài.
+- Tệp mới: `oden/pdf.js`. Không có tệp cần xóa trên GitHub. API ODEN, `kind`, `v`, cách gửi lại và nút Gửi hồ sơ cho thầy cô giữ nguyên.
+
 ## PS1.4.11 · 30/11/2026
 - Đổi thành bài thu hoạch ODEN; số từ nhỏ màu xám, kiểm tra điều kiện khi gửi.
 - Mỗi MSHV chỉ nộp một bài mỗi ngày ODEN; gửi lại sau lỗi mạng dùng cùng yêu cầu. Nút viết tiếp chuyển sang buổi khác.
