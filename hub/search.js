@@ -32,9 +32,9 @@
     { id: 'unlock', g: 'feat', t: 'Mở khóa khóa học', s: 'Nhập câu trả lời thầy cô đọc trên lớp', ic: 'lock', go: { tab: 'course' }, kw: 'mat khau, mo khoa, cong, password, ma khoa, nhap mat khau' },
     /* --- Thẻ Lịch học --- */
     { id: 'lich', g: 'feat', t: 'Lịch học', s: 'Lịch Giáo vụ phát hành, lọc theo lớp của bạn', ic: 'calendar', go: { tab: 'lich' }, kw: 'thoi khoa bieu, tkb, lich, lich lop, buoi hoc, lich tuan nay, schedule, hoc gi, mai hoc gi' },
-    { id: 'mine', g: 'feat', t: 'Lịch lớp của tôi', s: 'Các buổi học của lớp trong hồ sơ', ic: 'calendar', go: { sched: '', mode: 'mine' }, kw: 'lop cua toi, lich cua toi, lich lop minh, lop minh, lich cua em' },
+    { id: 'mine', g: 'feat', t: 'Lịch lớp của tôi', s: 'Kỹ năng tuần này và Thể chất cả tháng của lớp bạn', ic: 'calendar', go: { sched: '', mode: 'mine' }, kw: 'lop cua toi, lich cua toi, lich lop minh, lop minh, lich cua em, the chat, gdtc, lich gdtc thang, lich the duc' },
     { id: 'tracuu', g: 'feat', t: 'Tra cứu lịch học', s: 'Tìm theo lớp, giáo viên, chuyên đề, thứ, phòng', ic: 'calendar', go: { sched: '', mode: 'search' }, kw: 'tim lich, tra lich, tim lop, lich lop khac, lich giao vien, lich day' },
-    { id: 'week', g: 'feat', t: 'Lịch tuần', s: 'Lịch cả tuần của mọi lớp', ic: 'calendar', go: { sched: '', mode: 'week' }, kw: 'lich ca tuan, tuan nay, luoi tuan, toan bo lich, tat ca lop' },
+    { id: 'week', g: 'feat', t: 'Lịch tuần', s: 'Lịch cả tuần của mọi lớp, lọc Kỹ năng hoặc Thể chất', ic: 'calendar', go: { sched: '', mode: 'week' }, kw: 'lich ca tuan, tuan nay, luoi tuan, toan bo lich, tat ca lop, loc ky nang, loc the chat' },
     { id: 'personal', g: 'feat', t: 'Giờ tự học và nhắc lịch cá nhân', s: 'Đặt giờ tự học, lời nhắc riêng', ic: 'bell', go: { act: 'personal' }, kw: 'nhac nho, bao thuc, tu hoc, nhac lich, reminder, gio hoc rieng, lich ca nhan, hen gio' },
     /* --- Sổ tay › Cài đặt --- */
     { id: 'settings', g: 'set', t: 'Sổ tay · Cài đặt', s: 'Hồ sơ, thầy cô, âm thanh, cỡ chữ, sao lưu', ic: 'user', go: { act: 'settings' }, kw: 'so tay, cai dat, settings, tuy chinh, thiet lap, ca nhan' },

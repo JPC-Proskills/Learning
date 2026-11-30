@@ -41,6 +41,9 @@ async function main() {
       sessionStorage.setItem('ps.tab', 'lich'); // mở tab Lịch học như khi học viên chạm tab
     });
     await page.route('**/lich-hoc/api/schedule', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(api) }));
+    // PS1.4.14: Lớp của tôi tải thêm GDTC theo tháng; ở đây tháng nào cũng chưa phát hành (xem gdtc-month.ui.cjs).
+    await page.route('**/lich-hoc/api/physical-month?*', route => route.fulfill({ contentType: 'application/json',
+      body: JSON.stringify({ month: new URL(route.request().url()).searchParams.get('month'), published: false, feeds: [], demo: false }) }));
     try { await fn(page); results.push('ok   ' + name); }
     catch (err) { results.push('FAIL ' + name + '\n     ' + err.message.split('\n')[0]); process.exitCode = 1; }
     finally { await context.close(); }
@@ -73,11 +76,12 @@ async function main() {
     await page.selectOption('#ps-schedule-week', NEXT);
     assert.equal(await heading(page), '07/12 – 13/12/2026');
     assert.match(await subtitle(page), /^Tuần kế tiếp · /);
-    assert.deepEqual(await lessons(page), ['Bóng chuyền']);
-    assert.deepEqual(await tags(page), ['Thể chất']);
+    assert.deepEqual(await lessons(page), []); // Lớp của tôi chỉ lấy Kỹ năng theo tuần; GDTC theo tháng (chưa phát hành)
+    assert.ok((await text(page, '.psc-empty')).includes('Lịch GDTC tháng này chưa được phát hành.'));
     await shot(page, '2-tuan-ke-tiep.png');
     await mode(page, 'Lịch tuần');
     assert.deepEqual(await lessons(page), ['Bóng chuyền', 'Chạy bền']);
+    assert.equal(await page.locator('#ps-schedule-group').count(), 0); // bỏ Nhóm lịch theo
     await mode(page, 'Tra cứu');
     await page.fill('#ps-schedule-search input[name="q"]', '697');
     assert.deepEqual(await lessons(page), ['Chạy bền']);
@@ -93,12 +97,13 @@ async function main() {
   await scenario('Tải lại khi đang xem tuần kế tiếp: giữ tuần kế tiếp; tuần đó bị gỡ thì về tuần hiện tại', async page => {
     api = { feeds: feeds(), demo: false };
     await open(page);
+    await mode(page, 'Lịch tuần');
     await page.selectOption('#ps-schedule-week', NEXT);
     api = { feeds: feeds(undefined, '2026-11-30T02:30:00.000Z'), demo: false }; // Giáo vụ phát hành lại cả hai tuần
     await reload(page);
     assert.match(await subtitle(page), /^Tuần kế tiếp · Cập nhật lúc 09:30/);
     assert.equal(await page.locator('#ps-schedule-week').inputValue(), NEXT);
-    assert.deepEqual(await lessons(page), ['Bóng chuyền']);
+    assert.deepEqual(await lessons(page), ['Bóng chuyền', 'Chạy bền']);
     api = { feeds: feeds({ [CURRENT]: ['kn'] }), demo: false };
     await reload(page);
     assert.equal(await heading(page), '30/11 – 06/12/2026');
@@ -118,9 +123,16 @@ async function main() {
     api = { feeds: feeds({ [CURRENT]: ['kn', 'tc'] }), demo: false };
     await open(page);
     assert.equal(await page.locator('#ps-schedule-week').count(), 0);
-    assert.deepEqual(await lessons(page), ['Thực hành 5S', 'Bóng chuyền', 'Cách báo cáo trong công việc']);
-    assert.deepEqual(await tags(page), ['Kỹ năng', 'Thể chất']);
+    assert.deepEqual(await lessons(page), ['Thực hành 5S', 'Cách báo cáo trong công việc']); // Thể chất nằm ở khối tháng
+    assert.deepEqual(await tags(page), ['Kỹ năng']);
     await mode(page, 'Lịch tuần');
+    assert.equal((await lessons(page)).length, 5);
+    await page.locator('[data-ps-sched-kind="kn"]').click();
+    assert.deepEqual(await tags(page), ['Kỹ năng']);
+    assert.equal((await lessons(page)).length, 3);
+    await page.locator('[data-ps-sched-kind="tc"]').click();
+    assert.deepEqual(await lessons(page), ['Bóng chuyền', 'Chạy bền']);
+    await page.locator('[data-ps-sched-kind="all"]').click();
     assert.equal((await lessons(page)).length, 5);
     await shot(page, '3-hai-mon-cung-tuan.png');
   });
@@ -137,7 +149,7 @@ async function main() {
     api = { feeds: [], demo: false };
     await open(page);
     assert.equal(await heading(page), 'Lịch đã phát hành');
-    assert.deepEqual(await text(page, '.psc-empty'), ['Chưa có lịch học được phát hành.']);
+    assert.equal((await text(page, '.psc-empty'))[0], 'Chưa có lịch học được phát hành.');
   });
 
   await browser.close();

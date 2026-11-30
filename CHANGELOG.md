@@ -1,5 +1,13 @@
 # CHANGELOG · Proskills
 
+## PS1.4.14 · 30/11/2026
+- **Lịch học · Lớp của tôi gọn hơn:** hai khối **Kỹ năng · tuần đang chọn** (gồm ODEN · THT) và **Thể chất · cả tháng**. Một lớp thường chỉ có 1–2 buổi GDTC mỗi tháng nên GDTC xem theo tháng; nút ‹ › đổi tháng, mặc định tháng hiện tại (giờ Việt Nam).
+- Khối Thể chất đọc API mới của Teacher Hub `GET /lich-hoc/api/physical-month?month=YYYY-MM` (`credentials: "omit"`), lấy mọi tuần API trả về (kể cả tuần bắt đầu ở tháng trước như 30/11 cho tháng 12 và tuần ngoài hai tuần đang mở). Lọc theo lớp trong hồ sơ, gồm lớp liên kết. Thông báo: “Lịch GDTC tháng này chưa được phát hành.”, “Lớp của bạn không có lịch GDTC trong tháng này.”, đang tải, lỗi kèm nút Thử lại. Bản đã tải lưu trên máy (3 tháng gần nhất) để xem khi mất mạng.
+- **Tra cứu** tìm trong lịch tuần đang chọn (Kỹ năng, ODEN, Thể chất) và lịch GDTC cả tháng đang chọn; dòng nhỏ dưới ô tìm ghi phạm vi tìm. Ở chế độ lưới, buổi ngoài tuần hiện bên dưới dạng danh sách.
+- **Lịch tuần:** bỏ hộp **Nhóm lịch theo**, thay bằng 3 nút lọc nhanh **Tất cả lịch · Kỹ năng · Thể chất** (ODEN · THT tính vào Kỹ năng).
+- Ô Tìm kiếm ở trang chủ: thêm từ khóa “GDTC”, “thể chất”, “lọc kỹ năng”; buổi GDTC tháng hiện tại cũng tìm được.
+- API lịch tuần `/lich-hoc/api/schedule`, `SCHEDULE_ORIGIN`, nút và hợp đồng **Gửi hồ sơ cho thầy cô** giữ nguyên. Kiểm thử mới: `lich-hoc/tests/gdtc-month.ui.cjs`, `lich-hoc/tests/gdtc-month-fixture.cjs`; cập nhật `two-weeks.ui.cjs`. Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.13 · 30/11/2026
 - **Lịch học · xem hai tuần:** học viên xem được cả tuần hiện tại và tuần kế tiếp khi cả hai đã phát hành, vào bất kỳ ngày nào (giờ Việt Nam). Trước đây, khi tuần kế tiếp có lịch thì tuần hiện tại bị ẩn (trừ thứ Sáu, thứ Bảy). Lỗi gặp ngày 30/11/2026: Kỹ năng phát hành tuần 30/11–06/12, GDTC phát hành tuần 07–13/12, học viên chỉ thấy tuần 07/12.
 - Mặc định mở tuần hiện tại. Ô **Chọn tuần** có “Tuần hiện tại · ngày” và “Tuần kế tiếp · ngày”; dòng trên tiêu đề ghi tuần đang xem. Chỉ một tuần đã phát hành thì mở tuần đó; chưa có tuần nào thì giữ thông báo cũ.

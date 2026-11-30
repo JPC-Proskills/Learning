@@ -1,3 +1,10 @@
+# Cập nhật PS1.4.14 · Lịch GDTC theo tháng (30/11/2026)
+
+- **Học viên (Claude):** Lớp của tôi = Kỹ năng tuần đang chọn (gồm ODEN · THT) + Thể chất cả tháng có nút chọn tháng; Tra cứu tìm trong tuần đang chọn + GDTC tháng đang chọn; Lịch tuần bỏ “Nhóm lịch theo”, thay bằng 3 nút lọc Tất cả lịch / Kỹ năng / Thể chất. Chi tiết trong CHANGELOG và LICH-HOC.md.
+- **Hợp đồng đang dùng (ChatGPT giữ nguyên):** `GET https://proskills.esuhai-group-7126.chatgpt.site/lich-hoc/api/physical-month?month=YYYY-MM`, gọi với `credentials: "omit"`, CORS `*`. App coi phản hồi hợp lệ khi `month` trùng tháng hỏi, `published` là boolean, `feeds` là mảng feed `proskills-student-schedule-v1` mỗi feed đúng một tuần. Mọi mục trong `feeds` được coi là GDTC; app bỏ mục có ngày ngoài tháng. Đã kiểm với dữ liệu thật tháng 12/2026 (Teacher Hub TH32): đọc đúng tuần 30/11 và lớp liên kết (`TL11 - E695`).
+- Lưu ý vận hành: ngày 30/11/2026 tháng 11 trả `published: false`, nên học viên mở app hôm nay thấy “Lịch GDTC tháng này chưa được phát hành.” và bấm › để xem tháng 12. Từ 01/12 app tự mở tháng 12.
+- API lịch tuần, đường dẫn, hồ sơ, `sig` và nút Gửi hồ sơ cho thầy cô không đổi; Teacher Hub không cần sửa.
+
 # Bàn giao Proskills Hub PS1.4.12 · Bài thu hoạch ODEN (30/11/2026)
 
 Cập nhật ngày **30/11/2026**, giờ Việt Nam. Phần này ghi việc Claude đã làm phía học viên và các việc **ChatGPT cần xác nhận hoặc làm tiếp ở Teacher Hub**. Phần PS1.4.11 bên dưới vẫn đúng cho những gì không nhắc lại ở đây.

@@ -1,5 +1,5 @@
 /* =========================================================
-   PROSKILLS · LỊCH HỌC TRONG HUB (student.css) · PS1.4.9
+   PROSKILLS · LỊCH HỌC TRONG HUB (student.css) · PS1.4.9 · PS1.4.14 (khối tháng GDTC, lọc môn)
    Cùng tông trang chủ: nền kem, thẻ trắng viền kem, chữ xám than, tiêu đề Nunito 700–800, nhấn xanh lá như thẻ
    nhắc lịch cá nhân (.lc). PS1.4.9: thẻ nền nhạt theo môn (bỏ viền màu trái), chữ semibold. Màu theo loại lịch: Kỹ năng xanh lá · Thể chất cam · ODEN/THT xanh dương.
    Ưu tiên điện thoại 390px. Chỉ là giao diện: dữ liệu và API lịch không đổi.
@@ -123,6 +123,30 @@
 .psc-personal[open] > summary { margin-bottom: 12px; }
 .psc-greetings ul { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 .psc-topic { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- PS1.4.14 · Lớp của tôi: khối Kỹ năng (tuần) và Thể chất (tháng) ---- */
+.psc-block { margin: 6px 0 20px; }
+.psc-block + .psc-block { padding-top: 16px; border-top: 1.5px dashed var(--line); }
+.psc-block__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 2px 10px; }
+.psc-block__head h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font: 800 18px/1.3 var(--h); letter-spacing: -.01em; }
+.psc-block__head h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--k); flex: none; }
+.psc-monthnav { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 14px; background: #F1EFE8; }
+.psc-monthnav span { min-width: 70px; text-align: center; font: 700 14.5px/1 var(--h); color: var(--ink); font-variant-numeric: tabular-nums; }
+.psc-monthnav button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 11px; background: transparent; color: var(--ink-2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.psc-monthnav button:active { background: #fff; }
+.psc-monthnav button:focus-visible { outline: 3px solid var(--c-t2); outline-offset: 1px; }
+.psc-sub { margin: 14px 2px 6px; color: var(--muted); font: 600 13px/1.3 var(--f); }
+.psc-scope { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
+/* ---- Lịch tuần: lọc nhanh Tất cả / Kỹ năng / Thể chất ---- */
+.psc-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.psc-filter button {
+  min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-2);
+  font: 600 14px/1.2 var(--f); cursor: pointer; -webkit-tap-highlight-color: transparent; display: inline-flex; align-items: center; gap: 7px;
+}
+.psc-filter button.k-kn::before, .psc-filter button.k-tc::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--k); }
+.psc-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.psc-filter button:focus-visible { outline: 3px solid var(--c-t2); outline-offset: 1px; }
 
 /* ---- Lịch tuần: danh sách / lưới ---- */
 .psc-viewbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 4px 0 12px; }
