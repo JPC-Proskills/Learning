@@ -1,3 +1,143 @@
+# Bàn giao Proskills Hub PS1.4.11 và module bài thu hoạch ODEN
+
+Cập nhật ngày **30/11/2026**, giờ Việt Nam. Tài liệu này ghi các thay đổi thực hiện trong phiên làm việc cùng thầy Đăng Khoa và trạng thái bàn giao thực tế.
+
+## 1. Trạng thái và nơi đặt bản này
+
+- **Proskills Hub học viên PS1.4.11:** Claude đã đối chiếu gói với PS1.4.10, kiểm tra lại trên trình duyệt (đếm từ, báo thiếu khi bấm gửi, gửi lại sau lỗi mạng giữ cùng requestId, chặn nộp lại cùng ngày, nút buổi khác, tìm kiếm tên cũ) và **đưa lên nhánh `main` của JPC-Proskills/Learning ngày 30/11/2026**. Bổ sung nhỏ khi phát hành: chặn gửi khi một ô bắt buộc chỉ có khoảng trắng; xếp mục PS1.4.11 xuống dưới tiêu đề CHANGELOG.
+- Thư mục đích trên máy thầy: `G:\My Drive\Work\ChatGPT-Workspace\Khóa Proskills Hub\PS1.4.11`.
+- Gói được tạo trên môi trường cloud; không có quyền truy cập trực tiếp ổ G: của máy thầy. Cần tải ZIP rồi giải nén vào thư mục đích trên.
+- Kho học viên cần cập nhật: **JPC-Proskills/Learning**, nhánh `main`; URL: https://github.com/JPC-Proskills/Learning . Trang đang dùng: https://jpc-proskills.github.io/Learning/ . Không dùng kho PS1.4.2_Lichhoc trong hướng dẫn bàn giao cũ để phát hành bản này.
+- Điểm xuất phát học viên: PS1.4.10, commit `107495ea8bb4e5f49dcd1ef8eada2ca57b67d44f`.
+- Commit thay đổi chức năng học viên PS1.4.11: `937b3fd`. Bản đóng gói bổ sung tài liệu bàn giao này và hướng dẫn tải lên GitHub.
+- **Teacher Hub:** đã phát hành thành công **Sites phiên bản 22**, giữ nguyên địa chỉ https://proskills.esuhai-group-7126.chatgpt.site/teacher/#oden . Phiên bản Sites 22 là số phiên bản Teacher Hub, khác với PS1.4.11 của ứng dụng học viên.
+- Source Teacher Hub đã đẩy vào kho nguồn Sites: commit chức năng `863144004adfb2eaba8b3ef454fc44041aea9746`; commit cuối `3a4e462403f36a7d0c33be8565e110c11d30896b` bổ sung giữ chính xác vị trí highlight khi văn bản có xuống dòng CRLF.
+- Mã Teacher Hub thuộc kho nguồn Sites riêng, **không nằm trong gói PS1.4.11 học viên**. Không đưa mã Worker hoặc cấu hình Sites vào kho Learning.
+
+## 2. Thay đổi phía học viên trong PS1.4.11
+
+1. Đổi tên giao diện từ **Bài cảm nhận** sang **Bài thu hoạch ODEN**, mục mở bài là **Viết bài thu hoạch**. Tìm kiếm vẫn nhận các từ khóa tên cũ “bài cảm nhận”.
+2. Bộ đếm chỉ ghi **N từ**, chữ nhỏ, thường, màu xám; bỏ màu trạng thái, biểu tượng và thông báo đạt/chưa đạt trong khi gõ.
+3. Nút **Gửi bài cho thầy cô** cho phép bấm để kiểm tra điều kiện. Khi thiếu, mới báo chưa có câu nào hoặc hiện có 1/3 câu đạt 150 từ, đồng thời chỉ rõ câu còn dưới 100 từ.
+4. Giữ quy tắc: cả ba câu trả lời tối thiểu 100 từ, ít nhất hai câu bất kỳ đạt 150 từ. Không có giới hạn trên ở 150 từ; giới hạn ký tự kỹ thuật vẫn được giữ.
+5. Mỗi MSHV chỉ nộp **một bài cho mỗi ngày ODEN**. Ghi nhớ ngày đã nộp trên thiết bị; máy chủ kiểm tra độc lập để chặn nộp lại từ thiết bị khác.
+6. Gửi lại sau lỗi mạng dùng nguyên payload và requestId để nhận lại biên nhận, không tạo bài thứ hai.
+7. Sau khi nhận biên nhận, khóa nội dung bài. Nút **Viết bài cho buổi khác** xóa ngày, chủ đề và nội dung các câu để bắt đầu buổi khác; không mở lượt nộp mới cho buổi cũ. Vẫn có nút tải bản sao JSON của bài đã gửi.
+8. Cập nhật `APP_VER`, service worker và tham số cache cần thiết sang **PS1.4.11**. Các luồng lịch học và gửi hồ sơ e-learning dùng kết nối hiện hành.
+
+### Các file học viên thay đổi
+
+| File | Nội dung |
+| --- | --- |
+| `oden/oden.js` | Đếm từ đơn giản; kiểm tra khi gửi; khóa ngày đã nộp; xử lý trùng và bắt đầu buổi khác |
+| `oden/oden.css` | Bộ đếm nhỏ màu xám, bỏ biểu tượng và màu đạt điều kiện |
+| `oden/index.html` | Tên bài thu hoạch, tên nút buổi khác, tham số phiên bản |
+| `config.js` | PS1.4.11, tên mục ODEN, giữ từ khóa tên cũ |
+| `hub/search.js` | Gợi ý tìm kiếm theo tên bài thu hoạch |
+| `hub/hub.js` | Cập nhật ví dụ tên gọi trong chú thích tìm kiếm |
+| `index.html` | Tham số cache bản mới |
+| `sw.js` | Phiên bản cache PS1.4.11 |
+| `CHANGELOG.md` | Ghi thay đổi của bản PS1.4.11 |
+| `BAN-GIAO-PROSKILLS.md` | Bàn giao cập nhật của phiên này; giữ tài liệu cũ dưới phần lịch sử |
+| `HUONG-DAN-DUA-LEN-GITHUB.md` | Hướng dẫn thầy tự đưa bản đầy đủ lên kho Learning |
+
+**Không có file cũ cần xóa riêng trên GitHub trong lần cập nhật này.**
+
+## 3. Thay đổi Teacher Hub đã phát hành trên Sites
+
+### Danh sách, buổi học và thống kê
+
+- Đổi tiêu đề thành **Chấm bài thu hoạch ODEN**; đường dẫn vị trí có dấu `/` giữa các cấp.
+- Bảng trong từng buổi: **STT | Học viên | Lớp | Bài nộp | Phiếu chấm**. Chủ đề giữ trong trang chi tiết. Danh sách tổng có thêm ngày ODEN để phân biệt các buổi.
+- Lọc theo lớp tiếng Nhật, trạng thái và giáo viên; sắp xếp theo nộp sớm nhất, gần nhất hoặc tên học viên.
+- Các ô Đã nộp, Lượt nộp, Đã chấm, Chưa chấm, Chưa nộp tính theo lớp đang chọn. Bấm ô để lọc bảng; Lượt nộp hiển thị từng lượt lưu.
+- Đã nộp đếm học viên theo buổi; Lượt nộp đếm toàn bộ lượt được lưu. Các lượt cũ trước khi áp dụng quy tắc một lần vẫn được giữ.
+- Đã chấm dựa vào bài mới nhất của học viên đã chốt điểm. Chưa chấm gồm bài chưa chốt, kể cả đang lưu nháp. Chưa nộp đối chiếu danh sách được nhập; không suy diễn điểm danh “o” hoặc các ghi chú thành điều kiện loại khỏi danh sách.
+- Khi chưa có danh sách tham dự, chưa thể xác định đầy đủ ai chưa nộp; không diễn giải dấu “—” là không còn học viên thiếu bài.
+- Nút **Chọn buổi học** mở danh sách tìm theo ngày/tên buổi, sắp mới nhất trước, có **số bài đã chấm/số học viên đã nộp**.
+- Nút **Tiến độ chấm** thống kê người tham gia, số bài đã tham gia, đã chốt, nháp gần nhất, đang nhận chấm; bấm số để xem danh sách tương ứng.
+
+### Nhập Excel giáo vụ
+
+- Hỗ trợ tải trực tiếp `.xlsx`, chọn sheet trong file và tìm hàng tiêu đề, không buộc ba cột đầu theo thứ tự cũ.
+- File mẫu đã kiểm tra: `2026.07 DS HV THAM GIA ODEN.xlsx`, hàng tiêu đề dòng 2, ngày trong tiêu đề 09/07/2026, **102 học viên hợp lệ**.
+- Chỉ lấy **Họ và tên, MSHV, Lớp tiếng Nhật, Điểm danh, Ghi chú**. Giữ mã học viên dạng chuỗi.
+- Không lấy Ngày sinh, Địa điểm hoặc Giờ học. Giữ nguyên ý nghĩa các chuỗi điểm danh do giáo vụ nhập; chưa tự quy đổi thành mã có mặt/vắng.
+- Bỏ các dòng trống cuối mẫu; báo thiếu dữ liệu bắt buộc hoặc trùng MSHV trước khi lưu.
+- Có xem trước danh sách và ngày đích. Nếu ngày trong tiêu đề file khác ngày buổi đang mở, hiện lưu ý; danh sách vẫn chỉ lưu vào buổi người dùng đang chọn.
+- Thao tác: **Mở đúng buổi → Nạp/sửa danh sách tham dự → chọn Excel → chọn sheet nếu cần → kiểm tra → Lưu**.
+- Điểm danh và Ghi chú hiển thị trong ô thông tin học viên, giữ cấu trúc bảng năm cột. Có thể chỉnh danh sách qua hộp nhập lại/sửa danh sách.
+- File mẫu chỉ dùng kiểm tra bộ đọc; **chưa nạp 102 học viên của file mẫu vào dữ liệu thật** và không đưa file chứa dữ liệu học viên vào gói phát hành.
+
+### Tự nhận bài và quản lý buổi
+
+- Bài hợp lệ gửi từ Proskills Hub được máy chủ lưu trực tiếp; JSON là đường nhập bổ sung.
+- Máy chủ tự tạo buổi theo ngày nếu ngày đó chưa có. Buổi do người quản lý tạo trước cũng nhận bài vào cùng ngày, không tạo thêm bản buổi trùng.
+- Máy chủ chặn bài thứ hai theo MSHV và ngày, gồm gửi đồng thời và nạp JSON khác nội dung. Nạp đúng nội dung đã có được nhận diện là trùng.
+- Quyền **oden-manage** được cấu hình riêng, không thay đổi nhóm người được điều phối lịch học:
+
+| Người có quyền quản lý buổi ODEN | Email |
+| --- | --- |
+| Đăng Khoa | dangkhoa@proskills.ac.vn |
+| Long Ngân | longngan@proskills.ac.vn |
+| Trúc | trucntt@proskills.ac.vn |
+| Thi | tranthi@proskills.ac.vn |
+
+- Người quản lý tạo buổi thủ công, sửa tên/ghi chú/hạn nộp và chuyển bài sai buổi. Chuyển bài giữ nguyên lịch sử chấm; chặn nếu ngày đích đã có bài của cùng học viên hoặc bài đang được người khác nhận chấm.
+- Hạn nộp dùng giờ Việt Nam; bài sau hạn vẫn được nhận và được gắn nhãn nộp sau hạn.
+- Nhật ký ghi người và thời điểm cập nhật thông tin, danh sách và chuyển bài.
+- Giáo viên có quyền ODEN đọc, chấm, nạp Excel/JSON. Quyền sửa cấu trúc buổi và chuyển bài giới hạn cho bốn tài khoản trên.
+
+### Highlight, nhận xét và nhiều giáo viên
+
+- Chọn chữ trong **câu hỏi hoặc câu trả lời** để mở thanh màu nhanh và ô ghi chú ngay dưới các nút màu.
+- Hai màu: Vàng – Lưu ý; Xanh – Ý hay. Bấm vùng đã tô hoặc danh sách đoạn đánh dấu để xem/sửa ghi chú.
+- Lưu người tạo highlight và người cập nhật ghi chú. Highlight giữ vị trí theo nguyên văn, kể cả dữ liệu có xuống dòng CRLF.
+- Chế độ **Tập trung đọc bài** vẫn có công cụ highlight/ghi chú và thanh lưu phiếu.
+- Giáo viên bấm **Nhận chấm** để chỉnh phiếu; người khác vẫn đọc được. Có **Tạm dừng chấm** để trả quyền nhận chấm.
+- Quyền nhận chấm có thời hạn 45 giây, được gia hạn khi trang hoạt động. Máy chủ chặn lưu khi người khác đang giữ quyền và chặn lưu từ revision cũ.
+- Trang bài kiểm tra thay đổi mỗi **3 giây**, danh sách mỗi **5 giây** khi trang hiện. Đây là cập nhật gần thời gian thực bằng polling, không phải đồng biên soạn từng phím.
+- Chỉ đồng bộ nội dung **đã bấm Lưu ghi chú/Lưu phiếu/Lưu nháp/Chốt điểm**. Không tự ghi đè bản giáo viên đang soạn khi nhận thấy phiếu mới.
+- Mỗi bài có **một phiếu chấm chung**; chưa có nhiều bộ điểm/nhận xét độc lập theo từng giáo viên. Lịch sử ghi người, thời điểm, thao tác và điểm; không phải bản lưu đầy đủ mọi phiên bản nhận xét cũ.
+
+## 4. Kết nối và nguồn mã cần giữ
+
+- `SCHEDULE_ORIGIN`: `https://proskills.esuhai-group-7126.chatgpt.site`.
+- API ODEN: `POST /teacher/api/oden/submit`, `kind: proskills-oden-reflection`, `v: 1`. Không đổi tên loại JSON chỉ vì đổi tên giao diện.
+- Nguồn lịch: `/lich-hoc/api/schedule`. Hồ sơ e-learning dùng luồng `/teacher/api/submit` hiện có, độc lập với bài thu hoạch ODEN.
+- Origin học viên được cho phép: `https://jpc-proskills.github.io`.
+- Các file Teacher Hub sửa trong phiên: `teacher-api.mjs`, `worker/oden-api.js`, `teacher/teacher/oden.js`, `oden.css`, `oden-roster.js` mới, `app.js`, `index.html`, `scripts/check-teacher.mjs`, `docs/oden-json.md`.
+- Migration mới: `drizzle/0004_oden_collaboration.sql` cùng cập nhật journal; thêm settings buổi, quyền nhận chấm tạm thời và nhật ký quản lý. Các migration trước giữ nguyên; Sites đã áp dụng khi phát hành. Không chạy SQL tạo/sửa bảng trong request.
+
+## 5. Kết quả kiểm tra và giới hạn xác minh
+
+**Đã kiểm tra đạt:**
+
+- Build Worker và `node scripts/check-teacher.mjs`: đăng nhập/quyền, bốn người quản lý, lưu/chốt điểm, highlight câu hỏi, ghi chú, dùng chung phiếu, nhận chấm/hết hạn, xung đột revision, chuyển bài và nhật ký.
+- Quy tắc một bài mỗi ngày với các yêu cầu đồng thời; retry cùng request không tạo trùng; giữ đọc các lượt nộp cũ và nhập JSON tương thích.
+- Kiểm tra DOM bằng dữ liệu thử: lọc lớp/thống kê, bấm dashboard, chọn buổi, xem trước Excel thật 102 học viên, chọn chữ/tô màu/lưu ghi chú, tập trung đọc, nhận phiếu đã lưu của giáo viên khác; kiểm tra vị trí highlight qua CRLF.
+- DOM học viên: bộ đếm “N từ”, thông báo 0/1 câu đạt 150 chỉ sau bấm gửi, nộp đủ điều kiện, khóa ngày đã nộp và xóa nội dung khi bắt đầu buổi khác.
+- Cú pháp ES5: `config.js`, `oden/oden.js`, `hub/hub.js`, `hub/search.js`.
+- Test tìm kiếm lớp: bốn bài trong `lich-hoc/tests/class-search.test.cjs` đạt.
+- Trên web Teacher Hub: công cụ Sites xác nhận phát hành bản 22 thành công. Mã bản 21 đã được so khớp với web trước khi phát hành bản sửa CRLF 22; API CORS trả 204 cho origin học viên.
+
+**Các giới hạn cần biết:**
+
+- Chưa gửi bài thật xuyên suốt từ PS1.4.11 trên GitHub Pages, vì bản học viên chưa được thầy đưa lên. Chưa thử bằng hai tài khoản giáo viên thật trên web hoặc thiết bị iPhone/Android thật trong phiên này; các kiểm tra phối hợp giáo viên dùng tài khoản thử trong môi trường kiểm tra.
+- `scripts/check.mjs` của Teacher Hub báo lỗi gộp lớp GDTC ở dòng 218; đã chạy đối chiếu commit gốc `83ae5e6` và nhận đúng lỗi đó. Đây là lỗi có sẵn, chưa sửa trong phạm vi ODEN.
+- `lich-hoc/tests/schedule.test.cjs` của Learning không chạy trọn do thiếu fixture `lich-hoc/server/workbook-nov-2026.json` trong checkout. Không báo là toàn bộ kiểm tra lịch đã đạt.
+- Bản phát hành học viên và kiểm tra gửi/nhận trên hai web thật là việc còn lại sau khi thầy cập nhật GitHub; không coi việc giải nén hoặc tải JSON là bằng chứng đã nhận bài.
+
+## 6. Hướng dẫn tiếp tục
+
+Đọc `HUONG-DAN-DUA-LEN-GITHUB.md` trong cùng thư mục. Không cần kết nối GitHub cho Codex để dùng gói này; thầy tự đưa lên theo yêu cầu cuối phiên. Không đưa thư mục `.git`, file Excel học viên, file bí mật hoặc source Teacher Hub lên kho Learning.
+
+---
+
+## Phụ lục: bàn giao cũ ngày 27/11/2026 — chỉ dùng đối chiếu lịch sử
+
+**Phần dưới giữ nguyên tài liệu cũ. Số phiên bản, kho/URL và phân công cũ không thay thế trạng thái PS1.4.11 ghi ở trên.**
+
 # Bàn giao Proskills Hub PS1.4.2 và PS1.4.3
 
 Cập nhật 27/11/2026. Mã đang chạy của Hub học viên là **PS1.4.3**, commit `dc426e2`. Kho GitHub và địa chỉ công khai vẫn mang tên PS1.4.2 để giữ các liên kết đã gửi. Thư mục chứa tệp này là bản làm việc mới nhất. Bản PS1.4.2 đối chiếu nằm ở `G:\My Drive\Work\ChatGPT-Workspace\Khóa Proskills Hub\PS1.4.2`.

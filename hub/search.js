@@ -1,6 +1,6 @@
 /* =========================================================
    PROSKILLS · TÌM KIẾM Ở TRANG CHỦ (hub/search.js, PS1.4.10)
-   Nút kính lúp ở thanh trên (cạnh chuỗi ngày) → tấm Tìm kiếm. Liên kết thẳng: index.html?q=bài cảm nhận
+   Nút kính lúp ở thanh trên (cạnh chuỗi ngày) → tấm Tìm kiếm. Liên kết thẳng: index.html?q=bài thu hoạch
    Tìm được: tính năng ở 3 thẻ trang chủ, mục trong Cài đặt, khóa học, hướng dẫn, thầy cô (email + lịch dạy tuần này),
    thẻ thói quen Shin, lớp và buổi học trong lịch đã phát hành.
    Khớp "mềm": không dấu, không phân biệt hoa thường, số 01 = 1, viết tắt (NGK), từ đồng nghĩa (kw), gõ sai 1–2 chữ, thiếu bớt từ.
@@ -49,7 +49,7 @@
     { id: 's-reset', g: 'set', t: 'Xóa toàn bộ dữ liệu', s: 'Xóa thông tin và bài làm trên máy này', ic: 'trash', go: { set: 'reset' }, kw: 'xoa du lieu, lam lai tu dau, reset, xoa het, dang xuat' }
   ];
   /* Gợi ý khi ô trống (tối đa 3, cùng lịch lớp của học viên nếu có). Thêm/đổi ở đây. */
-  var SUGGEST = ['Viết bài cảm nhận', 'Gửi hồ sơ cho thầy cô', 'Lịch học hôm nay'];
+  var SUGGEST = ['Viết bài thu hoạch', 'Gửi hồ sơ cho thầy cô', 'Lịch học hôm nay'];
   var STOP = ' cua cho va voi la o toi minh em ban nao gi the sao dau muon can xem mo tim kiem trong ve di ra hay giup ';
   var RECENT_KEY = 'ps.srch', RECENT_MAX = 6;
 

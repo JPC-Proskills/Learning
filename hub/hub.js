@@ -643,7 +643,7 @@
   }
   /* ?lich=1 mở tấm Lịch học; ?lich=nhac mở phần giờ tự học (link từ các khóa) */
   if (QS.lich && QS.lich !== 'trang' && !PS.needProfile() && W.PSLich) { try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { W.PSLich.open(QS.lich === 'nhac' ? 'nhac' : '', W.PSHubRender); }, 300); }
-  /* PS1.4.10 · ?q=… mở ô Tìm kiếm với sẵn câu tìm (thầy cô gửi link hoặc mã QR, ví dụ ?q=bài cảm nhận) */
+  /* PS1.4.10 · ?q=… mở ô Tìm kiếm với sẵn câu tìm (thầy cô gửi link hoặc mã QR, ví dụ ?q=bài thu hoạch) */
   if (QS.q !== undefined && !PS.needProfile() && W.PSSearch) { var q0 = String(QS.q).replace(/\+/g, ' '); try { history.replaceState(null, '', location.pathname); } catch (e) {} setTimeout(function () { W.PSSearch.open(q0); }, 250); }
   /* Đến từ module chưa đủ điều kiện (?m=id): hỏi thông tin trước, rồi mở cổng */
   if (WANT && !PS.needProfile()) { var w0 = WANT; WANT = ''; setTimeout(function () { openMod(w0); }, 350); }

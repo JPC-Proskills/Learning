@@ -93,28 +93,20 @@
   function render() {
     var data = readFields();
     var counts = [count(data.answer1), count(data.answer2), count(data.answer3)];
-    var complete = names.every(function (name) {
-      return name === 'clsKtn' || data[name].trim();
-    }) && /^\d{4}-\d{2}-\d{2}$/.test(data.odenDate) && form.checkValidity();
-    var shortCount = counts.filter(function (words) { return words < 100; }).length;
-    var longCount = counts.filter(function (words) { return words >= 150; }).length;
     counts.forEach(function (words, i) {
-      var node = D.getElementById('oden-count' + (i + 1));
-      var label = words < 100 ? ' · Còn ' + (100 - words) + ' từ để đạt 100' :
-        words < 150 ? ' · Đạt 100 từ' : ' · Đạt 150 từ';
-      node.textContent = words + ' từ' + label;
-      node.setAttribute('data-ready', String(words >= 100));
+      D.getElementById('oden-count' + (i + 1)).textContent = words + ' từ';
     });
+    var dayKey = data.sid.trim().toLowerCase() + '/' + data.odenDate;
+    var already = !!(state.submittedDays && state.submittedDays[dayKey]);
     var locked = !!(state.pending || state.receipt);
     fields.disabled = locked || stale;
     submit.hidden = !!state.receipt;
-    submit.disabled = sending || stale || (!state.pending && (!complete || shortCount > 0 || longCount < 2));
+    submit.disabled = sending || stale || (!state.pending && already);
     submit.textContent = sending ? 'Đang gửi…' : state.pending ? 'Thử gửi lại' : 'Gửi bài cho thầy cô';
     newButton.hidden = !state.receipt || stale;
     downloadButton.hidden = !state.receipt || stale;
-    eligibility.textContent = locked || stale ? '' : !complete ? 'Điền đủ thông tin và nội dung của cả ba câu.' :
-      shortCount ? 'Còn ' + shortCount + ' câu trả lời dưới 100 từ.' :
-      longCount < 2 ? 'Cần thêm ' + (2 - longCount) + ' câu trả lời đạt 150 từ.' : 'Bài viết đủ điều kiện để nộp.';
+    if (already && !state.receipt) eligibility.textContent = 'Bạn đã nộp bài cho ngày này. Mỗi buổi chỉ được nộp một lần.';
+
   }
 
   function uuid() {
@@ -146,7 +138,7 @@
   }
 
   function showReceipt() {
-    message('Đã nộp lần ' + state.receipt.attempt + '. Teacher Hub đã nhận bài.', 'success', true);
+    message('Teacher Hub đã nhận bài ngày ' + state.receipt.day.split('-').reverse().join('/') + '. Mỗi buổi chỉ được nộp một lần.', 'success', true);
   }
 
   function matchesStorage() {
@@ -170,6 +162,23 @@
       return;
     }
     if (!state.pending) {
+      if (!form.reportValidity()) return;
+      var data = readFields();
+      var blank = names.filter(function (name) { return name !== 'clsKtn' && !data[name].trim(); })[0];
+      if (blank) {
+        eligibility.textContent = 'Điền đủ thông tin và nội dung của cả ba câu.';
+        form.elements[blank].focus();
+        return;
+      }
+      var counts = [count(data.answer1), count(data.answer2), count(data.answer3)];
+      var longCount = counts.filter(function (n) { return n >= 150; }).length;
+      var shortQuestions = counts.map(function (n, i) { return n < 100 ? i + 1 : 0; }).filter(Boolean);
+      if (longCount < 2 || shortQuestions.length) {
+        eligibility.textContent = (longCount < 2 ? (longCount ? 'Hiện có 1/3 câu đạt 150 từ.' : 'Chưa có câu nào đạt 150 từ.') + ' Cần ít nhất 2 câu đạt 150 từ. ' : '') +
+          (shortQuestions.length ? 'Câu ' + shortQuestions.join(', ') + ' cần đạt tối thiểu 100 từ.' : '');
+        eligibility.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
       try { state.pending = makePayload(); }
       catch (error) {
         message('Trình duyệt chưa tạo được mã nộp. Hãy mở trang bằng trình duyệt mới hơn.', 'error', true);
@@ -195,6 +204,8 @@
       if ((request.status === 200 || request.status === 201) && reply && typeof reply.id === 'string' &&
           reply.day === payload.odenDate && typeof reply.attempt === 'number' && reply.attempt >= 1 && Math.floor(reply.attempt) === reply.attempt) {
         state.receipt = reply;
+        if (!state.submittedDays) state.submittedDays = {};
+        state.submittedDays[payload.student.sid.trim().toLowerCase() + '/' + payload.odenDate] = true;
         state.submitted = payload;
         delete state.pending;
         sending = false;
@@ -202,6 +213,10 @@
         render();
         showReceipt();
       } else if (request.status === 422 || request.status === 409 || request.status === 413) {
+        if (request.status === 409 && reply && /đã nộp bài cho buổi/.test(reply.message || '')) {
+          if (!state.submittedDays) state.submittedDays = {};
+          state.submittedDays[payload.student.sid.trim().toLowerCase() + '/' + payload.odenDate] = true;
+        }
         delete state.pending;
         lastTick = now();
         sending = false;
@@ -223,13 +238,18 @@
 
   newButton.addEventListener('click', function () {
     if (!matchesStorage()) { stopStale(); return; }
+    if (!state.submittedDays) state.submittedDays = {};
+    state.submittedDays[state.submitted.student.sid.trim().toLowerCase() + '/' + state.receipt.day] = true;
     delete state.receipt;
     delete state.submitted;
+    ['odenDate','topic','question1','answer1','question2','answer2','question3','answer3'].forEach(function (key) { form.elements[key].value = ''; });
+    fields.disabled = false;
+    eligibility.textContent = '';
     total = active = 0;
     lastTick = lastAction = now();
     save();
     render();
-    message('Bạn có thể sửa bài trước khi nộp lượt mới.');
+    message('Viết bài cho một buổi học khác. Buổi đã nộp không thể nộp lại.');
     form.elements.odenDate.focus();
   });
 
@@ -248,12 +268,14 @@
   });
   ['click', 'keydown', 'touchstart', 'scroll'].forEach(function (event) { W.addEventListener(event, activity); });
   form.addEventListener('input', function () {
+    eligibility.textContent = '';
     touched = true;
     activity();
     save();
     render();
   });
   form.addEventListener('change', function () {
+    eligibility.textContent = '';
     touched = true;
     activity();
     save();

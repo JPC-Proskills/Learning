@@ -8,7 +8,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Proskills',
-  APP_VER: 'PS1.4.10',
+  APP_VER: 'PS1.4.11',
   SCHEDULE_ORIGIN: 'https://proskills.esuhai-group-7126.chatgpt.site', // Địa chỉ Teacher Hub cho lịch và hồ sơ.
   ORG: 'Khoa Kỹ năng · JPC · Proskills',
 
@@ -45,7 +45,7 @@ var PS_CONFIG = {
               trang chủ vẽ thẻ "Rèn luyện hôm nay" riêng ở trên cùng
      open   : 1 = không cần mật khẩu cổng
      ev     : 1 = khóa đã có bộ dịch hồ sơ gửi thầy cô (PS.evidence, PS1.4.0); trang chủ nhắc mở khóa nếu hồ sơ cũ
-     kw     : từ khóa cho ô Tìm kiếm ở trang chủ (PS1.4.10, hub/search.js): cách gọi khác, viết tắt, tên cũ; không cần dấu, cách nhau bằng dấu phẩy */
+     kw     : từ khóa cho ô Tìm kiếm ở trang chủ (PS1.4.11, hub/search.js): cách gọi khác, viết tắt, tên cũ; không cần dấu, cách nhau bằng dấu phẩy */
   MODULES: [
     { id: 'routine', code: 'RÈN LUYỆN', title: 'Shin Routine', sub: 'Rèn luyện thói quen tốt mỗi ngày cùng Shin',
       icon: 'flame', color: '#2265C5', state: 'ready', kind: 'routine', open: 1, gateQ: '', pass: [], total: 0, ver: 'M.Claude.3.4.4', ev: 1,
@@ -83,8 +83,8 @@ var PS_CONFIG = {
     { id: 'nhom', code: 'HƯỚNG DẪN', title: 'Hoạt động nhóm gắn kết', sub: 'Cùng sang Nhật, cùng làm, cùng sống vài năm',
       icon: 'team', color: '#C8507E', state: 'soon', href: '',
       kw: 'ngk, nhom gan ket, hoat dong nhom, lam viec nhom, team, doi nhom, gan ket' },
-    { id: 'oden', code: 'ODEN', title: 'Viết bài cảm nhận', sub: 'Viết và nộp trực tiếp cho thầy cô',
+    { id: 'oden', code: 'ODEN', title: 'Viết bài thu hoạch', sub: 'Viết và nộp trực tiếp cho thầy cô',
       icon: 'send', color: '#347858', state: 'ready', href: 'oden/index.html',
-      kw: 'oden, tht, bai cam nhan, cam nhan, cam tuong, thu hoach, bai thu hoach, viet bai, nop bai cam nhan, reflection, bai viet, nhat ky' }
+      kw: 'bài cảm nhận,oden, tht, bai cam nhan, cam nhan, cam tuong, thu hoach, bai thu hoach, viet bai, nop bai cam nhan, reflection, bai viet, nhat ky' }
   ]
 };

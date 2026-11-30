@@ -1,5 +1,10 @@
 # CHANGELOG · Proskills
 
+## PS1.4.11 · 30/11/2026
+- Đổi thành bài thu hoạch ODEN; số từ nhỏ màu xám, kiểm tra điều kiện khi gửi.
+- Mỗi MSHV chỉ nộp một bài mỗi ngày ODEN; gửi lại sau lỗi mạng dùng cùng yêu cầu. Nút viết tiếp chuyển sang buổi khác.
+- Tìm kiếm giữ từ khóa tên cũ “bài cảm nhận”. Không có file cần xóa trên GitHub.
+
 ## PS1.4.10 · 29/11/2026
 
 - **Chuỗi ngày bấm được**: chạm ô ngọn lửa ở thanh trên để mở bảng **Chuỗi ngày học**. Lịch tháng cho thấy ngày nào có mở app, ngày nào có học. Học càng nhiều phút thì ô càng xanh đậm (phổ xanh dương: dưới 10, 10–19, 20–39, từ 40 phút). Chạm một ngày để xem số phút từng khóa và số lần mở app. Có số ngày học, phút học, ngày mở app trong tháng, kỷ lục chuỗi, và chế độ **Cả năm** (12 tháng nhỏ). Chỉ đọc dữ liệu thời gian sẵn có, không ghi thêm.
