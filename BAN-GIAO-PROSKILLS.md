@@ -1,3 +1,11 @@
+# Cập nhật PS1.4.16 · Dữ liệu Shin cho Chấm Nhật ký rèn luyện (01/12/2026)
+
+- **Học viên (Claude):** chỉ mở rộng `evShin()` trong `routine/proskills.js` (chi tiết CHANGELOG). Hợp đồng **Gửi hồ sơ cho thầy cô** không đổi: `POST /teacher/api/submit`, `kind: proskills-report`, `v: 1`, `sig`.
+- **Teacher Hub TH39 (Claude làm theo yêu cầu của thầy Đăng Khoa, cần ChatGPT rà và phát hành trên Sites):** trang mới **Chấm Nhật ký rèn luyện** (`#routine`), API `routine/list`, `routine/report/:id`, `routine/review/:id`, không có migration. Tài liệu: `docs/routine-journal.md` trong mã Teacher Hub.
+- Thứ tự phát hành an toàn: Teacher Hub TH39 trước hoặc cùng lúc; PS1.4.16 sau. Hai phía đều tương thích ngược (Teacher Hub TH39 đọc được hồ sơ cũ; Teacher Hub cũ đọc được hồ sơ PS1.4.16).
+- Đã kiểm tra: `routine/proskills.js` qua kiểm cú pháp ES5 (eslint, ecmaVersion 5); chạy `evShin()` trong Chromium với dữ liệu demo Shin (14 thẻ, 42 ngày): không lỗi trang, có `shinV: 2`, `cal`, số liệu từng thẻ, `src`/`tm` của ghi chú, không có `mood`. Hồ sơ Shin demo tăng từ khoảng 63 KB lên 78 KB.
+- Chưa kiểm tra: gửi thật một hồ sơ có Shin lên `/teacher/api/submit` và mở ở Teacher Hub TH39 (cần làm sau khi Teacher Hub TH39 lên Sites).
+
 # Cập nhật PS1.4.14 · Lịch GDTC theo tháng (30/11/2026)
 
 - **Học viên (Claude):** Lớp của tôi = Kỹ năng tuần đang chọn (gồm ODEN · THT) + Thể chất cả tháng có nút chọn tháng; Tra cứu tìm trong tuần đang chọn + GDTC tháng đang chọn; Lịch tuần bỏ “Nhóm lịch theo”, thay bằng 3 nút lọc Tất cả lịch / Kỹ năng / Thể chất. Chi tiết trong CHANGELOG và LICH-HOC.md.

@@ -19,6 +19,8 @@
      Khóa gợi ý thẻ: routine/?add=<mã thẻ>&from=<id khóa> → mở thẻ (đang có) hoặc màn đặt công thức; thanh "Quay lại <khóa>".
      extra báo thêm mine {mã: active|pause|keep|master|stored} và lib {mã: tên}.
      PS1.3.47: extra.dn {mã thẻ: số ngày đã ghi nhận (r2Count)} để CD02 hiện “x/14 ngày” cho thẻ thử nhỏ 2 tuần.
+   - PS1.4.16: evShin() gửi thêm số liệu cho trang Chấm Nhật ký rèn luyện (Teacher Hub TH39): lịch Lửa, ngày rèn/bỏ trống
+     từng thẻ, ngày lên bậc, nguồn ghi chú (tự viết / chọn gợi ý / kết hợp), giờ ghi. Xem CHANGELOG.
    - PS1.3.36: Shin là gà lớn dần (../core/shin.js). Tủ đồ của Shin ở Sổ tay › Cài đặt › nhóm Proskills
      (PS.prefs().shinFit; demo chỉ thử tạm). Qua mốc ngày ghi nhận thì hiện màn "Shin đã lớn".
    ========================================================= */
@@ -258,31 +260,82 @@
      bài học, thắng nhỏ mỗi tuần. KHÔNG gửi tâm trạng (S.mood), thầy chốt từ trước. Giãn 60 giây, lưu ngay khi rời trang. */
   var EV_AT = 0;
   function fnc(n) { return typeof W[n] === 'function' ? W[n] : null; }
+  /* PS1.4.16 · nguồn ghi chú cho trang Chấm Nhật ký rèn luyện (Teacher Hub).
+     Ưu tiên dấu Shin tự ghi khi học viên viết (S.review16: typed | suggestion | mixed).
+     Ghi chú cũ chưa có dấu ('unknown'): so từng ý (tách bằng dấu phẩy) với hộp gợi ý của thẻ, kết quả đánh dấu g: 1 (ước đoán). */
+  function lowTxt(s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hintList(id, m) {
+    var out = [], E = null;
+    try { E = fnc('noteHints34') ? W.noteHints34(id, m) : null; } catch (e) { E = null; }
+    ((E && E.o) || []).forEach(function (o) { out.push(lowTxt(o)); });
+    return out;
+  }
+  function guessSrc(id, m, text) {
+    var hints = hintList(id, m), parts = String(text || '').split(/\s*,\s*/).map(lowTxt).filter(Boolean), hit = 0;
+    if (!parts.length || !hints.length) return 'typed';
+    parts.forEach(function (p) { if (hints.indexOf(p) >= 0) hit++; });
+    return hit === parts.length ? 'suggestion' : (hit ? 'mixed' : 'typed');
+  }
+  function hm(ms) { if (!isFinite(ms) || !ms) return ''; var t = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(t.getHours()) + ':' + p(t.getMinutes()); }
   function evShin() {
-    var S = W.S, HM = W.HMAP || {}, items = [], habits = [], LV = W.LV_NAME || [], RS = {}, i;
+    var S = W.S, HM = W.HMAP || {}, items = [], habits = [], LV = W.LV_NAME || [], RS = {}, i, R16 = S.review16 || {}, GR = {};
     (W.REASONS || []).forEach(function (r) { RS[r[0]] = r[1]; });
+    (W.GROUPS || []).forEach(function (g) { GR[g.g] = g.t; });
     var nm = function (id) { try { return (fnc('hname') || fnc('sname'))(id); } catch (e) { return id; } };
+    var C = {}; try { C = W.r2Calc() || {}; } catch (e) { C = {}; }
+    var today = W.dk ? W.dk() : PS.today(), srcN = { typed: 0, suggestion: 0, mixed: 0 };
+    /* PS1.4.16 · lịch rèn luyện theo ngày: R trọn mọi thẻ, r có ghi đúng ngày, f ngày nghỉ (không trừ Lửa), m ngày lỡ (Lửa −1) */
+    var cal = {}, d0;
+    for (d0 in (C.gain || {})) if (C.gain.hasOwnProperty(d0)) cal[d0] = C.rec && C.rec[d0] ? (C.gain[d0] >= 2 ? 'R' : 'r') : (C.free && C.free[d0] ? 'f' : (C.miss && C.miss[d0] ? 'm' : ''));
+    for (d0 in (C.rec || {})) if (C.rec.hasOwnProperty(d0) && !cal[d0]) cal[d0] = 'r';
+    for (d0 in cal) if (cal.hasOwnProperty(d0) && !cal[d0]) delete cal[d0];
     (S.order || []).forEach(function (id) {
       var u = S.habits[id], x = HM[id]; if (!u || !x) return;
-      var marks = {}, why = {}, bf = 0, d, m;
+      var marks = {}, why = {}, bf = 0, d, m, tr = 0, unlog = 0, free = 0, late = 0;
       for (d in S.log) if (S.log.hasOwnProperty(d)) { m = (S.log[d] || {})[id]; if (m) { marks[d] = m; if ((S.bf[d] || {})[id]) { marks[d] = m + '*'; bf++; } } }
       for (d in S.why) if (S.why.hasOwnProperty(d)) { m = (S.why[d] || {})[id]; if (m) why[RS[m] || m] = (why[RS[m] || m] || 0) + 1; }
-      var cnt = 0; try { cnt = fnc('dayCount') ? W.dayCount(id) : 0; } catch (e) {}
+      /* PS1.4.16 · số ngày thẻ đang rèn (theo luật Lửa), số ngày bỏ trống không ghi, ngày nghỉ, ghi muộn (khác ngày thực hiện) */
+      try {
+        if (C.trainingOn && u.since) for (d = u.since > C.begin ? u.since : C.begin; d && d <= today; d = W.addD(d, 1)) {
+          if (C.trainingOn(d).indexOf(id) < 0) continue;
+          tr++; m = (S.log[d] || {})[id];
+          if (!m && d < today) { if (C.free && C.free[d]) free++; else unlog++; }
+          if (m && fnc('r2OnTime') && !W.r2OnTime(d, id)) late++;
+        }
+      } catch (e) {}
+      var cnt = 0, info = { at: {} }, cons = null;
+      try { cnt = fnc('dayCount') ? W.dayCount(id) : 0; } catch (e) {}
+      try { if (fnc('r2Info')) info = W.r2Info(id) || info; } catch (e) {}
+      try { if (fnc('consistency')) cons = W.consistency(id, 28); } catch (e) {}
+      var need = 21; try { need = fnc('needFor') ? W.needFor(id, 3) : (x.cond ? 9 : 21); } catch (e) {}
       habits.push({ id: id, n: nm(id), custom: x.custom ? 1 : 0, myWhy: x.custom ? (x.myWhy || '') : '', dip: x.cond ? 1 : 0,
         st: u.master ? 'Thành nếp' : (S.slots.indexOf(id) < 0 ? 'Đã cất' : (u.status === 'pause' ? 'Tạm dừng' : (u.status === 'keep' ? 'Đang duy trì' : 'Đang rèn'))),
         lv: u.lv || 1, lvName: LV[u.lv || 1] || '', since: u.since || '', lvSince: u.lvSince || '', count: cnt, bf: bf,
-        f: { khi: u.anchor || '', se: u.act || '', tro: u.who || '' }, after: u.after && HM[u.after] ? nm(u.after) : '', marks: marks, why: why });
-      for (d in S.notes) if (S.notes.hasOwnProperty(d) && (S.notes[d] || {})[id]) items.push({ a: id, at: d, q: nm(id), k: 'note', own: S.notes[d][id], mark: ((S.log[d] || {})[id] || '') + ((S.bf[d] || {})[id] ? '*' : '') });
+        f: { khi: u.anchor || '', se: u.act || '', tro: u.who || '' }, after: u.after && HM[u.after] ? nm(u.after) : '', marks: marks, why: why,
+        g: GR[x.g] || '', need: need, lvAt: { 2: info.at[1] || '', 3: info.at[2] || '', 4: info.at[3] || '' }, master: u.master || '',
+        tr: tr, unlog: unlog, free: free, late: late, cons: cons });
+      for (d in S.notes) if (S.notes.hasOwnProperty(d) && (S.notes[d] || {})[id]) {
+        var mk = (S.log[d] || {})[id] || '', rv = (R16[d] || {})[id] || {}, src = rv.source, g = 0;
+        if (src !== 'typed' && src !== 'suggestion' && src !== 'mixed') { src = guessSrc(id, mk, S.notes[d][id]); g = 1; }
+        srcN[src]++;
+        var it = { a: id, at: d, q: nm(id), k: 'note', own: S.notes[d][id], mark: mk + ((S.bf[d] || {})[id] ? '*' : ''), src: src, tm: hm(rv.createdAt) };
+        if (src === 'suggestion') it.sug = 1;
+        if (g) it.g = 1;
+        items.push(it);
+      }
     });
-    Object.keys(S.ci || {}).sort().forEach(function (d) { var c = S.ci[d]; if (c && c.note) items.push({ a: '@memo', at: d, q: (W.PROMPTS || [])[c.p || 0] || 'Memo cuối ngày', k: 'note', own: c.note }); });
+    Object.keys(S.ci || {}).sort().forEach(function (d) { var c = S.ci[d]; if (c && c.note) items.push({ a: '@memo', at: d, q: c.question || (W.PROMPTS || [])[c.p || 0] || 'Memo cuối ngày', k: 'note', own: c.note, src: 'typed', tm: c.t || '' }); });
     var LM = W.LMAP || {};
-    Object.keys(S.les || {}).forEach(function (id) { var l = LM[id], r = S.les[id]; if (!r) return; items.push({ a: '@les', at: r.d || '', q: l ? 'Bài ' + l.n + '. ' + l.t : id, k: 'write', own: r.w || '' }); });
-    Object.keys(S.week || {}).sort().forEach(function (k) { var w = S.week[k]; if (w && w.win) items.push({ a: '@week', at: k, q: 'Thắng nhỏ tuần ' + k + (w.buddy ? ' · bạn cùng tiến: ' + w.buddy : ''), k: 'write', own: w.win }); });
+    Object.keys(S.les || {}).forEach(function (id) { var l = LM[id], r = S.les[id]; if (!r) return; items.push({ a: '@les', at: r.d || '', q: l ? 'Bài ' + l.n + '. ' + l.t : id, k: 'write', own: r.w || '', src: 'typed' }); });
+    Object.keys(S.week || {}).sort().forEach(function (k) { var w = S.week[k]; if (w && w.win) items.push({ a: '@week', at: k, q: 'Thắng nhỏ tuần ' + k + (w.buddy ? ' · bạn cùng tiến: ' + w.buddy : ''), k: 'write', own: w.win, src: 'typed' }); });
     items.sort(function (a, b) { return a.at < b.at ? -1 : (a.at > b.at ? 1 : 0); });
-    var st = { created: S.created || '', fire: 0, ci: Object.keys(S.ci || {}).length, opens: Object.keys(S.opens || {}).length, stamps: 0, recDays: 0, mastered: 0 };
-    try { st.fire = W.streak(); st.stamps = W.totalStamps(); var C = W.r2Calc() || {}; st.recDays = Object.keys(C.rec || {}).length; } catch (e) {}
+    var st = { created: S.created || '', fire: 0, ci: Object.keys(S.ci || {}).length, opens: Object.keys(S.opens || {}).length, stamps: 0, recDays: 0, mastered: 0,
+      today: today, begin: C.begin || '', free: Object.keys(C.free || {}).length, miss: Object.keys(C.miss || {}).length, ciTime: S.ciTime || '',
+      lessons: Object.keys(S.les || {}).length, lessonsTotal: (W.LESSONS || []).length, src: srcN, cons: null, link: S.lk && S.lk.on ? S.lk.on : '' };
+    try { st.fire = W.streak(); st.stamps = W.totalStamps(); st.recDays = Object.keys(C.rec || {}).length; } catch (e) {}
+    try { if (fnc('avgConsistency')) st.cons = W.avgConsistency(); } catch (e) {}
     for (i = 0; i < habits.length; i++) if (habits[i].st === 'Thành nếp') st.mastered++;
-    return { v: 1, kind: 'routine', ver: W.APP_VER || '', units: [['@', 'Shin Routine']], acts: [], items: items, habits: habits, stats: st,
+    return { v: 1, shinV: 2, kind: 'routine', ver: W.APP_VER || '', units: [['@', 'Shin Routine']], acts: [], items: items, habits: habits, stats: st, cal: cal,
       legend: { y: 'Làm rồi', p: 'Một phần', n: 'Chưa làm', x: 'Không gặp dịp', '*': 'ghi bù' },
       facts: [['fire', 'Lửa', st.fire], ['recDays', 'Số ngày ghi nhận', st.recDays], ['ci', 'Số ngày check-in', st.ci], ['mastered', 'Thẻ thành nếp', st.mastered], ['created', 'Bắt đầu', st.created]] };
   }

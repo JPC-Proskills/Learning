@@ -1,5 +1,11 @@
 # CHANGELOG · Proskills
 
+## PS1.4.16 · 01/12/2026
+- **Hồ sơ gửi thầy cô có đủ số liệu Shin Routine** cho trang **Chấm Nhật ký rèn luyện** mới ở Teacher Hub (TH39). Chỉ đổi bộ dịch `evShin()` trong `routine/proskills.js`; nút, API `/teacher/api/submit`, `kind: proskills-report`, `v: 1`, `sig` giữ nguyên. Teacher Hub cũ đọc tệp mới bình thường (trường mới bị bỏ qua).
+- Thêm vào `mods[routine].ev` (`shinV: 2`): `cal` lịch Lửa theo ngày (trọn/ghi/nghỉ/bỏ lỡ); mỗi thẻ `tr` ngày đang rèn, `unlog` ngày bỏ trống, `free`, `late` ghi muộn, `lvAt` ngày lên bậc, `master`, `need`, `g` nhóm, `cons` độ đều 28 ngày; mỗi ghi chú `src` (tự viết / chọn gợi ý / gợi ý + tự viết, lấy từ `S.review16`; ghi chú cũ so với hộp gợi ý của thẻ, gắn `g: 1`) và `tm` giờ ghi; memo có `tm` và câu hỏi đã hiện; `stats` thêm `today`, `begin`, `free`, `miss`, `ciTime`, `lessons`, `lessonsTotal`, `src`, `cons`, `link`.
+- Vẫn không gửi tâm trạng (`S.mood`).
+- Tệp đổi: `routine/proskills.js`, `config.js`, `sw.js`, `index.html`, `routine/index.html` (?v=), `CHANGELOG.md`, `BAN-GIAO-PROSKILLS.md`. Không có tệp cần xóa trên GitHub.
+
 ## PS1.4.15 · 30/11/2026
 - **Tìm kiếm thông minh hơn** (ý 4–10 của thầy):
   - Gõ **“học bù”, “tìm lớp”, “tìm lớp học bù”**: dừng gõ chưa đến 1 giây là mở thẳng mục **Tra cứu** của Lịch học. Ô Tra cứu có thêm gợi ý “Tìm lớp học bù: gõ tên chuyên đề”.
